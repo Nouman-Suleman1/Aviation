@@ -1,0 +1,29 @@
+#lessee-list {
+    tbody {
+        tr {
+            cursor: pointer;
+            &:hover {
+                background: $grey-l6;
+            }
+            a {
+                &:hover {
+                    color: #5c5955;
+                }
+            }
+            p {
+                margin: 10px 0;
+            }
+        }
+    }
+}
+
+#lessee-new-form {
+	nav {
+		text-align: right;
+		padding-right: 43px;
+
+        a {
+            margin-right: 20px;
+        }
+	}
+}

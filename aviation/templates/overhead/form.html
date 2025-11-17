@@ -1,0 +1,55 @@
+{% extends 'base_2cols.html' %}
+{% load i18n compress %}
+
+{% block head_title %}{% trans 'Editing Overhead Details' %}{% endblock %}
+{% block awarnys_class %}overhead overhead-new{% endblock %}
+
+{% block content %}
+<section id="overhead" class="new view panel">
+    <form action="." method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <header>
+            <nav class="actions">
+                <button type="submit" class="primary button">
+                    {% if overhead.pk %}{% trans 'Update' %}{% else %}{% trans 'Save' %}{% endif %}
+                </button>
+            </nav>
+            <h1>
+                {% if overhead.pk %}
+                Edit Overhead
+                {% else %}
+                    {% trans "New Overhead" %}
+                {% endif %}
+            </h1>
+        </header>
+        <div class="content field-wrapper primary-secondary-content">
+            <div class="primary-content">
+                <div class="row">
+                    {% include "forms/input.html" with field=form.title label="Overhead Group Name *" extra_class="overhead-group-title" %}
+                    {% include "forms/input.html" with field=form.description label="Overhead Description *" extra_class="overhead-description" %}
+                </div>
+
+                {% if overhead.id %}
+                <div class="row active-delete">
+                    {% include "forms/checkbox.html" with field=form.active extra_class="inactive" label="Active" title="Inactive overhead cannot be associated with expenses or invoices. " %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </form>
+    <div>
+        <p style=" padding-left: 10px; ">* Required Field</p>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_js %}
+    {% include "javascript/attachment.js.html" %}
+    {% compress js %}
+    <script type="text/javascript" src="{{ STATIC_URL }}js/apps/Overhead.js"></script>
+    {% endcompress %}
+    <script type="text/javascript">
+        new $$.OverheadFormAppView();
+    </script>
+{% endblock %}

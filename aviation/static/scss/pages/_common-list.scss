@@ -1,0 +1,30 @@
+.tbody-thead {
+    .amount {
+        border-right: none;
+        text-align: left;
+        width: 22.75%;
+    }
+}
+
+.list-count {
+    padding: 0 10px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #DEDEDE;
+    font-size: 1.2em;
+
+    .count { float: left; }
+    .total { display: block; text-align: right; }
+}
+
+.index.view.loading,
+.loading {
+    .filter-loader {
+        display: block;
+    }
+}
+
+.index.view {
+    h3 {
+        margin: 20px 0 6px;
+    }
+}

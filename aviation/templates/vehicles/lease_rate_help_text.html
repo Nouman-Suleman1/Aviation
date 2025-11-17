@@ -1,0 +1,13 @@
+{% load i18n %}
+
+<div id="warning-message">
+    <div class="content">
+        <p>The default lease rate is invoiced to lessees when you lease an aircraft, and can be overridden for a specific leg of a trip
+        on the Trip screen. If you do not intend to lease this aircraft, you can enter $0 as the lease rate.</p>
+    </div>
+    {% block footer %}
+    <div class="warning-message-buttons okay-button-div">
+        <button id="okay-button">OK</button>
+    </div>
+    {% endblock %}
+</div>

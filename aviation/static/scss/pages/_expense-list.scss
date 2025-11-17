@@ -1,0 +1,110 @@
+#expenses-index {
+	width: 74.7%;
+	float: left;
+	> footer {
+		border-top:$solid;
+		padding-top:5px;
+		padding-bottom:5px;
+		overflow:hidden;
+		background:$light-texture;
+		> .total {
+			float:right;
+			width:$c8*4;
+			text-align:right;
+			@include wrap;
+
+			strong {
+				margin-right:6px;
+				font-style:italic;
+				text-transform:uppercase;
+			}
+
+		}
+		.signpost {
+			float:left;
+			width:$c8*4;
+			font-weight:$bold;
+			font-style:italic;
+			@include wrap;
+		}
+	}
+    .table-wrapper {
+        position: relative;
+        min-height: 100px;
+    }
+    .list-item .icon.collaborate:before {
+    	font-size: 35px;
+    }
+}
+
+#expenses-table {
+	tbody {
+		.payee {
+			font-weight:$bold;
+		}
+		.description {
+			color:$grey-l3;
+		}
+		.status {
+			font-style:italic;
+		}
+		td {
+			vertical-align:top;
+		}
+	}
+	td {
+		&.status {
+			width:($c8*1) - 2%;
+			text-align:center;
+		}
+		&.receipt,
+		&.no-receipt {
+			width:2%;
+
+			.label {
+				display:none;
+			}
+		}
+		
+		&.amount {
+			.icon:before {
+				color:$yellow;
+                font-family: HelveticonsRegular;
+			}
+		}
+		.label {
+			display:none;
+		}
+	}
+	td.past-due {
+		&.amount .icon:before {
+			color:$red;
+            font-family: HelveticonsRegular;
+            font-size: 19px;
+		}
+		a{
+			color:$red;
+		}
+	}
+	.amount .icon:before {
+		font-size: 19px;
+	} 
+}
+#expenses-table,
+#trips-index-table{
+	.payee-description,
+	.legs {
+		width:$c16*9;
+		text-overflow:ellipses;
+
+		.icon:before {
+			color:$red;
+			margin-left:0.5em;
+			margin-right:0;
+		}
+		.collaborate:before {
+			color:$blue;
+			@include font-size(18, 16);
+		}
+	}
+}

@@ -1,0 +1,55 @@
+{% extends 'base_minimal.html' %}
+{% load i18n compress %}
+
+{% block content %}
+<link rel="stylesheet" href="{{ STATIC_URL }}css/default.css">
+<section class="view">
+    <div class="admin-block panel welcome">
+        {% include "client/awarnys-aviation-logo.html" %}
+		<h1>{% trans "Welcome to" %} Aviation&#8482; by Awarnys&#8482;</h1>
+
+        <article>
+		{% blocktrans with first=request.user.first_name last=request.user.last_name client=request.awarnys_client plan=request.awarnys_service_level.name %}
+            <p>Hello <strong>{{ first }} {{ last }}</strong>!<br />
+			Your <strong>{{ client }}</strong> account is now active,<br />
+			using the <strong>{{ plan }}</strong> service plan.</p>
+		{% endblocktrans %}
+        </article>
+
+        <p><a class="button" href="{% url "dashboard-dashboard" %}">{% trans 'Continue' %}</a></p>
+		<p>({% trans 'Automatically redirecting to your dashboard in 5 seconds.' %})</p>
+    </div>
+</section>
+
+{% if use_analytics %}
+<!-- Google Code for Signups Conversion Page -->
+<script type="text/javascript">
+/* <![CDATA[ */
+var google_conversion_id = 960542965;
+var google_conversion_language = "en";
+var google_conversion_format = "3";
+var google_conversion_color = "ffffff";
+var google_conversion_label = "lOGjCJyq0VcQ9fGCygM";
+var google_remarketing_only = false;
+/* ]]> */
+</script>
+<script type="text/javascript" src="//www.googleadservices.com/pagead/conversion.js">
+</script>
+<noscript>
+<div style="display:inline;">
+<img height="1" width="1" style="border-style:none;" alt="" src="//www.googleadservices.com/pagead/conversion/960542965/?label=lOGjCJyq0VcQ9fGCygM&amp;guid=ON&amp;script=0"/>
+</div>
+</noscript>
+{% endif %}
+
+{% endblock %}
+
+{% block extra_js %}
+<script type="text/javascript">
+    document.onreadystatechange = function(){
+        setTimeout(function(){
+            window.location.href = '{% url "dashboard-dashboard" %}';
+        }, 5000);
+    };
+</script>
+{% endblock %}

@@ -1,0 +1,9 @@
+<div class="{{ extra_class }} field {% if field.errors %}error{% endif %}">
+    {% if label %}
+        <label for="{{ field.auto_id }}">{{ label }}</label>
+    {% else %}
+        {{ field.label_tag }}
+    {% endif %}
+    <input id="autocomplete-{{ field_name|default:"field" }}" type="text" value="{{ default_value|default:"" }}" placeholder="{{ placeholder|default:"" }}">
+    {{ field }}
+</div>

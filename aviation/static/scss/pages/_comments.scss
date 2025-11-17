@@ -1,0 +1,146 @@
+.comment-container {
+    .vcard {
+        float: left;
+        margin-left: 15px;
+        width: 58px;
+        margin-bottom: 7px;
+
+        img {
+            margin-top: 7px;
+        }
+    }
+
+    cite {
+        width: 100%;
+        font-size: 12px;
+        display: block;
+        float: none;
+
+        time {
+            padding: 0;
+            font-style: normal;
+            display: inline;
+        }
+
+        a {
+            color: #24a8e0;
+            padding: 0;
+            display: inline;
+            width: 50%;
+            font-size: 12px;
+        }
+    }
+
+    .comment-comment {
+        margin-left: 80px;
+        min-height: 0;
+
+        .sent-to {
+            font-size: 0.8em;
+        }
+
+        .mentions-list {
+            color: #24a8e0;
+            display: inline-block;
+            position: relative;
+
+            .mention-list-ul {
+                display: none;
+            }
+
+            &:hover .mention-list-ul {
+                display: block;
+                color: #5c5955;
+                position: absolute;
+                top: 15px;
+                left: 0;
+                z-index: 999;
+                width: auto;
+                font-size: 11px;
+                background: #fff;
+                padding: 8px;
+                border: 1px solid #ddd;
+                width: 100px;
+                @include box-shadow(2px 2px 0px $grey-l3);
+            }
+        }
+    }
+
+    .todo {
+        font-size: 12px;
+        float: right;
+        margin-right: 25px;
+        padding: 0 5px;
+        margin-top: 5px;
+    }
+
+    .todo-flag {
+        background: #84ac80;
+        color: #fff;
+        @include border-radius(3px);
+    }
+
+    .actions {
+        padding: 0 !important;
+        a.action-icon:first-child {
+            border-bottom: 0 !important;
+            margin: 0 0 10px 0;
+            display: block;
+            width: 30px;
+        }
+
+        .action-icon {
+            width: 20px;
+            height: 20px;
+            display: block;
+            padding: 0;
+            background-color: transparent !important;
+            color:  transparent !important;
+            span {
+                color: #cccbc9;
+            }
+        }
+
+        a.action-icon:hover {
+            background-color:  transparent !important;
+            color:  transparent !important;
+            span {
+                color: #5c5954;
+            }
+        }
+    }
+}
+
+.comment {
+    cursor: pointer;
+    @include clearfix;
+    overflow: visible;
+}
+
+tr.comments td {
+    overflow: visible !important;
+}
+
+.comments-list {
+    .comment {
+        border-bottom: 1px solid #d0cec9;
+        overflow: hidden;
+    }
+    .comment:last-child {
+        border-bottom: 0;
+    }
+}
+
+#dashboard {
+    .comment-reply {
+        margin-left: 0;
+
+        .reply {
+            top: 0 !important;
+        }
+    }
+
+    .comment-target {
+        display: none;
+    }
+}

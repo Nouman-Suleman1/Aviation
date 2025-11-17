@@ -1,0 +1,32 @@
+{% load i18n %}
+
+<form id="{% if form.instance.pk %}lessee-edit-form{% else %}lessee-new-form{% endif %}" action="{{ request.path }}" method="POST">
+  	{% csrf_token %}
+	<header>
+		<h1>
+		{% if form.instance.pk %}
+			{% trans "Edit Lessee" %}
+		{% else %}
+		    {% trans "Add Lessee" %}
+		{% endif %}
+		</h1>
+	</header>
+	<div class="content field-wrapper primary-secondary-content">
+	    {% if form.non_field_errors %}
+	      <div class="error-message">
+	        {% for error in form.non_field_errors %}
+	          <p>{{ error }}</p>
+	        {% endfor %}
+	     </div>
+	    {% endif %}
+		<div class="primary-content">
+	      {% include "forms/input.html" with field=form.name %}
+	      {% include "forms/input.html" with field=form.billing_email %}
+	      {% include "forms/input.html" with field=form.billing_address %}
+		</div>
+		<div class="footer">
+	    	<a href="#" id="cancel-lessee-form" class="cancel">Cancel</a>
+	    	<input type="submit" value="{% if form.instance.pk %}{% trans 'Update' %}{% else %}{% trans "Add" %}{% endif %}" class="primary button" />
+	    </div>
+	</div>
+</form>

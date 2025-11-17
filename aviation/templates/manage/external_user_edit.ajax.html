@@ -1,0 +1,19 @@
+{% load i18n %}
+
+<div id="edit-person-dialog">
+    <form id="people-edit-form" class="billing-edit" action="{{ current_url }}" method="post">
+    {% csrf_token %}
+        <header>
+            <h1>{% blocktrans with object=object %}Update {{ object }}{% endblocktrans %}</h1>
+        </header>
+
+        <div class="content">
+            {{ form.as_p }}
+        </div>
+
+        <div class="footer">
+            <a class="cancel">{% trans 'Cancel' %}</a>
+            <input type="submit" class="button" value="{% trans "Update" %}">
+        </div><!-- div.footer -->
+    </form>
+</div>

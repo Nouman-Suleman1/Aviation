@@ -1,0 +1,145 @@
+{% extends 'base_minimal.html' %}
+{% load i18n awarnys_tags row_tags %}
+
+{% block body_class %}invoice-public tracked-object{% endblock %}
+
+{% block content %}
+    <div class="meta">
+        <div class="row">
+            <div class="left">
+                <div class="header">
+                    {% blocktrans with number=invoice.number %}
+                    <h1>Invoice <span class="invoice-number">#{{ number }}</span></h1>
+                    {% endblocktrans %}
+                    <h3>{% trans "Date Sent" %}</h3>
+                    <p>{{ invoice.date_sent|date:"SHORT_DATE_FORMAT" }}</p>
+                </div>
+
+                <div class="due">
+                    <h3>{% trans "Due" %}</h3>
+                    {% with invoice.get_payment_terms_display as payment_terms %}
+                    {% if payment_terms|lower == "select date" %}
+                        <p>{{ invoice.date_due }}</p>
+                    {% else %}
+                        <p>{{ invoice.get_payment_terms_display }}</p>
+                    {% endif %}
+                    {% endwith %}
+                </div>
+            </div>
+            <div class="right">
+                <div class="from">
+                    <h3>{% trans "From" %}</h3>
+                    <p>{{ invoice.from_name }}</p>
+                    <p>{{ invoice.remittance_email }}</p>
+                    {{ invoice.remittance_address|linebreaks }}
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="left">
+                <div class="payment-instrux">
+                    <h3>{% trans "Payment instructions" %}:</h3>
+                    {{ invoice.remittance_instructions|linebreaks }}
+                </div>
+            </div>
+            <div class="right">
+                <div class="to">
+                    <h3>{% trans "To" %}</h3>
+                    <p>{{ invoice.to_name }}</p>
+                    <p>{{ invoice.billing_email }}</p>
+                    {{ invoice.billing_address|linebreaks }}
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="description">
+        <div>
+            <p>{{ invoice.description }}</p>
+        </div>
+    </div>
+
+    {% regroup lineitems by tracked_object as association_list %}
+    <section class="line-items">
+    <table class="line-items">
+        <thead>
+            <th class="date">{% trans "Date" %}</th>
+            <th class="for">{% trans "For" %}</th>
+            <th class="quantity">{% trans "Qty" %}</th>
+            {% if lineitem_attachments %}
+            <th class="attachments">{% trans "Attachments" %}</th>
+            {% endif %}
+            <th class="amount charge">{% trans "Charge" %}</th>
+        </thead>
+        <tbody>
+        {% for association in association_list %}
+            <tr>
+                <th class="tracked-item-heading trip" colspan="5">
+                    <div class="th">
+                        {% if association.grouper %}
+                        {{ association.grouper|info }}
+                        {% else %}
+                        No Association
+                        {% endif %}
+                    </div>
+                </th>
+            </tr>
+            {% for item in association.list %}
+            <tr>
+                {% if item.charge %}
+                    {% with source=item.charge.source %}
+                    {% if item.charge.charge_type == 'E' %} {# EXPENSE CHARGE #}
+                        <td>{{ source.date|date:"SHORT_DATE_FORMAT" }}</td>
+                        <td>{{ source.account }}</td>
+                    {% else %} {# USAGE CHARGE #}
+                        <td>{{ source.start_date|date:"SHORT_DATE_FORMAT" }}</td>
+                        <td>{{ item.charge.title }}</td>
+                    {% endif %}
+                    {% endwith %}
+                {% else %} {# STANDALONE CHARGE #}
+                    <td>{# no date #}</td>
+                    <td>{{ item.description }}</td>
+                {% endif %}
+
+                {% if lineitem_attachments %}
+                <td>
+                    {% for attachment in item.attachments.all %}
+                    <a href="{{ attachment.attachment_file.url }}">
+                        {{ attachment }}
+                    </a>
+                    {% endfor %}
+                </td>
+                {% endif %}
+
+                <td class="quantity">
+                    {% if item.charge.charge_type == 'E' %}
+                        {{ item.charge_units|floatformat }}
+                    {% else %}
+                        {{ item.charge_units|floatformat }} hrs
+                    {% endif %}
+                </td>
+                <td class="amount">${{ item.amount|default:0|currency }}</td>
+            </tr>
+            {% endfor %}
+        {% endfor %}
+        </tbody>
+    </table>
+    </section>
+
+    {% with invoice_info=invoice|info %}
+        <div class="totals">
+            <div class="unpaid-total totals">
+            <p>
+                <span class="total">${{ amount_owed|default:0|currency }}</span>
+                <span class="label">{% trans "Unpaid total" %}</span>
+            </p>
+        </div>
+        <p>
+            <span class="total">${{ invoice_info.amount|default:0|currency }}</span>
+            <span class="label">{% trans "Total" %}</span>
+        </p>
+    </div>
+    {% endwith %}
+    <div class="footer">
+        <p>Invoicing powered by <a href="http://awarnys.com">Awarnys</a><sup>&reg;</sup>. <i>Bring Awarnys to your team's culture and bottom line</i>.<sup>&reg;</sup> <img src="{{ STATIC_URL }}img/logo.png" alt="awarnys" height="52" width="52" /></p>
+    </div>
+{% endblock %}

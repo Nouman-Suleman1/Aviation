@@ -1,0 +1,47 @@
+{% load i18n %}
+{% load row_tags %}
+{% load get_service_accounts_for_account from service_account %}
+{% load service_account_for_profile from service_account %}
+<form id="{% if account.id %}accounts-edit-form{% else %}accounts-new-form{% endif %}" class="account-form group-errors" action="{{ current_url }}" method="POST">
+    {% csrf_token %}
+    <header>
+        <h1>
+            {% if account.id %}
+                {% blocktrans with account=account.title %}
+                Edit {{ account }}
+                {% endblocktrans %}
+            {% else %}
+                {% trans "New account" %}
+            {% endif %}
+        </h1>
+    </header>
+
+    <div class="content field-wrapper">
+        <div class="error-message" style="display: none;"></div>
+            {% if form.account_type %}
+                {% include "forms/input.html" with field=form.account_type div_id="account-type" extra_class="select" %}
+            {% else %}
+                <div class="account-type">
+                    {% blocktrans with type=account.get_account_type_display %}Type: {{ type }}{% endblocktrans %}
+                </div>
+            {% endif %}
+            {% include "forms/input.html" with field=form.title %}
+            {% if account.id %}
+                {% include "forms/checkbox.html" with field=form.active label=_("Active") %}
+            {% endif %}
+            {% if form.parent %}
+                {% include "forms/input.html" with field=form.parent label=_("Parent account") extra_class="select" %}
+            {% endif %}
+            {% include "forms/input.html" with field=form.description %}
+            {% if form.delete %}
+                {% include "forms/checkbox.html" with field=form.delete extra_class="delete" label=_("Delete") %}
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="footer">
+        <a class="cancel">{% trans 'Cancel' %}</a>
+        <input type="submit" value="{% if account.id %}{% trans "Update" %}{% else %}{% trans 'Add this account' %}{% endif %}" class="button">
+    </div>
+
+</form>

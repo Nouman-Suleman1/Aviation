@@ -1,0 +1,20 @@
+{% load i18n set_tag row_tags obj_perms %}
+
+{% with can_edit=expense|check_perm:profile.permissions.edit %}
+{% if can_edit %}
+    {% if profile.is_admin %}
+        {% if not expense.is_posted %}
+        <form class="assignment-card" action="{{ expense_info.post_url }}" method="post">
+            {% csrf_token %}
+            <button type="submit" class="js-post complete-button primary button{% if not can_post %} disabled{% endif %}"{% if not can_post %} disabled="disabled"{% endif %}>{% trans "Submit" %}</button>
+        {% endif %}
+    {% else %}
+        {% if not expense.is_submitted %}
+        <form class="assignment-card" action="{{ expense_info.submit_url }}" method="post">
+            {% csrf_token %}
+            <button type="submit" class="js-post complete-button primary button{% if not can_submit %} disabled{% endif %}"{% if not can_submit %} disabled="disabled"{% endif %}>{% trans "Submit to admin" %}</button>
+        {% endif %}
+    {% endif %}
+        </form>
+{% endif %}
+{% endwith %}

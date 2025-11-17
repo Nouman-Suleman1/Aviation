@@ -1,0 +1,142 @@
+{% extends 'manage/base.html' %}
+{% block awarnys_class %}manage current-user{% endblock %}
+{% load i18n compress %}
+
+{% block content %}
+<section id="current-user" class="view edit current-user panel">
+	<form action="." class="billing-edit" enctype="multipart/form-data" method="POST">
+        {% csrf_token %}
+		<header>
+			<nav>
+				<button type="submit" class="primary button big">{% trans 'Update' %}</button>
+			</nav>
+			<h1>{{ user.get_full_name|default:user.username }}</h1>
+		</header>
+		<div class="content">
+			<div class="primary-secondary-content">
+                <div class="primary-content">
+                    <section id="profile">
+                        <h2>{% trans "My Profile" %}</h2>
+                        {% for field in user_form %}
+                            <ul class="errorlist">
+                            {% for error in field.errors %}
+                                <li class="error">{{error}}</li>
+                            {% endfor %}
+                            </ul>
+                        {% endfor %}
+
+                        {% for field in identity_form %}
+                            <ul class="errorlist">
+                            {% for error in field.errors %}
+                                <li class="error">{{error}}</li>
+                            {% endfor %}
+                            </ul>
+                        {% endfor %}
+
+                        <div class="field-wrapper">
+                            {% include "forms/input.html" with field=user_form.first_name %}
+                            {% include "forms/input.html" with field=user_form.last_name %}
+                            {% include "forms/input.html" with field=user_form.email %}
+                            <div id="identity-avatar" class="photo file field with-photo">
+                                <label for="id_identity-avatar">{% trans "Photo" %}</label>
+                                <input type="file" id="id_identity-avatar" />
+                                <a class="remove button red mini" {% if not profile.public.avatar %}style="display:none"{% endif %}>{% trans "Remove" %}</a>
+                                {% include 'includes/avatar_48.html' with avatar=profile.public.avatar %}
+                            </div>
+
+                            <div class="checkbox field">
+                                <label for="change-password">
+                                    <input type="checkbox"
+                                           {% if password_form.errors %}checked="checked"{% endif %}
+                                           data-target="new-password"
+                                           name="change-password"
+                                           value="1"
+                                           id="change-password"
+                                           class="collapsible-trigger collapsible-trigger-collapsed">
+                                    {% trans "Change my password" %}
+                                </label>
+                            </div>
+                            {% comment %}
+                            When new languages are ready to be used add this field in
+                            Until then, it is a distraction and should be removed as
+                            per Andrew M.
+                            <div class="field">
+                                {{ identity_form.language.label_tag }}
+                                {{ identity_form.language }}
+                                {{ identity_form.language.errors }}
+                            </div>
+                            {% endcomment %}
+
+                            <div id="new-password" class="fieldset">
+                                <h3>{% trans 'New Password' %}</h3>
+                                {% for field in password_form %}
+                                    <ul class="errorlist">
+                                    {% for error in field.errors %}
+                                        <li class="error">{{error}}</li>
+                                    {% endfor %}
+                                    </ul>
+                                {% endfor %}
+
+                                {% include "forms/input.html" with field=password_form.old_password extra_class="password" %}
+                                {% include "forms/input.html" with field=password_form.new_password1 extra_class="password" %}
+                                {% include "forms/input.html" with field=password_form.new_password2 label="Confirm password" extra_class="confirm password" %}
+                            </fieldset>
+                        </div>
+                    </section>
+
+                    {% include "manage/includes/billing_info.html" %}
+
+                    {% comment %}
+                    <section id="authtoken">
+                        <h2>{% trans 'Authentication Token' %}</h2>
+                        {% with token=profile.auth_token.token %}
+                        {% if token %}
+                            <p>
+                                {% blocktrans %}
+                                    Your authentication token is <strong>{{ token }}</strong>
+                                {% endblocktrans %}
+                            </p>
+                            <p>
+                                {% blocktrans %}
+                                    If your token may have been compromised, you can create a new token (this will deauthorize your current token).
+                                {% endblocktrans %}
+                            </p>
+                        {% else %}
+                            <p>
+                                {% blocktrans %}
+                                    You don't have an authentication token. Click the button below to generate one.
+                                {% endblocktrans %}
+                            </p>
+                        {% endif %}
+                        <div class="checkbox field {% if auth_token_form.regenerate_token.errors %}error{% endif %}">
+                            <label for="{{ auth_token_form.regenerate_token.auto_id }}">
+                                {{ auth_token_form.regenerate_token }}
+                                {% if token %}
+                                    {% trans 'Regenerate token' %}
+                                {% else %}
+                                    {% trans 'Generate token' %}
+                                {% endif %}
+                            </label>
+                        </div>
+                    {% endwith %}
+                    </section>
+                    {% endcomment %}
+                </div>
+            </div>
+		</div>
+	</form>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+    <iframe id="uploadFileIframe" name="uploadFileIframe"><html><body></body></html></iframe>
+    {% compress js %}
+    <script type="text/javascript" src="{{ STATIC_URL }}js/apps/users/UserForm.js"></script>
+    {% endcompress %}
+    <script type="text/javascript">
+        new $$.UserFormAppView({
+            avatarEditUrl: "{% url 'edit-identity-avatar' %}",
+            defaultAvatarUrl: '{{ STATIC_URL }}img/avatar.png'
+        });
+    </script>
+{% endblock %}

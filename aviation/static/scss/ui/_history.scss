@@ -1,0 +1,76 @@
+// History Table
+.history {
+	td {
+		border-bottom:0;
+		border-top:$subtle;
+	}
+	td,
+	tr:first-child td {
+			padding-top:7px;
+			padding-bottom:4px;
+		div {
+			padding-top:0;
+			padding-bottom:0;
+		}
+	}
+	tr:first-child td {
+		border-top:$subtle;
+	}
+	tr:hover {
+		background:transparent;
+	}
+	tr:last-child td {
+		border-bottom:0;
+	}
+	.extra {
+        background: $light-blue;
+		 ul {
+		 	margin:22px $c8;
+		 	padding-left:1.5em;
+
+		 	ul {
+		 		margin-left:1em;
+		 		list-style:disc;
+		 		color:$grey-l2;
+		 	}
+		 }
+	}
+	.type {
+		width:$c8*.5;
+		text-align:center;
+		span {
+			display:block;
+			overflow:hidden;
+            text-indent: -999px;
+		}
+		div.icon {
+			background: image-url("icons/history-stripe.png") no-repeat center center;
+		}
+
+	}
+    .add-flag div.icon {
+        background-position: 18px 9px;
+    }
+    .add-comment div.icon {
+        background-position: 5px -64px;
+    }
+	.description {
+		width:$c8*6.1;
+		a {
+			display:inline;
+			&:link,
+			&:visited {
+				color:$blue;
+			}
+			&:hover,
+			&:active {
+				color:$orange;
+			}
+		}
+	}
+	.date {
+		width:$c8*.90;
+		@include font-size(13, 22);
+        color: $grey-l2;
+	}
+}

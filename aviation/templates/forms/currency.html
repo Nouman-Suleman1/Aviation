@@ -1,0 +1,10 @@
+<div class="{{ extra_class }} field currency">
+    {% if label %}
+        <label for="{{ field.auto_id }}">{{ label }}</label>
+    {% else %}
+        {{ field.label_tag }}
+    {% endif %}
+    <input type="text" name="currency[amount]" value="{{ field.value|default_if_none:"" }}" data-target="{{ field.auto_id }}" placeholder="{{ placeholder|default:"" }}" />
+    <div class="error expenses-error-message"></div>
+    {{ field }}
+</div>

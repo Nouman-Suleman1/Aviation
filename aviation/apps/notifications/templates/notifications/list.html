@@ -1,0 +1,22 @@
+<html><head><title>Notifications</title></head>
+<body>
+{% load i18n %}
+
+<h1>{% trans "Notifications" %}</h1>
+
+{% if notification_messages.unread %}
+<form action="" method="post">{% csrf_token %}
+	<p><button type="submit">{% trans "Mark all read" %}</button></p>
+</form>
+{% endif %}
+
+{% for message in notification_messages %}
+<p>
+	{{ message.text }} {% if not message.read %}<em>(unread)</em>{% endif %}
+</p>
+{% empty %}
+<p><em>{% trans "You have no notification messages." %}</em></p>
+{% endfor %}
+
+</body>
+</html>

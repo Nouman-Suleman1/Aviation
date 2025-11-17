@@ -1,0 +1,30 @@
+{% load i18n %}
+
+<form id="invoice-send-dialog" action="{{ current_url }}" method="POST" class="ajax-submit">
+    {% csrf_token %}
+    <header>
+        <h1>{% trans "Send Invoice" %}</h1>
+    </header>
+    <div class="content">
+        <fieldset class="send-from">
+            <h2>{% trans "From" %}</h2>
+            {% include "forms/input.html" with field=form.from_name %}
+            {% include "forms/input.html" with field=form.remittance_email %}
+            {% include "forms/input.html" with field=form.remittance_address %}
+            {% include "forms/input.html" with field=form.remittance_instructions %}
+            {% include "forms/input.html" with field=form.signature %}
+        </fieldset>
+
+        <fieldset class="send-to">
+            <h2>{% trans "To" %}</h2>
+            {% include "forms/input.html" with field=form.to_name %}
+            {% include "forms/input.html" with field=form.billing_email %}
+            {% include "forms/input.html" with field=form.billing_cc_email %}
+            {% include "forms/input.html" with field=form.billing_address %}
+        </fieldset>
+    </div>
+    <div class="footer">
+        <a class="cancel" href="#">{% trans 'Cancel' %}</a>
+        <input type="submit" class="button" value="{% trans 'Send' %}">
+    </div>
+</form>

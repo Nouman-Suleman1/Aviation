@@ -1,0 +1,19 @@
+{% load i18n cache %}
+{% load row_tags expenses_tags set_tag %}
+
+<td class="amount {% cache 86400 expense_overdue pk %}{% if expense_info.overdue %}past-due{% endif %}{% endcache %}">
+    <a href="{{ expense_info.detail_url }}">
+    	{% render as due_title %}
+    	{% blocktrans with date=expense.date_due|date:"SHORT_DATE_FORMAT" %}
+    		Due {{ date }}
+    	{% endblocktrans %}
+    	{% endrender %}
+        {% if not expense_info.is_paid %}
+            <span class="icon" data-icon="&#xf017;" aria-hidden="true"></span>
+            <span class="label" title="{{ due_title }}">
+                <span>{{ due_title }}</span>
+            </span>
+        {% endif %}
+        ${{ amount|currency|default:"0.00" }}
+    </a>
+</td>

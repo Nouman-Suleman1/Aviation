@@ -1,0 +1,18 @@
+<div {% if div_id %}id="{{ div_id }}"{% endif %} class="{{ extra_class }} input field">
+    {% if label %}
+        <label for="{{ field.id_for_label }}">{{ label }}</label>
+    {% else %}
+        {{ field.label_tag }}
+    {% endif %}
+    {{ field }}
+    {% if field.help_text or help_text %}
+        {% with help_text=field.help_text|default:field.help_text %}
+        <span class="help-text">{{ help_text }}</span>
+        {% endwith %}
+    {% endif %}
+    <span class="error-text"></span>
+    {% for err in field.errors %}
+        <span class="error-text">{{ err }}</span>
+    {% endfor %}
+    <div class="error expenses-error-message"></div>
+</div>

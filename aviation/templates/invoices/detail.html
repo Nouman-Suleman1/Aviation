@@ -1,0 +1,204 @@
+{% extends "base_3cols.html" %}
+{% load i18n awarnys_tags obj_perms json set_tag row_tags activity_tags compress %}
+
+{% block head_title %}{% trans 'Invoice Details' %}{% endblock %}
+{% block awarnys_class %}invoices{% endblock %}
+
+{% block extra_css %}
+    {{ block.super }}
+    <style type="text/css">
+    #id_collaborators { display: none; }
+    section.people.with-pending-invites .note { display: block; }
+    </style>
+{% endblock %}
+
+{% block content %}
+{% with invoice_info=invoice|info %}
+
+<div class="show-panel">
+    <section id="invoices-show" class="show invoice view panel tracked-object details">
+        <header>
+            <h1>{% blocktrans with number=invoice.number %}Invoice {{ number }}{% endblocktrans %}</h1>
+            <nav class="actions">
+                <div class="button-group">
+                    {% if not invoice.is_sent %}
+                        {% if can_send %}
+                        <a id="invoice-send-button" href="{{ invoice_info.send_url }}" class="edit button ajax-modal">{% trans "Send" %}</a>
+                        {% endif %}
+                        <a href="{{ invoice_info.edit_url }}" class="edit button" title="{% trans 'Edit' %}">{% trans 'Edit' %}</a>
+                    {% elif not invoice.is_void %}
+                        {% if not invoice.is_paid %}
+                        <a href="{{ invoice_info.collection_url }}" class="edit button ajax-modal" title="{% trans "Record Payment" %}">{% trans "Record Payment" %}</a>&nbsp;
+                        {% endif %}
+                        {% if not invoice.amount_collected %}
+                        <a href="{{ invoice_info.void_url }}" class="edit button ajax-modal" title="{% trans "Void Invoice" %}">{% trans "Void" %}</a>&nbsp;
+                        {% endif %}
+                    {% endif %}
+                    {% if invoice.is_void %}
+                        <span id="invoice-void">
+                            <span class="void">VOID</span>
+                        </span>
+                    {% elif invoice.is_sent %}
+                        {% if invoice.is_paid %}
+                        <span class="paid">
+                            <span class="paid-target">{% trans 'PAID' %}</span>
+                        </span>
+                        {% endif %}
+                    {% endif %}
+                </div>
+            </nav>
+        </header>
+        <section class="tracked-info">
+            <section class="meta">
+                <div class="meta table-wrapper">
+                    <table class="meta">
+                        <thead>
+                            <tr>
+                                <td>{% trans 'Key' %}</td>
+                                <td>{% trans 'Value' %}</td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="invoice-description">
+                                <th>{% trans 'From' %}</th>
+                                <td>{{ invoice.billing_from }}
+                                </td>
+                            </tr>
+                            <tr class="invoice-description">
+                                <th>{% trans 'To' %}</th>
+                                <td class="js-billed-to">{{ invoice.billing_to }}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>{% trans 'Description' %}</th>
+                                <td>{{ invoice.description }}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>{% trans 'Terms' %}</th>
+                                <td>
+                                    {{ invoice_info.payment_terms }}
+                                </td>
+                            </tr>
+                            {% if invoice.is_sent %}
+                            <tr>
+                                <th>{% trans 'Sent' %}</th>
+                                <td>
+                                    {{ invoice.date_sent|date:"SHORT_DATE_FORMAT" }}
+                                </td>
+                            </tr>
+                            {% else %}
+                            <tr>
+                                <th>{% trans 'Send' %}</th>
+                                <td>
+                                    {{ invoice.date_send|date:"SHORT_DATE_FORMAT" }}
+                                </td>
+                            </tr>
+                            {% endif %}
+                            <tr>
+                                <th>{% trans 'Due' %}</th>
+                                <td>
+                                    {{ invoice.date_due|date:"SHORT_DATE_FORMAT" }}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>{% trans 'Amount' %}</th>
+                                <td class="js-amount">
+                                    ${{ invoice_info.amount|default:0|currency }}
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+            {% if invoice.is_sent %}
+               {% if amount_owed %}
+                    <section class="unpaid">
+                        <div>
+                            {% blocktrans with amount=amount_owed|currency|default:"0.00" %}
+                            Unpaid total: ${{ amount }}
+                            {% endblocktrans %}
+                        </div>
+                    </section>
+               {% endif %}
+               {% if invoice.is_sent %}
+                <div class="related-link">
+                    <p>
+                        <a href="{% url 'invoice-client' number=invoice.number view_key=invoice.view_key %}">
+                            {% trans 'See customer invoice' %}
+                        </a>
+                    </p>
+                </div>
+                {% endif %}
+               {% if collections %}
+                    {% include "invoices/includes/detail/collections.html" %}
+               {% endif %}
+            {% endif %}
+        </section>
+
+        {% include "invoices/includes/detail/lineitems.html" %}
+
+        {% include "discussions/discussion.html" with object=invoice %}
+        {% include "includes/activity.html" with history=activity verbose_name=_('invoice') hide_target=1 this_name=" " %}
+
+        <footer>
+            <nav class="actions">
+
+                <div class="button-group">
+                    {% if invoice|check_perm:profile.permissions.edit and invoice.can_delete %}
+                        <a href="{{ invoice_info.delete_url }}" class="delete ajax-modal">{% trans 'Delete' %}</a>
+                    {% endif %}
+                    {% if not invoice.is_sent %}
+                        {% if can_send %}
+                        <a id="invoice-send-button" href="{{ invoice_info.send_url }}" class="edit button ajax-modal">{% trans "Send" %}</a>
+                        {% endif %}
+                        <a href="{{ invoice_info.edit_url }}" class="edit button" title="{% trans 'Edit' %}">{% trans 'Edit' %}</a>
+                    {% elif not invoice.void %}
+                        {% if not invoice.is_paid %}
+                        <a href="{{ invoice_info.collection_url }}" class="edit button ajax-modal" title="{% trans "Record Payment" %}">{% trans "Record Payment" %}</a>&nbsp;
+                        {% endif %}
+                        {% if not invoice.amount_collected %}
+                        <a href="{{ invoice_info.void_url }}" class="edit button ajax-modal" title="{% trans "Void Invoice" %}">{% trans "Void" %}</a>&nbsp;
+                        {% endif %}
+                    {% endif %}
+                </div>
+
+            </nav>
+
+        </footer>
+    </section>
+</div>
+
+{% endwith %}
+{% endblock %}
+
+
+{% block extra_js %}
+    {% include "javascript/collaborator.js.html" %}
+    {% compress js %}
+    <script type="text/javascript" src="{{ STATIC_URL }}js/components/Comment.js"></script>
+    <script type="text/javascript" src="{{ STATIC_URL }}js/components/trackedObject.js"></script>
+    <script type="text/javascript" src="{{ STATIC_URL }}js/apps/invoices/InvoiceDetail.js"></script>
+    {% endcompress %}
+    <script type="text/javascript">
+        var bootstrap = []; //THIS IS WHERE BACK END JSON DUMP WOULD GO i.e. {# jsonize comment_list #};
+
+        $$.page = {
+            type: 'detail',
+            category: 'invoices',
+            comments: new $$.Comments(bootstrap),
+            commentsEl: ($('.comments').length > 0) ? $('.comments') : '.comments'
+        };
+
+        $$.page.comments.view = new $$.CommentsListView({
+            collection: $$.page.comments,
+            el: $$.page.commentsEl
+        });
+
+        {% load client_tags %}
+        {% get_profiles client as profile_list %}
+        $$.userProfiles = {% jsonize profile_list %};
+        new $$.TrackedObjectAppView();
+        new $$.InvoiceDetailAppView();
+    </script>
+{% endblock %}

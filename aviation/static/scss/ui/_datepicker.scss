@@ -1,0 +1,99 @@
+.ui-datepicker {
+  width: 250px;
+  height: auto;
+  position: absolute;
+  cursor: default;
+  top: 0;
+  left: 0;
+  display:none;
+  padding:11px;
+  background:$grey-texture;
+  border:$solid;
+  z-index:25000;
+  @include border-radius;
+  @include box-shadow(2px 2px 0px $grey-l3);
+
+  table {
+    margin-bottom:0;
+  }
+  tbody {
+    border:0;
+  }
+  tr {
+    &:hover {
+      background:transparent;
+    }
+  }
+  td {
+    text-align:center;
+    line-height:1;
+    width:14%;
+    border:0 !important;
+    padding:0;
+    height:auto;
+
+
+    a {
+      width:80%;
+      margin:2px auto;
+      padding:6px 0 5px 0;
+      text-align:center;
+      &.ui-state-active {
+          background: $blue;
+          color: $white;
+      }
+    }
+  }
+  a {
+    color:$grey-l2;
+    display:block;
+    @include border-radius(2px);
+    
+    &:hover {
+      color:$blue;
+      background-color:$grey-l4;
+    }
+  }
+}
+
+.ui-datepicker-title {
+  text-align:center;
+  font-weight:$bold;
+  @include font-size(16, 22);
+  margin-bottom:11px;
+  text-transform:uppercase;
+  letter-spacing:0.1em;
+}
+
+.ui-datepicker-prev,
+.ui-datepicker-next {
+  position:absolute;
+  top:11px;
+  z-index:999;
+  cursor:pointer; 
+  width:20px;
+  overflow:hidden;
+
+span:before {
+  @include font-size(19,19);
+  padding-bottom:3px;
+  font-family: HelveticonsRegular;
+}
+
+  //@include icon(16px, 16px);
+}
+
+.ui-datepicker-prev {
+  left:20px;
+
+}  
+.ui-datepicker-next {
+  right:20px;
+  padding-left:2px;
+  
+}
+
+.ui-datepicker-today a{
+  color:$orange;
+  background-color:$white;
+}

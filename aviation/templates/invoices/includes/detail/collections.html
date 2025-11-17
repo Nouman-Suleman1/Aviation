@@ -1,0 +1,36 @@
+{% load i18n awarnys_tags row_tags %}
+
+<section class="payments">
+   <div class="table-wrapper">
+       <table>
+            <thead>
+                <tr>
+                    <td>{% trans "Transaction History" %}</td>
+                    <td>{% trans "Amount" %}</td>
+                    <td>{% trans "Balance" %}</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td colspan="2">{% blocktrans with date=invoice.date_sent %}Invoice sent on {{ date }}{% endblocktrans %}</td>
+                    <td>${{ invoice.transaction.amount|currency }}</td>
+                </tr>
+                {% for transaction in collections %}
+                <tr>
+                    <td>
+                        {% with date=transaction.date_transacted|date %}
+                        {% if transaction.payee %}
+                            {% blocktrans with payee=transaction.payee|info %}Payment received from {{ payee }} on {{ date }}{% endblocktrans %}
+                        {% else %}
+                            {% blocktrans %}Payment received on {{ date }}{% endblocktrans %}
+                        {% endif %}
+                        {% endwith %}
+                    </td>
+                    <td>${{ transaction.amount|currency }}</td>
+                    <td>${{ transaction.amount_owed|currency }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>

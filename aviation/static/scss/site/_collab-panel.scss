@@ -1,0 +1,29 @@
+.acceptance-collaboration-panel {
+	border-left:$dark-rule;
+	@include box-shadow(3px 1px 20px rgba(0,0,0,0.5) inset, -1px 0 0 rgba(255,255,255,1));
+	p {
+		font-family:$serif;
+	}
+
+	article {
+		@include wrap;
+		padding-top:11px;
+		padding-bottom:10px;
+		position:relative;
+		border-bottom: 1px solid $grey-d4;
+		border-top: 1px solid $grey-d1;
+		&:first-child {
+			border-top:0;
+		}
+	}
+	.actions{
+		margin-top:11px;
+	}
+}
+#acceptance  {
+	border-bottom:1px solid $grey-d1;
+
+	h1 {
+		display:none;
+	}
+}

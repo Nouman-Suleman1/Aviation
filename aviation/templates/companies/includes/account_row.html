@@ -1,0 +1,41 @@
+{% load i18n %}
+{% load row_tags %}
+{% load get_service_accounts_for_account from service_account %}
+
+<tbody id="accounts-{{ account_type }}" {% if not accounts %} class="empty"{% endif %} data-account-type="{{ account_type }}">
+    <tr>
+        <th colspan="4">
+            <div>
+                <strong>{{ label }}</strong>
+                <span class="count">{% with accounts|length as count %}
+                    {{ count }} {% trans "account" %}{{ count|pluralize }}
+                {% endwith %}</span>
+            </div>
+        </th>
+    </tr>
+    {% for depth, account in accounts %}
+        <tr id="account-{{ account.pk }}"
+            class="account{% if not account.active %} is-inactive{% endif %}{% if depth != 0 %} sub-account{% endif %} depth-{{ depth }}"
+            data-id="{{ account.pk }}"
+            data-name="{{ account.title }}"
+            data-type="{{ account.account_type }}",
+            data-depth="{{ depth }}">
+            <td class="account-name">{{ account.title }}</td>
+            <td class="account-type">{{ account.get_account_type }}</td>
+            {% if profile %}
+                {% get_service_accounts_for_account account as service_accounts %}
+                {% if service_accounts %}
+                    <td>
+                    <span class="pictogram">&#128179;</span>
+                    {% for svc in service_accounts %}
+                        {{svc.financial_account_number}}
+                    {% endfor %}
+                    </td>
+                {% endif %}
+            {% endif %}
+            <td class="account-actions">
+                <a href="{{ account_info.edit_url }}" class="ajax-manual-modal">{% trans 'Edit' %}</a>
+            </td>
+        </tr>
+    {% endfor %}
+</tbody>

@@ -1,0 +1,16 @@
+{% load i18n %}
+
+<form action="{{ current_url }}" method="post">
+    {% csrf_token %}
+    <header>
+        <h1>{% trans 'Set default expense reviewer' %}</h1>  
+    </header>
+    <div class="content">
+        {% include "forms/input.html" with field=form.reviewer %}
+    </div>
+    
+    <div class="footer">
+        <a class="cancel" href="{{ trip_info.detail_url }}">{% trans 'Cancel' %}</a>
+        <input type="submit" class="button" value="{% trans 'Save' %}">
+    </div>
+</form>

@@ -1,0 +1,118 @@
+{% load i18n json compress %}
+<!DOCTYPE html>
+<head>
+    <meta charset="utf-8">
+    <title>{% block head_title %}{% endblock %}Aviation&reg; by Awarnys&reg;</title>
+	<meta name="googlebot" content="index,follow">
+	<meta name="robots" content="index,follow">
+	<meta name="description" content="User-friendly and secure online aviation accounting and adminstration">
+	<meta name="keywords" content="executive jet management, aviation management, aircraft management company, aviation asset management, aviation audit management, flight operations management, aircraft logbook software, aviation data management, aircraft management software">
+
+    <meta name="author" content="" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="shortcut icon" type="image/ico" href="{{ STATIC_URL }}img/favicon-temp.ico" />
+    <link rel="shortcut icon" type="image/png" href="{{ STATIC_URL }}img/favicon-temp.png?" />
+	<link rel="apple-touch-icon-precomposed" sizes="144x144" href="{{ STATIC_URL }}img/Icon-144.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="{{ STATIC_URL }}img/Icon-114.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="{{ STATIC_URL }}img/Icon-72.png">
+    <link rel="apple-touch-icon-precomposed" href="{{ STATIC_URL }}img/Icon-57.png">
+
+{#    <script type="text/javascript" src="//use.typekit.net/mqg2qjj.js"></script>#}
+{#    <script type="text/javascript">try{Typekit.load();}catch(e){}</script>#}
+
+    <script src="https://cdn.lr-in.com/LogRocket.min.js" crossorigin="anonymous"></script>
+    <script>window.LogRocket && window.LogRocket.init('ndy2wl/awarnys');</script>
+
+    <link rel="stylesheet" href="{{ STATIC_URL }}marketing/css/master.css" media="screen, handheld" />
+    <link rel="stylesheet" href="{{ STATIC_URL }}marketing/css/mid.css" media="screen and (min-width: 48em)" />
+    <link rel="stylesheet" href="{{ STATIC_URL }}marketing/css/enhanced.css" media="screen and (min-width: 58em)" />
+    <link rel="stylesheet" href="{{ STATIC_URL }}marketing/css/print.css" media="print" />
+    <!--[if (lt IE 9) & (!IEMobile)]>
+        <link rel="stylesheet" href="{{ STATIC_URL }}marketing/css/mid.min.css" media="screen" />
+        <link rel="stylesheet" href="{{ STATIC_URL }}marketing/css/enhanced.min.css" media="screen" />
+        {% comment %} Hard coding required for proper functionality {% endcomment %}
+        <style media="screen" type="text/css">
+            .home .hero,
+            .tour .hero-blurb,
+            .block.with-icon h2 { -ms-behavior: url('/static/marketing/misc/backgroundsize.min.htc'); }
+        </style>
+    <![endif]-->
+</head>
+
+<body{% block body_class %}{% endblock %}>
+
+    <header>
+        <div class="wrapper">
+            <a href="{% url 'homepage' %}" class="logo">
+                <span data-picture data-alt="Aviation&reg; by Awarnys&reg; (logo)">
+                    <span data-src="{{ STATIC_URL }}marketing/img/awarnys-aviation-logo-horiz.png"></span>
+                    <span class="stacked" data-src="{{ STATIC_URL }}marketing/img/awarnys-aviation-logo-stacked.png" data-media="screen and (min-width: 48em)"></span>
+                    <!--[if (lt IE 9) & (!IEMobile)]><span data-src="{{ STATIC_URL }}marketing/img/awarnys-aviation-logo.png"></span><![endif]-->
+                    <noscript><img src="{{ STATIC_URL }}marketing/img/awarnys-aviation-logo-stacked.png" alt="Aviation&reg; by Awarnys&reg; (logo)"></noscript>
+                </span>
+            </a>
+
+            <nav>
+                <ul class="top-home-links">
+                    <li><a href="{% url 'marketing-help' %}" class="home-links hidden">Help</a></li>
+                    <li ><a href="{% url 'marketing-contact' %}" class="home-links">Contact Us</a></li>
+                </ul>
+                <ul class="zero">
+                    {% url 'marketing-tour' as tour_url %}
+                    <li><a href="{{ tour_url }}" class="button hidden"{% if request.path == tour_url %} class="current"{% endif %}>Tour</a></li>
+                    {% url 'marketing-signup' as sign_up_url %}
+                    <li><a id="signup-button" href="{{ sign_up_url }}" class="button"{% if request.path == sign_up_url %} class="current"{% endif %}>Sign up</a></li>
+                    {% url 'identity-login' as login_url %}
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    {% block content %}{% endblock %}
+
+    <footer>
+        <div class="wrapper">
+            <p>
+                <a href="{% url 'marketing-security' %}" class="home-links bottom-links">Security</a>
+                <a href="{% url 'marketing-tos' %}"  id="middle-botom-home-link" class="home-links bottom-links">Terms of Service</a>
+                <a href="{% url 'marketing-privacy' %}" class="home-links bottom-links">Privacy Policy</a>
+            </p>
+            <p class="copyright">&copy; {% now 'Y' %} Awarnys, LLC. All Rights Reserved. Patent Pending.</p>
+        </div>
+    </footer>
+
+    <script type="text/javascript">
+        window.aviation = {};
+    </script>
+
+    {% block extra_js %}{% endblock %}
+
+    <script src="{{ STATIC_URL }}marketing/js/build/vendor.js"></script>
+    <script src="{{ STATIC_URL }}marketing/js/build/templates.js"></script>
+    <script src="{{ STATIC_URL }}marketing/js/build/app.js"></script>
+    <script type="text/javascript" src="{{ STATIC_URL }}js/common/polling.js"></script>
+<!--    <script src="//rum-static.pingdom.net/pa-5ac6f0284c407700070005cd.js" async></script>-->
+
+    <script src="//d2wy8f7a9ursnm.cloudfront.net/v7/bugsnag.min.js"></script>
+    <script>Bugsnag.start({ apiKey: 'e6da90cf30236ad783ba17c9342be237' })</script>
+
+    <script type="text/javascript">
+    $(document).ajaxSend(function(event, xhr, settings) {
+      if (!(/^http:.*/.test(settings.url) || /^https:.*/.test(settings.url))) {
+        xhr.setRequestHeader("X-CSRFToken", "{{csrf_token}}");
+      }
+    });
+    </script>
+    <script>
+      (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+      (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+      m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+      })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
+
+      ga('create', 'UA-44205655-3', 'aviation.com');
+      ga('send', 'pageview');
+    </script>
+</body>
+</html>

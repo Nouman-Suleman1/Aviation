@@ -1,0 +1,57 @@
+{% load i18n row_tags expenses_tags set_tag awarnys_tags %}
+
+{% if expense_info.is_paid %}
+    {% if is_expense %}
+        {% with account=payment_lineitem.account|info|default:_('&lt;unknown&gt;') date=expense.date_paid|date:"SHORT_DATE_FORMAT" %}
+        {% if not payment_lineitem.account %}
+            {% set as account %}<span class="invalid">{{ account|default:_('&lt;unknown&gt;') }}</span>{% endset %}
+        {% endif %}
+        {% if date %}
+            {% if expense.errors.date_paid %}
+                {% set as date %}<span class="invalid">{{ date }}</span>{% endset %}
+            {% endif %}
+            {% blocktrans %}Paid from {{ account }} on {{ date }}{% endblocktrans %}
+        {% else %}
+            {% blocktrans %}Paid from {{ account }}{% endblocktrans %}
+        {% endif %}
+        {% endwith %}
+    {% else %}
+        {% trans 'Paid' %}
+    {% endif %}
+        {% with numbers=expense_info.payment_numbers %}
+            {% if numbers|length == 1 %}
+                {% render as number %}
+                    {% blocktrans with number=numbers.0 context "check number" %}#{{ number }}{% endblocktrans %}
+                {% endrender %}
+                {% blocktrans %}(check {{ number }}){% endblocktrans %}
+            {% elif numbers %}
+                {% render as number_list %}
+                    {% for number in numbers %}{% blocktrans context "check number" %}#{{ number }}{% endblocktrans %}{% if not forloop.last %}, {% endif %}{% endfor %}
+                {% endrender %}
+                {% blocktrans %}(checks {{ number_list }}){% endblocktrans %}
+            {% endif %}
+        {% endwith %}
+{% else %}
+    <span class="payment-status unpaid">{% trans 'Unpaid' %}</span>
+    {% if request.user_profile.is_admin %}
+
+        {% with company=payment_lineitem.account.company|default:_('&lt;unknown&gt;') date=expense.date_due|date:"SHORT_DATE_FORMAT" %}
+        {% if date %}
+            {% if expense.errors.date_due %}
+                {% set as date %}<span class="invalid">{{ date }}</span>{% endset %}
+            {% endif %}
+            {% blocktrans %}To be paid by {{ company }} by {{ date }}{% endblocktrans %}
+        {% else %}
+            {% blocktrans %}To be paid by {{ company }}{% endblocktrans %}
+        {% endif %}
+        {% endwith %}
+    {% endif %}
+{% endif %}
+{% for payment in expense_info.payments %}
+    <div>
+        {% collection_lineitem payment.transaction %}
+        {% blocktrans with amount=payment.transaction.amount|currency company=lineitem.account.company account=lineitem.account date=payment.transaction.date_transacted|date:"SHORT_DATE_FORMAT" %}
+            ${{ amount }} paid from {{ company }} {{ account }} on {{ date }}
+        {% endblocktrans %}
+    </div>
+{% endfor %}

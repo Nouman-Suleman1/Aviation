@@ -1,0 +1,41 @@
+{% load i18n %}
+
+<div id="edit-person-dialog">
+    <form id="people-new-form" enctype="multipart/form-data" class="add billing-edit" action="{% url 'client-profile-add' %}" method="post" class="group-errors">
+        {% csrf_token %}
+        <header>
+            <h1>{% trans 'Add Person' %}</h1>
+        </header>
+        <div class="content">
+            <div class="error-message" style="display: none;"></div>
+            <div class="primary-secondary-content">
+                <div class="primary-content">
+                    <div class="field-wrapper">
+                        {{ form.errors }}
+
+                        {% include "forms/input.html" with field=form.first_name %}
+                        {% include "forms/input.html" with field=form.last_name %}
+                        {% include "forms/input.html" with field=form.email %}
+                    </div>
+                </div><!-- div.primary-content -->
+                <div class="secondary-content">
+                    <div class="field-wrapper">
+                        <div class="make-inactive field checkbox">
+                            <label for="{{ form.active.auto_id }}" title="{{ form.active.help_text }}">
+                                {{ form.active }}
+                                {{ form.active.label }}
+                            </label>
+                            <label for="{{ form.admin.auto_id }}" title="{% trans "Has administrative permissions." %}">
+                                {{ form.admin }} {{ form.admin.label }}
+                            </label>
+                        </div>
+                    </div>
+                </div><!-- div.secondary-content -->
+            </div><!-- div.primary-secondary-content -->
+        </div><!-- div.content -->
+        <div class="footer">
+            <a class="cancel">{% trans 'Cancel' %}</a>
+            <input id="add-person-button" type="submit" class="button" value="{% trans 'Add' %}">
+        </div><!-- div.footer -->
+    </form>
+</div>

@@ -1,0 +1,14 @@
+{% extends 'manage/base.html' %}
+{% load i18n %}
+
+{% block head_title %}{% trans 'Manage Categories' %}{% endblock %}
+
+{% block content %}
+<section id="categories-index-blank" class="view blank" data-awarnys-class="categories-index manage">
+	<h1>{% trans 'You have no categories.' %}</h1>
+	<p>{% trans 'Categories are used to classify income and expense line items.' %}</p>
+	<a href="{% url 'category-new' %}" class="button ajax-modal">{% trans 'Add your first category' %}</a>
+</section>
+{% endblock %}
+
+{% block extra_js %}{% endblock %}

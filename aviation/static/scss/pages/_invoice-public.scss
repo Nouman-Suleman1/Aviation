@@ -1,0 +1,107 @@
+body.invoice-public {
+    background: $white;
+    #content {
+        position: relative;
+        padding: 70px;
+        #awarnys-logo {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+        }
+
+        h1 {
+            @include font-size(35, 22);
+        }
+
+        .meta {
+            width: 100%;
+            overflow: hidden;
+            margin-bottom: 30px;
+            padding-bottom: 60px;
+            border-bottom: 1px solid #ccc;
+
+            .left {
+                width: 49%;
+                float: left;
+            }
+            .right {
+                width: 49%;
+                float: right;
+            }
+            .from, .to {
+                margin-left: 150px;
+            }
+            div {
+                h2 {
+                    @include font-size(20, 22);
+                }
+                p + p {
+                    text-indent: 0;
+                }
+            }
+            .left, .right, .due, .from, .extra-meta {
+                margin-top: 25px;
+            }
+            .row {
+                clear: both;
+                width: 100%; 
+                margin-top: 15px; 
+                overflow: auto;
+            }
+            .invoice-number {
+                @include font-size(18, 18);
+                margin-left: 30px;
+                display: inline-block;
+            }
+        }
+        .description {
+            margin-bottom: 30px;
+        }
+        .unpaid-total {
+            text-align: right;
+            margin-bottom: 10px!important;
+        }
+        .totals {
+            width: 100%;
+            overflow: hidden;
+            margin-bottom: 20px;
+            h3 {
+                @include font-size(18, 22);
+            }
+            p, .label, .total {
+                float: right;
+            }
+            .total {
+                padding: 0 #{$line/2}px;
+                padding: 0 #{($line/2)/$em}rem;
+            }
+            .label {
+                margin-right: 90px;
+                font-weight: bold;
+            }
+        }
+        td.amount, th.amount {
+            @include wrap;
+            text-align: right;
+        }
+    }
+    table thead {
+        th {
+            width: 4%;
+            padding: 1%;
+        }
+        .item {
+            width: 50%;
+        }
+        .category, .attachments {
+            width: 20%;
+        }
+    }
+    table tbody .th {
+        color: $grey-l1;
+    }
+    .footer {
+        padding-top: 60px;
+        text-align: center;
+    }
+}

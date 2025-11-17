@@ -1,0 +1,10 @@
+<div class="{{ extra_class }} checkbox field {% if field.errors %}error{% endif %}">
+    <label for="{{ field.auto_id }}" title="{% if title %}{{ title }}{% elif field.help_text %}{{ field.help_text }}{% endif %}">
+        {{ field }}
+        {% if label %}
+            {{ label }}
+        {% else %}
+            {{ field.label }}
+        {% endif %}
+    </label>
+</div>

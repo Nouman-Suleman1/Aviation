@@ -1,0 +1,148 @@
+{% extends 'base_2cols.html' %}
+{% load awarnys_tags obj_perms humanize i18n compress %}
+
+{% block head_title %}{% trans 'Aircraft Details' %}{% endblock %}
+{% block awarnys_class %}aircraft{% endblock %}
+
+{% block content %}
+<div class="view show-panel">
+<section id="aircraft" class="view show panel">
+	<header>
+        <h1>
+			Aircraft Details
+		</h1>
+		<nav class="actions">
+            {% if not tracked.active %}
+            <span class="inactive badge" title="{#This aircraft was made inactive on 12/12/12.#}">Inactive</span>
+            {% endif %}
+			<a href="{% url 'expenses' %}?aircraft={{ tracked.id }}" class="related-link">
+				{% trans 'Aircraft expenses' %}
+			</a>
+			{% if tracked|check_perm:profile.permissions.edit %}
+			{% with aircraft_info=tracked|info %}
+			<a href="{{ aircraft_info.edit_url }}" class="edit button">{% trans "Edit" %}</a>
+			{% endwith %}
+			{% endif %}
+		</nav>
+	</header>
+	<section class="about">
+		<div class="meta table-wrapper">
+			<table class="meta">
+				<tbody>
+                    <tr>
+						<th>{% trans 'Make' %}</th>
+						<td>{{ tracked.make }}</td>
+					</tr>
+                    <tr>
+						<th>{% trans 'Model' %}</th>
+						<td>{{ tracked.model }}</td>
+					</tr>
+                    <tr>
+						<th>{% trans 'Tail Number' %}</th>
+						<td>{{ tracked.tail_number }}</td>
+					</tr>
+					<tr>
+						<th>{% trans 'Owned by' %}</th>
+						<td>{{ tracked.owner|default_if_none:"Unknown" }}</td>
+					</tr>
+                    {% if request.awarnys_service_level.has_invoicing %}
+					<tr>
+						<th>{% trans 'Rate' %}</th>
+						<td>${{ tracked.rate|default_if_none:"0"|intcomma }} / hr</td>
+					</tr>
+                    {% endif %}
+					{% if tracked.engine_hours %}
+					<tr>
+						<th>{% trans 'Engine Hours' %}</th>
+						<td>{{ tracked.engine_hours }}</td>
+					</tr>
+					{% endif %}
+					<tr>
+						<th>{% trans 'Carrying capacity' %}</th>
+						<td>{{ tracked.carrying_capacity|default_if_none:"0"|intcomma }} lbs</td>
+					</tr>
+					<tr>
+						<th>{% trans 'Fuel capacity' %}</th>
+						<td>{{ tracked.fuel_capacity|default_if_none:"0"|intcomma }} gal</td>
+					</tr>
+					{% if tracked.date_purchased %}
+					<tr>
+						<th>{% trans 'Purchase Date' %}</th>
+						<td>{{ tracked.date_purchased|date:"SHORT_DATE_FORMAT" }}</td>
+					</tr>
+					{% endif %}
+					{% if tracked.purchase_price %}
+					<tr>
+						<th>{% trans 'Purchase Price' %}</th>
+						<td>${{ tracked.purchase_price|intcomma }}</td>
+					</tr>
+					{% endif %}
+					{% if tracked.date_sold %}
+					<tr>
+						<th>{% trans 'Sale Date' %}</th>
+						<td>{{ tracked.date_sold|date:"SHORT_DATE_FORMAT" }}</td>
+					</tr>
+					{% endif %}
+					{% if tracked.sale_price %}
+					<tr>
+						<th>{% trans 'Sale Price' %}</th>
+						<td>${{ tracked.sale_price|intcomma }}</td>
+					</tr>
+					{% endif %}
+					<tr>
+						<th>{% trans 'Serial number' %}</th>
+						<td>{{ tracked.serial_number }}</td>
+					</tr>
+					<tr>
+						<th>{% trans 'Attachment(S)' %}</th>
+						<td>
+							<ul id="receipts-list">
+                                {% for attachment in attachments %}
+                                    {% include "attachments/attachment_row.html" %}
+                                {% empty %}
+                                    <li>{% trans "This aircraft has no attachments" %}</li>
+								{% endfor %}
+							</ul>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</section>
+
+</div>
+<footer>
+    <nav class="actions">
+        {% with aircraft_info=tracked|info %}
+        {% if tracked|check_perm:profile.permissions.edit and aircraft_info.can_delete %}
+            <a class="delete ajax-modal" href="{{ aircraft_info.delete_url }}" data-original-title="{% trans 'Delete this aircraft' %}">
+                <span class="label">{% trans 'Delete this aircraft' %}</span>
+            </a>
+        {% endif %}
+        {% if tracked|check_perm:profile.permissions.edit %}
+            <a href="{{ aircraft_info.edit_url }}" class="edit button">{% trans 'Edit' %}</a>
+        {% else %}
+            <strike class="edit button disabled" style="text-decoration: strike-through">{% trans 'Edit' %}</strike>
+        {% endif %}
+        {% endwith %}
+    </nav>
+</footer>
+{% endblock %}
+
+
+{% block extra_js %}
+    {% compress js %}
+    <script type="text/javascript" src="{{ STATIC_URL }}js/apps/Aircraft.js"></script>
+    <script type="text/javascript">
+        new $$.AircraftDetailAppView();
+    </script>
+    <script type="text/javascript">
+        $('a[data-receipt-preview]').imgPreview({
+            containerID: 'receipt-previewer',
+            preloadImages: true,
+            distanceFromCursor: {top: -220, left: 'auto'},
+            dataAttr: 'receipt-preview'
+        });
+    </script>
+    {% endcompress %}
+{% endblock %}

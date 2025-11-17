@@ -1,0 +1,104 @@
+/* @group Colors */
+
+//Base Colours
+$bg: rgb(246,245,242);
+$grey: rgb(92,89,85);
+$white: rgb(253,253,252);
+
+//Brand Colours
+$blue: rgb(36,168,224);
+$orange: #eb7624;
+$maroon: rgb(97,72,81);
+
+//Utility Colours
+$red: rgb(173,30,53);
+$yellow: rgb(206,187,48);
+$green: rgb(108,154,115);
+
+//Variations
+
+// Darker
+$grey-d1: rgb(77,73,63);
+$grey-d2: rgb(60,57,50);
+$grey-d3: rgb(42,40,37);
+$grey-d4: rgb(31,31,29);
+
+// Lighter
+$grey-l1: rgb(96,91,90);
+$grey-l2: rgb(133,128,118);
+$grey-l3: rgb(170,167,159);
+$grey-l4: rgb(208,206,201);
+$grey-l5: rgb(231,229,225);
+$grey-l6: rgb(247,247,247);
+$extra-light-grey: rgb(238,235,230);
+$light-yellow: #f0efb7;
+$light-blue: #ECF7FB;
+
+$dark-orange: rgb(152,93,63);
+$dark-blue: rgb(17,117,188);
+$dark-maroon: rgb(60,47,52);
+$dark-red: rgb(89,41,38);
+$dark-green: rgb(68,90,69);
+$dark-yellow: rgb(140,137,58);
+
+
+/* @end */
+
+/* @group Textures */
+
+$light-texture: $bg image-url("light-texture.png") repeat;
+$dark-texture: $grey-d2 image-url("dark-texture.png") repeat;
+$grey-texture: $grey-l5 image-url("light-grey-texture.png") repeat;
+$mid-grey-texture: $grey image-url("grey-texture.png") repeat;
+
+/* @end */
+
+/* @group Font Stacks */
+
+$serif: ff-meta-serif-web-pro, Georgia, Times, serif;
+$sans: ff-meta-web-pro, sans-serif;
+$condensed: ff-meta-web-pro-condensed, sans-serif;
+
+/* @end */
+
+/* @group Font Sizes */
+
+$font-size: 14;
+$text-size: 16;
+$line: 22;
+$em: $text-size * 1;
+
+/* @end */
+
+/* @group Font Weights */
+
+$thin: 100;
+$light: 300;
+$regular: 400;
+$medium: 500;
+$semibold: 600;
+$bold: 700;
+$extrabold: 800;
+$black: 900;
+
+/* @end */
+
+/* @group Borders */
+
+$solid: 1px solid $grey-l4;
+$subtle: 1px solid $grey-l5;
+$dark-rule: 1px solid $grey-d4;
+$light-rule: 1px solid $grey;
+
+/* @end */
+
+/* @group View Panel Grid */
+
+$column: 100% / 16;
+
+// Column Units EG) $c16 * 8 = 50% OR $c8 * 6 = 75%
+$c4: 25%;
+$c8: 12.5%;
+$c16: 6.25%;
+
+/* @end */

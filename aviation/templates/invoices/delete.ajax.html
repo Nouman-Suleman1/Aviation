@@ -1,0 +1,25 @@
+{% load i18n awarnys_tags %}
+
+<form action="{{ current_url }}" method="post" class="ajax-submit">
+    {% csrf_token %}
+    <header>
+        <h1>{% trans 'Delete invoice' %}</h1>
+    </header>
+    <div class="content">
+        <p>
+            {% trans 'Are you sure you want to delete this invoice? There is no undo.' %}
+        </p>
+    </div>
+    <div class="footer">
+        {% with info=object|info %}
+            <a class="cancel" href="{{ info.detail_url }}">{% trans 'Cancel' %}</a>
+        {% endwith %}
+        <input type="submit" class="button blue" value="{% trans 'Yes, delete this invoice.' %}" name="">
+        <input type="hidden" name="next" id="next" value="" />
+    </div>
+</form>
+
+<script type="text/javascript">
+    var old_url = document.referrer;
+    $('#next').val(old_url);
+</script>

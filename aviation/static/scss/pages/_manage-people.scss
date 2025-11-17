@@ -1,0 +1,354 @@
+.inactive-users {
+    .active {
+        display: none !important;
+    }
+}
+
+.active-users {
+    .active {
+        display: block;
+    }
+}
+
+.user-account {
+	@include wrap;
+	padding:0;
+	margin-left:11px;
+	margin-right:11px;
+	text-align: center;
+	width:$c8*3.7;
+
+	&:nth-child(odd) {
+		clear:none;
+	}
+
+	[data-icon]:before {
+		font-size: 2.3em;
+		top: 10px;
+		margin-right: 0px;
+		display: block;
+		height: 20px;
+		width: 20px;
+	}
+	.edit {
+		float: left;
+		margin-left: 4%;
+		position: static;
+		font-size: 1em;
+		background-color: #aaa79f;
+		color: #fff;
+		@include border-radius(2px);
+		line-height: 20px;
+		border: 1px solid #777;
+		@include box-shadow(2px -1px 0px $white);
+		@include transition-property("background");  
+    	@include transition-duration("0.2s");
+
+		&:hover {
+			background-color: #777;
+		}
+	}
+	.badge  {
+		margin-top:5px;
+	}
+	.unconfirmed {
+		background-color: #aaa79f;
+	}
+	&.inactive {
+		display:none;
+		opacity:.6;
+	}
+	.user-info {
+		position:relative;
+		overflow:hidden;
+		background:$white;
+		min-height:90px;
+		@include wrap;
+		padding:11px;
+	}
+	&:hover {
+		.slide-button {
+			top:0;
+		}
+	}
+	h3 {
+		font-size: 1em;
+	}
+	img {
+		display: block;
+		margin: 0 auto;
+	}
+
+	.readonly-person-dialog {
+		display: none;
+	}
+}
+
+.current-user {
+	h3 {
+		color: #eb7624;
+	}
+}
+
+.display-all { 
+	.user-accounts {
+		.user-account.inactive {
+			display:block;
+		}
+	}
+}
+
+#people-new-form, #people-edit-form, .read-only-profile {
+    position: relative;
+    width: 100% !important;
+    
+    //elements
+
+    .input label {
+        display: none;
+    }
+
+    h3 {
+		margin: 20px 0;
+	}
+
+	//containers
+
+    #fieldset_id_admin {
+        margin-bottom: 30px;
+        label {
+            padding: 0;
+        }
+    }
+
+    .primary-content {
+    	overflow: hidden;
+    }
+
+    .profile {
+    	overflow: hidden;
+
+    	//elements
+
+    	h3 {
+    		margin-top: 0;
+    	}
+    }
+
+    .spinner {
+    	background-position: 0 0;
+		background-size: cover;
+    }
+
+    .basic-info, .secondary-content .field-wrapper {
+    	float: right;
+    	width: 85%;
+
+    	input {
+    		width: 100%;
+    		margin-bottom: 0;
+    	}
+
+    	.field:nth-child(1),
+    	.field:nth-child(2) {
+        	width: 49%;
+        	clear: both;
+        	display: inline-block;
+        }
+
+        .field:nth-child(2) {
+        	margin-left: 1%;
+        }
+
+        .checkbox input {
+        	width: auto;
+        	margin-right: 5px;
+        }
+
+        .checkbox label {
+        	margin-right: 20px;
+        }
+    }
+
+    .avatar-management {
+    	float: left;
+    	width: auto;
+    	overflow: hidden;
+    	position: relative;
+
+    	&:hover .photo-overlay,
+    	&.empty .photo-overlay {
+    		display: block;
+			width: 50px;
+			height: 30px;
+			margin: 11px auto;
+			position: absolute;
+			top: 8px;
+			left: 8px;
+			background-color: #fff;
+			color: #000;
+			font-size: .8em;
+			padding: 5px;
+			border: 1px solid black;
+    	}
+
+    	.photo-overlay {
+    		display: none;
+    	}
+
+    	input {
+	        display: none;
+	    }
+    }
+
+    .er-badge {
+    	display: block;
+		margin-top: 10px;
+  		margin-bottom: 10px;
+    }
+
+    .billing-info {
+    	margin-top: 10px;
+    	float: left;
+    }
+
+    .secondary-content {
+
+    	.field-wrapper {
+    		width: 100%;
+    	}
+    	
+    	//elements
+    	
+    	.checkbox label {
+    		padding: 0;
+    	}
+
+    	//containers
+    	.fieldset {
+    		margin-top: 8px;
+    		
+    		input {
+    			width: 98%;
+    		}
+
+    		.email {
+    			float: left;
+    			width: 49%;
+    			overflow: hidden;
+    		}
+
+    		.password-fields {
+    			float: right;
+    			width: 49%;
+    			overflow: hidden;
+    			margin-bottom: 20px;
+
+    			.field:nth-child(2) {
+		        	margin-left: 0;
+		        }
+
+	    		.input {
+	    			width: 100%;
+	    		}
+
+    			input {
+    				float: right;
+    			}
+    		}
+    	}
+    }
+
+    .instructions {
+    	width: 100%;
+    	padding-top: 6px;
+    }
+
+    .footer {
+    	clear: both;
+    }
+}
+
+.read-only-profile {
+	span {
+		display: block;
+	}
+
+	.basic-info {
+		span {
+			margin-left: 30px;
+		}
+	}
+
+	.user-status {
+		margin-left: 115px;
+
+		span {
+			display: inline-block;
+			margin-right: 20px;
+		}
+	}
+
+	.billing-info {
+		@include clearfix;
+		width: 100%;
+		margin-bottom: 25px;
+
+		>div {
+			width: 48%;
+			float: left;
+
+			&:first-child {
+				float: left;
+			}
+
+			&:last-child {
+				float: right;
+			}
+
+		}
+	}
+}
+
+#people-new-form.add .secondary-content .field-wrapper {
+	width: 92%;
+}
+
+#profile {
+	.checkbox.field {
+		margin-left:$c8*2;
+		margin-bottom:44px;
+	}
+	#id_password-old_password {
+		margin-bottom:33px;
+	}
+	#new-password h3{
+		width:$c8*2;
+		@include wrap;
+		text-align:right;
+	}
+	.with-photo {
+		.button {
+			margin-right:1em;
+		}
+	}
+
+}
+.inactive-switch,
+.default-reviewer {
+	@include wrap;
+	margin-bottom:22px;
+	text-indent:0;
+}
+@media screen and (min-width: 42em) {
+	.inactive-switch {
+		float:right;
+		width:$c8*4;
+		text-align:right;
+	}
+	.default-reviewer {
+		float:left;
+		width:$c8*4;
+		margin-top: 20px;
+	}
+}

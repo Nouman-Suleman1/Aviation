@@ -1,0 +1,20 @@
+{% load i18n %}
+
+<div id="warning-message">
+    {% block modal_header %}
+    <header>
+        <h1>{% trans 'Confirm Memorized Expense' %}</h1>
+    </header>
+    {% endblock %}
+    <div class="content">
+        <p class="memorized-name-info">
+            {% trans 'Are you sure you want to use Memorized Expense? Any information previously entered will be lost.' %}
+        </p>
+    </div>
+    {% block footer %}
+        <div class="warning-message-buttons">
+            <a id="cancel-use-memorized">Cancel</a>
+            <button href="{% url 'memorized-list' %}" id="ok-use-memorized">OK</button>
+        </div>
+    {% endblock %}
+</div>

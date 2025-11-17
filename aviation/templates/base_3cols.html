@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block head_title %}{{ block.super }}{% endblock %}
+
+{% block logScript %}
+<script src="https://cdn.logr-ingest.com/LogRocket.min.js" crossorigin="anonymous"></script>
+<script>window.LogRocket && window.LogRocket.init('ndy2wl/awarnys');</script>
+{% endblock %}
+
+{% block main %}
+  <div class="view-panel">
+      {% if messages %}
+      <ul class="messages">
+          {% for message in messages %}
+              <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+          {% endfor %}
+      </ul>
+      {% endif %}
+      {% block content %}{% endblock %}
+      {% block right_sidebar %}{% endblock %}
+  </div>
+{% endblock main %}

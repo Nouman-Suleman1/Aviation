@@ -1,0 +1,289 @@
+.ui-selectmenu { 
+	display: block;
+	display: inline-block;
+	position: relative;
+	height: auto;
+	vertical-align: middle;
+	overflow: hidden;
+	zoom: 1;
+	margin:0;
+	padding-bottom:0;
+	cursor: default !important;
+}
+
+.ui-selectmenu-menu {
+	padding:0;
+	margin:0;
+	position:absolute;
+	top: 0;
+	display: none;
+	z-index: 1005; /* z-index: 1005 to make selectmenu work with dialog */
+	background:$white;
+	-moz-border-radius: 0 0 3px 3px;
+	border-radius: 0 0 3px 3px;
+	@include box-shadow(0 1px 1px rgba(0,0,0,0.3));
+    text-align: left;
+    border-top: $solid;
+    border-left: $solid;
+
+	ul {
+		padding:0;
+		margin:0;
+		list-style:none;
+		position: relative;
+		overflow: auto;
+		overflow-y: auto ;
+		overflow-x: hidden;
+		
+	}
+	li {
+		padding:0;
+		margin:0;
+		display: block;
+		white-space: nowrap;
+
+		a {
+			padding: 5px 11px 6px 11px;
+			color: $grey;
+			@include font-size(11.315, 22);
+
+			&:hover{
+				background:rbga(0,0,0,0.1);
+			}
+		}
+	}
+	li a,
+	.ui-selectmenu-status {
+		display: block;
+		padding: 11px;
+		outline:none;
+	}
+	li.ui-state-disabled a,
+	.ui-state-disabled {
+		cursor: default;
+	}
+
+	&.ui-state-active,
+	&.ui-state-active:hover{ 
+	background:rbga(0,0,0,0.1);
+	}
+}
+.ui-selectmenu-open {
+	display: block;
+	li.ui-selectmenu-item-focus a { }
+	li.ui-selectmenu-item-selected { }
+}
+.ui-selectmenu-menu-popup {
+	margin-top: -1px;
+}
+.ui-selectmenu-menu-dropdown { }
+
+
+.ui-selectmenu-menu li.ui-selectmenu-hasIcon a,
+.ui-selectmenu-hasIcon .ui-selectmenu-status {
+	padding-left: 20px;
+	position: relative;
+	margin-left: 5px;
+}
+
+.ui-selectmenu-icon {
+	position:absolute;
+	right:6px;
+	margin-top:-8px;
+	top: 50%;
+}
+.ui-selectmenu-menu li .ui-icon,
+.ui-selectmenu-status .ui-icon {
+	position: absolute;
+	top: 1em;
+	margin-top: -8px;
+	left: 0;
+}
+
+.ui-selectmenu-menu li span,
+.ui-selectmenu-status span {
+	display:block;
+	margin-bottom: .2em;
+}
+.ui-selectmenu-group-label {
+	font-weight: $bold;
+	@include font-size(11.315, 22);
+}
+.ui-selectmenu-menu {
+	li {
+		.ui-selectmenu-item-header {
+			font-weight: $bold;
+			@include font-size(11.315, 22);
+		}
+		.ui-selectmenu-item-footer {
+			//opacity: .8;
+		}
+	}
+}
+
+			.ui-selectmenu{
+				border: none;
+				border-right: $solid;
+				@include border-radius(0);
+				background: $white; 
+				color: $grey;
+				@include font-size(11.315, 22);
+				z-index: 1;
+				height: 2.4em;
+
+				&.ui-state-value-default{
+					color: $orange;
+				}
+				&.ui-state-default .ui-icon { 
+					opacity: 0.2;
+				}
+				&.ui-state-hover .ui-icon,
+				&.ui-state-active .ui-icon { 
+					opacity: 1;
+				}
+
+				.ui-selectmenu-status{
+					white-space: nowrap;
+					padding-left: 11px;
+					padding-right: 22px;
+					display: block;
+				}
+			}
+
+/* for optgroups */
+.ui-selectmenu-menu .ui-selectmenu-group { font-size: 1em; }
+.ui-selectmenu-menu .ui-selectmenu-group .ui-selectmenu-group-label { line-height: 1.4em; display:block; padding: .6em .5em 0; font-weight: bold; }
+.ui-selectmenu-menu .ui-selectmenu-group ul { margin: 0; padding: 0; }
+/* IE6 workaround (dotted transparent borders) */
+* html .ui-selectmenu-menu li { border-color: pink; filter:chroma(color=pink); width:100%; }
+* html .ui-selectmenu-menu li a { position: relative }
+/* IE7 workaround (opacity disabled) */
+*+html .ui-state-disabled, *+html .ui-state-disabled a { color: silver; }
+
+
+
+
+/////////////////MOVE TO PAGE STYLESHEET////////////////////
+//section#trips-show header .ui-selectmenu:hover{
+//	border-color: #0b5788;
+//	background: #127cbc;
+//}
+//
+//section#trips-show header .ui-selectmenu{
+//	border: 1px solid #0e6eab;
+//	padding: 0;
+//	color: white;
+//	width: 20px !important;
+//	height: 20px;
+//	background: transparent;
+//	-webkit-box-shadow: 0 1px 0 #239ccb;
+//	-moz-box-shadow:  0 1px 0 #239ccb;
+//	box-shadow: 0 1px 0 #239ccb;
+//   position: absolute;
+//   right: 10px;
+//   top: 0em;
+//   margin-top: -1px;
+//   outline:  none;
+//}
+//
+//section#trips-show .ui-selectmenu span.ui-selectmenu-icon{ display: none; }
+//section#trips-show .ui-selectmenu.ui-state-active span.ui-selectmenu-status,
+//section#trips-show .ui-selectmenu.ui-state-active:hover span.ui-selectmenu-status{ background-image: url(images/icons/16/gear_black.png) !important;
+// }
+//
+//section#trips-show .ui-selectmenu span.ui-selectmenu-status{
+//	text-indent: -9999em;
+//	padding: 0;
+//	background: url(images/icons/16/gear.png) center center no-repeat !important;
+//	width: 20px;
+//	height: 20px;
+//}
+//
+//section#trips-show .ui-selectmenu-menu ul{
+//	position: absolute;
+//	right: -21px;
+//	top: -1px;
+//}
+//
+//nav.new .ui-selectmenu span.ui-selectmenu-icon{ display: none; }
+//
+//div.nav-panel nav.new,
+//div.nav-panel nav.new div,
+//div.nav-panel nav.new div a{
+//	position: absolute;
+//	left: 0;
+//	right: 0;
+//	bottom: 0;
+//	margin: 0;
+//	height: 28px;
+//	width: 160px !important;
+//	display: block;
+//	padding: 0;
+//	border: none;
+//	background: none;
+//	text-align: center;
+//	outline: none;
+//	-moz-border-radius: 0;
+//	border-radius: 0;
+//}
+//
+//ul.new-nav-select{
+//	width: 140px !important;
+//	left: 10px !important;
+//	right: 0;
+//	top: auto;
+//	margin-top: -30px;
+//	height: auto;
+//	overflow: visible;
+//	padding-bottom: 2px;
+//}
+//
+//div.nav-panel nav.new div a{
+//	border-top: 1px solid #c0c6cc;
+//}
+//nav.new a.ui-selectmenu:active,
+//nav.new a.ui-selectmenu.ui-state-active:hover{
+//	background-color: #b7c2d3;
+//	background: -webkit-gradient(linear, 0% 0%, 0% 100%, from(#8893a7), to(#90a1b5));
+//	background: -moz-linear-gradient(#8893a7, #90a1b5);
+//	border-top: 1px solid #adbbcb;
+//	-webkit-box-shadow: inset 0 1px 0 rgba(0,0,0,0.2);
+//	-moz-box-shadow:  inset 0 1px 0 rgba(0,0,0,0.2);
+//	box-shadow: inset 0 1px 0 rgba(0,0,0,0.2);
+//}
+//
+//nav.new a.ui-selectmenu span.ui-selectmenu-status,
+//nav.new a.ui-selectmenu span.ui-selectmenu-status{
+//	opacity: 0.7;
+//}
+//
+//nav.new a.ui-selectmenu span.ui-selectmenu-status,
+//nav.new a.ui-selectmenu.ui-state-active:hover span.ui-selectmenu-status{
+//	background: url(images/icons/16/add_steel.png) 50% 90% no-repeat !important;
+//	text-indent: -9999em;
+//}
+//
+//ul.new-nav-select::before,
+//ul.new-nav-select::after{
+//	position: absolute;
+//	border-color: transparent;
+//	border-top-color: white;
+//	border-width: 6px;
+//	border-style: solid;
+//	content: "";
+//	display: block;
+//	width: 0;
+//	height: 0;
+//	top: 100%;
+//	right: 50%;
+//	margin-right: -3px;
+//	margin-top: 0;
+//	z-index: 1;
+//}
+//ul.new-nav-select::before{
+//	border-top-color: rgba(0,0,0,0.25);	
+//	margin-top: 1px;
+//}
+/////////////////END MOVE////////////////////
+
+

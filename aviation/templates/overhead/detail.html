@@ -1,0 +1,72 @@
+{% extends 'base_2cols.html' %}
+{% load awarnys_tags obj_perms humanize i18n compress %}
+
+{% block head_title %}{% trans 'overhead Details' %}{% endblock %}
+{% block awarnys_class %}overhead{% endblock %}
+
+{% block content %}
+<div class="view show-panel">
+<section id="overhead" class="view show panel">
+	<header>
+        <h1>
+			Overhead Group Details
+		</h1>
+		<nav class="actions">
+            {% if not tracked.active %}
+            <span class="inactive badge">Inactive</span>
+            {% endif %}
+			<a href="{% url 'expenses' %}?overhead={{ tracked.id }}" class="related-link">
+				{% trans 'Overhead expenses' %}
+			</a>
+			{% if tracked|check_perm:profile.permissions.edit %}
+			{% with overhead_info=tracked|info %}
+			<a href="{{ overhead_info.edit_url }}" class="edit button">{% trans "Edit" %}</a>
+			{% endwith %}
+			{% endif %}
+		</nav>
+	</header>
+	<section class="about">
+		<div class="meta table-wrapper">
+			<table class="meta">
+				<tbody>
+					<tr>
+						<th>{% trans 'Overhead Group Name' %}</th>
+						<td>{{ tracked.title }}</td>
+					</tr>
+					<tr>
+						<th>{% trans 'Description' %}</th>
+						<td>{{ tracked.description }}</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+	</section>
+</section>
+<footer>
+    <nav class="actions">
+        {% with overhead_info=tracked|info %}
+        {% if tracked|check_perm:profile.permissions.edit and overhead_info.can_delete %}
+            <a class="delete ajax-modal" href="{{ overhead_info.delete_url }}" data-original-title="{% trans 'Delete this overhead' %}">
+                <span class="label">{% trans 'Delete this overhead' %}</span>
+            </a>
+        {% endif %}
+        {% if tracked|check_perm:profile.permissions.edit %}
+            <a href="{{ overhead_info.edit_url }}" class="edit button">{% trans 'Edit' %}</a>
+        {% else %}
+            <strike class="edit button disabled" style="text-decoration: strike-through">{% trans 'Edit' %}</strike>
+        {% endif %}
+        {% endwith %}
+    </nav>
+</footer>
+</div>
+{% endblock %}
+
+
+{% block extra_js %}
+    {% compress js %}
+    <script type="text/javascript" src="{{ STATIC_URL }}js/apps/Overhead.js"></script>
+    <script type="text/javascript">
+        new $$.OverheadDetailAppView();
+    </script>
+    {% endcompress %}
+{% endblock %}

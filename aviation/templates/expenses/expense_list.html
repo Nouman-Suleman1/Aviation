@@ -1,0 +1,68 @@
+{% extends "base_2cols.html" %}
+{% load i18n compress %}
+
+{% block head_title %}{% trans 'Expense List' %}{% endblock %}
+{% block awarnys_class %}expenses{% endblock %}
+
+{% block nav %}
+    {% load nav %}
+    {% nav "expenses.accepted" %}
+    {{ block.super }}
+{% endblock %}
+
+{% block main %}
+<div class="filter-panel">
+    {% include "expenses/includes/list/search_form.html" %}
+</div>
+
+<section id="expenses-index" class="expenses index view panel list-app">
+    {% include "expenses/includes/list.html" %}
+</section>
+
+{# Modals #}
+<div id="rename-memorized-modal">
+    {% include "expenses/includes/rename_memorized_expense_modal.html" %}
+</div>
+
+<div id="memorized-delete-modal">
+    {% include "expenses/includes/memorized-delete-modal.html" %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+    {% compress js %}
+    <script type="text/javascript" src="{{ STATIC_URL }}js/components/ListFilterView.js"></script>
+    <script type="text/javascript" src="{{ STATIC_URL }}js/components/ListView.js"></script>
+    <script type="text/javascript" src="{{ STATIC_URL }}js/apps/expenses/ExpenseFilter.js"></script>
+    {% endcompress %}
+    <script type="text/javascript">
+        $$.page = {
+            type: 'list',
+            category: 'expenses'
+        };
+
+        $('#id_payee').autocomplete({
+            source: '{% url "expense-payee-lookup" %}',
+            select: function(e, ui){
+                $$.events.trigger('payee:selected', e, ui);
+            }
+        }).blur(function (evt) {
+            //
+            // make sure we reset location when the user deletes the
+            // the location filter contents
+            //
+            if ($(evt.target).val().length == 0) {
+                $('#id_payee').val('').trigger('change', evt);
+            }
+        });
+
+        $$.memorizedModalUrl = "{% url 'memorized-list' %}";
+        $$.renameMemorizedUrl = "{% url 'rename-memorized' %}";
+        $$.deleteMemorizedUrl = "{% url 'delete-memorized' %}";
+
+        $(document).ready(function(){
+            $$.filter = new $$.ExpenseFilterView();
+            $$.list = new $$.ListView();
+        });
+    </script>
+{% endblock %}

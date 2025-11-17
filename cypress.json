@@ -1,0 +1,14 @@
+{
+    "projectId": "a96f9q",
+    "env": {
+        "email": "doug@brush.cc",
+        "username": "Doug Hosier",
+        "password": "test@123",
+        "sub_id": 2,
+        "sub_account": "awarnys-aviation",
+        "active": 0,
+        "inactive": 1,
+        "claim_link": "http://0.0.0.0:8080/awarnys-aviation/claim/70f6cd089146b71848f6/"
+    },
+    "baseUrl": "http://0.0.0.0:8080/"
+}

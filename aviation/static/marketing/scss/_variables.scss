@@ -1,0 +1,45 @@
+/* Typography */
+$sans-serif: "Helvetica Neue", Helvetica, Arial, sans-serif;
+$serif: Georgia, Times, "Times New Roman", serif;
+
+$proxima: "proxima-nova", $sans-serif;
+$proxima-cond: "proxima-nova-condensed", $sans-serif;
+
+$site-sans: $proxima, $sans-serif;
+$site-serif: $serif;
+
+$site-font: $proxima-cond;
+
+.sans-serif { font-family: $sans-serif; }
+.serif { font-family: $serif; }
+
+/* Colors */
+$orange: #ed7726;
+$burnt-orange: #d74b27;
+
+$blue: #45c8ff;
+$dark-blue: #1175bc;
+$light-blue: #24a8e0;
+
+$white: #ffffff;
+
+$red: #dd0000;
+
+$grey: #6e6f71;
+$dark-grey: #404041;
+$light-grey: #d9d9d0;
+$bg-grey: #ecece9;
+$border-grey: #efefef;
+
+$link-color: $dark-grey;
+$link-rollover: $grey;
+
+//
+$body-text-color: $grey;
+
+/* Layout */
+$base-width: 92%;
+$base-width-large: 1000px;
+
+/* Spacings */
+$bottom-margin: 1em;

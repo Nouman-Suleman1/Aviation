@@ -1,0 +1,25 @@
+{% extends "base_minimal.html" %}
+{% load i18n %}
+
+{% block content %}
+
+<section id="disabled" class="view">
+    <div class="admin-block">
+        {% include "client/awarnys-aviation-logo.html" %}
+        <h1>Account disabled</h1>
+        <div>
+            {% blocktrans %}
+              This action could not be completed because your account has been disabled.<br />
+              Please contact an administrator for more information.
+            {% endblocktrans %}
+        </div>
+        <footer>
+            <nav>
+              <a href="http://awarnys.com">{% trans "Learn more about Awarnys" %}</a>
+            </nav>
+        </footer>
+    </div>
+
+</section>
+
+{% endblock %}

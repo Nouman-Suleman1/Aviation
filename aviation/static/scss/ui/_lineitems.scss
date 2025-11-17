@@ -1,0 +1,64 @@
+.line-item-form {
+    > header > nav {
+        position: absolute;
+        top: 0;
+        right: 0;
+    }
+}
+
+section.line-items {
+    margin-bottom:22px;
+    h2 {
+        float:left;
+        width:$c8*3;
+    }
+    > header {
+        @include clearfix;
+        .total {
+            float: right;
+            padding: 6px 48px 0 0;
+            strong {
+                margin-right: 10px;
+            }
+        }
+    }
+    .table-wrapper {
+        clear:both;
+        position: relative;
+        padding-bottom: 20px;
+
+        #new-lineitem-button {
+            position: absolute;
+            bottom: 0;
+            left: 48px;
+            border: 1px solid #FFF;
+            background-color: #FFF;
+        }
+    }
+    .field {
+        position:relative;
+    }
+    table {
+
+        .ui-selectmenu-status{
+        }
+        td {
+            &.line-item-date,
+            &.line-item-location,
+            &.line-item-company-responsible {
+                display:none;
+            }
+        }
+        //Additional Information Shown	
+        &.line-items-additional-information {
+            td {
+                &.line-item-date,
+                &.line-item-location,
+                &.line-item-company-responsible {
+                    display:table-cell;
+                }
+            }
+        }
+
+    }
+}

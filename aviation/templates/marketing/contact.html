@@ -1,0 +1,42 @@
+{% extends base_template %}
+
+{% block head_title %}Contact Us | {{block.super}}{% endblock %}
+{% block body_class %} class="contact"{% endblock %}
+
+{% block content %}
+<section class="hero grey">
+    <div class="wrapper">
+        <article class="hero-blurb">
+            <h1>We're here to help</h1>
+            
+            {% if not thanks %}
+            <p>Got questions? We’ve got answers. Fill out the form below to request support or alert us to an issue.
+We’ll get back to you as soon as possible.</p>
+            
+            <form action="" method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                
+                {{ form.non_field_errors }}
+                
+                <fieldset class="cols two">
+                    {% include "marketing/forms/field.html" with field=form.name %}
+                    {% include "marketing/forms/field.html" with field=form.email %}
+                </fieldset>
+                
+                {% include "marketing/forms/field.html" with field=form.message %}
+                                    
+                <p class="button-group">
+                    <button type="submit" class="button">Submit</button>
+                </p>
+            
+            </form>
+            {% else %}
+            
+            <p>Thanks for reaching out to us. We'll respond to you within two business days.</p>
+            
+            {% endif %}
+            
+        </article>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,144 @@
+{% extends 'base_2cols.html' %}
+{% load i18n json find_thumb compress client_tags %}
+
+{% block head_title %}{% trans 'Editing Trip Details' %}{% endblock %}
+{% block awarnys_class %}trip{% endblock %}
+
+{% block content %}
+<section id="trips-new" class="new view">
+    <form method="post" enctype="multipart/form-data" accept-charset="utf-8" action="{% if trip_object.id %}{% url "trip-edit" trip_object.id %}{% else %}{% url "trip-add" %}{% endif %}" id="trips-new-form" class="tracked-object edit-form">
+        {% csrf_token %}
+        {{ leg_formset.management_form }}
+        <header>
+            <nav class="actions">
+                <button type="submit" name="action" value="save_trip" class="primary button" id="save_trip_button">{% trans 'Save' %}</button>
+            </nav>
+            <h1>{% if trip_object.id %}{% trans 'Edit Trip' %}{% else %}{% trans 'New Trip' %}{% endif %}</h1>
+        </header>
+
+        {% comment %} {% for field in form %}
+            {% if error in field.errors %}
+                <ul class="errorlist">
+                {% for error in field.errors %}
+                    <li class="error">{{error}}</li>
+                {% endfor %}
+                </ul>
+            {% endif %}
+        {% endfor %}
+        {% if form.non_field_errors %}
+          <ul class="errorList">
+            {% for err in form.non_field_errors %}
+              <li class="error">{{ err }}</li>
+            {% endfor %}
+          </ul>
+        {% endif %}
+        {{ leg_formset.non_field_errors }}
+        {% if leg_formset.errors %}
+             <ul class="errorlist">
+            {% for error in leg_formset.errors %}
+                <li class="error">{{error}}</li>
+            {% endfor %}
+            </ul>
+        {% endif %} {% endcomment %}
+
+        <div class="content field-wrapper">
+            <div class="content-primary">
+                <fieldset class="description textarea field">
+                    {% if trip_object.code %}
+                        <div class="field trip-code-field">
+                            <span class="trip-code-label">Trip Code</span>
+                            <span class="trip-code">{{ trip_object.code }}</span>
+                        </div>
+                    {% endif %}
+                    <div class="field">
+                        <span>Trip Name *</span>
+                        {{ form.title.label_tag }}
+                        {{ form.title }}
+                        <div class="error trip-error-message"></div>
+                    </div>
+                    
+                    <div class="field">
+                        <span>Description</span>
+                        {{ form.description.label_tag }}
+                        {{ form.description }}
+                    </div>
+                </fieldset>
+                <fieldset id="attachments" class="new">
+                    <div class="attachment field">
+                        <label for="{{ form.attachments.auto_id }}">{% trans "Attachment(s)" %}</label>
+                        {{ form.attachments }}
+                        <a class="add">ADD</a>
+                    </div>
+                    <ul id="attachments-list"></ul>
+                </fieldset>
+            </div>
+
+            <section class="fieldset legs">
+                <header>
+                    <h2>{% trans 'Leg(s)' %}</h2>
+                </header>
+                <div id="legs_container" class="legs_container content-wrapper">
+                    {% comment %}
+                    {% for formset in leg_formset %}
+                    {% for hidden in formset.hidden_fields %}{{ hidden }}{% endfor %}
+                    {{ leg_formset.as_p }}
+                    {% endfor %}
+                    {% endcomment %}
+                </div>
+                <div class="add-leg content-wrapper">
+                    <a id="leg-new" class="button button-add">{% trans "Add Leg" %}</a>
+                </div>
+            </section>
+        </div>
+    </form>
+</section>
+<footer>
+    <nav class="actions">
+        <button id="save-trip-button-bottom" type="submit" class="js-submit primary button">{% trans 'Save' %}</button>
+    </nav>
+</footer>
+
+<div id="modal-message">
+    {% include "trip/includes/warning_message.html"%}
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+    <script type="text/javascript">
+        {% get_serialized_client request.awarnys_client as serialized_client %}	
+        var client = "{{ serialized_client|safe }}";
+    </script>
+
+    {% include "javascript/trip.js.html" %}
+    {% include "javascript/attachment.js.html" %}
+    {% compress js %}
+    <script type="text/javascript" src="{{ STATIC_URL }}js/components/Attachment.js"></script>
+    <script type="text/javascript" src="{{ STATIC_URL }}js/apps/trips/Trip.js"></script>
+    <script type="text/javascript" src="{{ STATIC_URL }}js/apps/trips/TripForm.js"></script>
+
+    <script type="text/javascript">
+        $$.page = {
+            type: 'edit',
+            category: 'trips'
+        };
+    </script>
+    {% endcompress %}
+
+    <script type="text/javascript">
+        window.trip = new $$.TripFormAppView({
+            model: new $$.Trip({% jsonize trip_object %}),
+            aircrafts: {% jsonize aircraft_list %},
+            invoicees: {% jsonize invoicees %},
+            users: {% jsonize user_list %},
+            has_invoicing: {{ request.awarnys_service_level.has_invoicing|yesno:'true,false' }},
+            uploadView: new $$.UploadAppView({
+                el: $('#attachments'),
+                fileInputContainerEl: $('#attachments .attachment.field'),
+                fileInputEl: $('#id_attachments'),
+                listEl: $('#attachments-list'),
+                {% include "attachments/attachments_to_json.html" %}
+            })
+        });
+    </script>
+{% endblock %}

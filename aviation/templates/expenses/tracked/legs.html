@@ -1,0 +1,40 @@
+{% extends "expenses/tracked/base_tracked.html" %}
+{% load i18n awarnys_tags %}
+
+{% block modal_header %}
+    <header>
+        <h1>{% trans 'Select a leg' %}</h1>
+        <a href="{% url "expense-trip-list" %}">{% trans "Trips" %}</a>
+    </header>
+{% endblock %}
+
+
+{% block modal_content %}
+<section class="leg">
+    <div class="radio field">
+    {% with trip.get_tracked_attributes as attrs %}
+    <a class="tracked-select" data-id="{{ trip.id }}"
+                                  data-title="{{ trip|info }}"
+                                  data-category="trip">
+        <span class="tracked-item-heading">{% trans 'Entire trip' %}</span></a>
+    </div>
+    {% endwith %}
+    {% for object in tracked_object_list %}
+        {% with leg_info=leg|info %}
+        <div class="radio field">
+            <a class="tracked-select" data-id="{{ object.id }}"
+                data-startDate="{{ object.start_date|date:"SHORT_DATE_FORMAT" }}"
+                data-endDate="{{ object.end_date|date:"SHORT_DATE_FORMAT" }}"
+                data-client="{{ object.client }}"
+                data-startLocation="{{ object.start_location }}"
+                data-category="trip"
+                data-title="{{ leg_info.title }}" class="leg">
+                <span class="tracked-item-heading leg">
+                    {{ leg_info.title }}
+                </span>
+            </a>
+        </div>
+        {% endwith %}
+    {% endfor %}
+</section>
+{% endblock %}

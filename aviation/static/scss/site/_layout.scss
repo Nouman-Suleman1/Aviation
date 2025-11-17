@@ -1,0 +1,222 @@
+html, body {
+  width: 100%;
+  position:relative;
+}
+
+body {
+  text-align: center;
+}
+#awarnys {
+    max-width: 926px;
+    margin: 0 auto;
+    text-align: left;
+    padding-bottom: 40px;
+}
+
+#masthead {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 90px;
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+  z-index: 11;
+  background: #FFF;
+  border-bottom: 1px solid #dcdcdc;
+  @include box-shadow(1px 1px 2px #dcdcdc);
+  #top-nav, #primary-nav {
+     max-width: 926px;
+     margin: 0 auto;
+  }
+}
+
+#main {
+  position:relative;
+  /*overflow:hidden;*/
+  width:100%;
+  height:auto;
+  padding-top: 110px;
+}
+
+.nav-panel {
+  display:none;
+  box-shadow: 0px 0px 2px rgba(0, 0, 0, 0.2);
+  border-bottom: 1px solid #e7e5e1;
+  border: 1px solid #e7e5e1;
+}
+
+.view-panel,
+.view-panel .show-panel {
+  position:relative;
+  width:100%;
+}
+.view-panel .show-panel {
+  left: 0;
+  //right: 256px;
+}
+
+.filter-panel {
+    float: right;
+    width: 25%;
+}
+.index-panel {
+    margin-right: 25%;
+}
+
+.view {
+    position:relative;
+    width:auto;
+
+    .content {
+      margin-bottom:22px;
+    }
+
+    > header,
+    > form > header {
+      nav {
+        @include wrap;
+        width:$c8*3;
+        float:right;
+        text-align:right;
+
+        &.button-group {
+          width:auto;
+        }
+      }
+    .actions {
+        position: absolute;
+        top: 9px;
+        right: 10px;
+        width: auto;
+        margin-bottom: 0;
+        text-align: right;
+    }
+  }
+  > header,
+  > form > header,
+  > section {
+    overflow:hidden;
+    > h2 {
+      @include wrap;
+    }
+  }
+  header {
+    overflow:hidden;
+    margin-bottom: 8px;
+    @include wrap;
+    padding: 0;
+  }
+}
+
+.view.index {
+    .filter-panel {
+
+    }
+}
+
+footer {
+  .actions {
+    position: absolute;
+    bottom: 9px;
+    right: 15px;
+    width: auto;
+    margin-bottom: 0;
+    text-align: right;
+  }
+}
+
+.details footer {
+  display: block;
+  overflow: hidden;
+  height: 54px;
+}
+
+.expenses .details footer,
+.trip .details footer {
+  height: 53px;
+}
+
+/* GLOBAL FOOTER */
+#global-footer {
+  clear: both;
+  text-align: center;
+  padding: 20px 0;
+
+  .tagline img {
+    height: 30px;
+    padding: 0 5px 2px 0;
+  }
+}
+
+.index.view > header,
+.index.view > form > header{
+	position: relative;
+	width: 100%;
+}
+
+.view.index .table-wrapper{
+	display:box;
+	overflow: auto;
+	border: none;
+}
+
+.lessee-collections,
+.lessee-collections form {
+  display:block;
+}
+
+.view.index footer {
+  position:fixed;
+  bottom:0;
+  left:0px;
+  right:0px;
+  margin:0 5.5555%;
+}
+
+.manage {
+  #content {
+    margin:0 #{(100% / 18)};
+    width: #{(100% /18) * 16};
+  }
+  #main {
+    border: none;
+  }
+  .view {
+    margin:0;
+    padding-bottom: 20px;
+  }
+  .view-panel {
+      width: 79%;
+      float: right;
+  }
+  .nav-panel,
+  #manage-nav {
+    width:100%;
+    display:block;
+    position:relative;
+    overflow: hidden;
+    @include wrap;
+    padding:0;
+    margin-top: 62px;
+    background: #E7E5E1;
+    width:$c16*3;
+    margin-right:2%;
+  }
+  section .headline {
+    border-bottom: 1px solid #cccccc;
+    padding-bottom: 10px;
+    display: block;
+    width: 87%;
+    padding-left: 0;
+    margin-left: 48px !important;
+  }
+  .user-account .button {
+    width: 50%;
+    margin: 0 auto;
+  }
+  .table-wrapper {
+    margin-top: 32px;
+  }
+}
+

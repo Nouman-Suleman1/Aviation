@@ -1,0 +1,17 @@
+{% extends 'base_2cols.html' %}
+{% load i18n %}
+
+{% block head_title %}{{ block.super }}{% endblock %}
+{% block awarnys_class %}manage{% endblock %}
+
+{% block content %}
+    <section id="manage" class="view">
+        <header>
+            <h1>{% trans 'Manage Stuff' %}</h1>
+        </header><!-- div.page-heading -->
+    </section><!-- section#manage -->
+{% endblock %}
+
+{% block nav %}
+    {% include "manage/includes/nav.html" %}
+{% endblock %}

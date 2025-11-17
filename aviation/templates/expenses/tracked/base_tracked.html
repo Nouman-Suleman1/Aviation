@@ -1,0 +1,20 @@
+{% load i18n %}
+
+<div id="new-association">
+    {% block modal_header %}
+        <header>
+            <h1>{% trans 'Select Association' %}</h1>
+        </header>
+        <div class="tabs">
+            <a href="{% url 'expense-trip-list' %}" class="trips">{% trans "Trips" %}</a>
+            <a href="{% url 'expense-aircraft-list' %}" class="aircraft">{% trans "Aircraft" %}</a>
+            <a href="{% url 'expense-overhead-list' %}" class="overhead">{% trans "Overhead" %}</a>
+            <a class="none tracked-select">{% trans "No Association" %}</a>
+        </div>
+    {% endblock %}
+    <div class="content">
+        {% block modal_content %}
+        {% endblock %}
+    </div>
+    {% block footer %}{% endblock %}
+</div>

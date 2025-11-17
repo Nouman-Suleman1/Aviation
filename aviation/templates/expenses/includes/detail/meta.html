@@ -1,0 +1,69 @@
+{% load i18n set_tag row_tags awarnys_tags %}
+
+<section class="meta">
+    {% include "attachments/attachment_list.html" with object_label="expense" attachment_label="receipts" no_attachments=expense.no_receipt %}
+    <div class="meta table-wrapper">
+        <table class="meta">
+            <thead>
+                <tr>
+                  <td>{% trans 'Key' %}</td>
+                  <td>{% trans 'Value' %}</td>
+                </tr>
+            </thead>
+            <tbody>
+                <tr{% if expense.errors.amount %} class="invalid"{% endif %}>
+                    <th>{% trans 'Amount' %}</th>
+                    <td>
+                        {% set as amount %}${{ expense.amount|default:0|currency }}{% endset %}
+                        <span id="expense-amount" {% if expense.errors.amount %}class="invalid"{% endif %}>{{ amount }}</span>
+                    </td>
+                </tr>
+
+                <tr>
+                    <th>{% trans 'Expensed by' %}</th>
+                    <td>
+                    {% with person=expense.expensed_by %}
+                        {% blocktrans %}<span id="expensed-by">{{ person }}</span>{% endblocktrans %}
+                    {% endwith %}
+                    </td>
+                </tr>
+
+                <tr{% if not payment_lineitem.account or expense.errors.date_paid or expense.errors.date_due %} class="invalid"{% endif %}>
+                    <th>{% trans 'Payment status' %}</th>
+                    <td id="payment-status-td">
+                        {% include "expenses/includes/payment_status.html" %}
+                    </td>
+                </tr>
+
+                <tr>
+                    <th>{% trans 'Entered By' %}</th>
+                    <td>
+                        {% blocktrans with person=expense.created_by date=expense.date_created|date:"SHORT_DATE_FORMAT" %}
+                            {{ person }} on {{ date }}
+                        {% endblocktrans %}
+
+            	        {% if expense.external_id %}
+                            <span data-icon="&#9889;" title="{% trans "Imported expense." %}" style="color:#27c81f;"></span>
+            	        {% endif %}
+                    </td>
+                </tr>
+
+                {% if expense.reimburse %}
+                <tr>
+                    <th>{% trans 'Type' %}</th>
+                    <td>{% trans 'Personal Reimbursement' %}</td>
+                </tr>
+                {% endif %}
+
+                {% if expense.memo %}
+                <tr>
+                    <th>{% trans 'Memo' %}</th>
+                    <td>{{ expense.memo }}</td>
+                </tr>
+                {% endif %}
+
+
+            </tbody>
+        </table>
+    </div>
+</section>

@@ -1,0 +1,62 @@
+{% load i18n %}
+
+<form id="search-filter-form" class="search invoices">
+    <header>
+        <h3>Filters</h3>
+        <button class="clear small">Clear</button>
+    </header>
+    <div class="select field{% if form.status.value %} active{% endif %}">
+        {{ form.status.label_tag }}
+        {{ form.status }}
+    </div>
+    <div class="field">
+        {{ form.billing_from.label_tag }} {{ form.billing_from }}
+    </div>
+    {% if form.billing_to %}
+    <div class="field">
+        {{ form.billing_to.label_tag }} {{ form.billing_to }}
+    </div>
+    {% endif %}
+    <div class="currency field">
+        {{ form.amount.label_tag }} {% include "forms/input_raw.html" with field=form.amount placeholder="Amount" %}
+    </div>
+
+    <h3 class="extra-filter-field">Trip Info</h3>
+    <div class="date date-start field extra-filter-field{% if form.trip_date_range_start.value %} active{% endif %}">
+        Trip Date Range {{ form.trip_date_range_start.label_tag }} {{ form.trip_date_range_start }}
+    </div>
+    <div class="date date-end field extra-filter-field{% if form.trip_date_range_end.value %} active{% endif %}">
+        {{ form.trip_date_range_end.label_tag }} {{ form.trip_date_range_end }}
+    </div>
+    <div class="select show-overflow field extra-filter-field{% if form.aircraft.value %} active{% endif %}">
+        {{ form.aircraft }}
+    </div>
+    <h3 class="extra-filter-field">Other Fields</h3>
+    <div class="select show-overflow field extra-filter-field{% if form.missing.value %} active{% endif %}">
+        {{ form.missing }}
+    </div>
+    <div class="field extra-filter-field">
+        {{ form.number.label_tag }}
+        {% include "forms/input_raw.html" with field=form.number placeholder="Invoice ID" %}
+    </div>
+    {% if form.passenger %}
+    <div class="select show-overflow field extra-filter-field{% if form.passenger.value %} active{% endif %}">
+        {{ form.passenger }}
+    </div>
+    {% endif %}
+    <div class="date date-start field extra-filter-field">
+        Sent Date Range
+        {{ form.date_sent_range_start.label_tag }}
+        {% include "forms/input_raw.html" with field=form.date_sent_range_start placeholder="From  yyyy-mm-dd" %}
+    </div>
+    <div class="date date-end field extra-filter-field">
+        {{ form.date_sent_range_end.label_tag }}
+        {% include "forms/input_raw.html" with field=form.date_sent_range_end placeholder="To  yyyy-mm-dd" %}
+    </div>
+
+    <footer class="extra-filter-field">
+        <button class="clear small">Clear</button>
+    </footer>
+
+    <button id="advanced-filter-button">Advanced Filter <span class="advanced-filter-arrow-down"></span></button>
+</form>

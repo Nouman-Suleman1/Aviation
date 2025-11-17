@@ -1,0 +1,58 @@
+#current-user.current-user {
+	padding:0;
+	border:0;
+	width:100%;
+    background: #FFF;
+	#profile {
+		 h2 {
+			padding:0 11px;
+		}		
+	}
+    .billing-info {
+        padding: 0 40px;
+        margin-bottom: 40px;
+        box-sizing: border-box;
+    }
+}
+#identity-avatar {
+	.button {
+		display:inline;
+	}
+}
+#authtoken {
+	position:relative;
+	overflow:hidden;
+	background:$white;
+	border:$solid;
+	@include wrap;
+	padding-top:21px;
+	padding-bottom:10px;
+	@include border-radius;
+    margin: 0 40px;
+
+	strong {
+		color:$orange;
+	}	
+
+	p {
+		text-indent:0;
+		margin-bottom:11px;
+	}
+	.field {
+		font-style:italic;
+		font-weight:$bold;
+		background:$grey-l5;
+		display:inline-block;
+		padding-top:3px;
+		padding-bottom:7px;
+		border:$solid;
+		@include border-radius;
+		
+		label {
+			line-height:1;
+		}
+		input {
+			margin-top:0;
+		}
+	}
+}

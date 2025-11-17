@@ -1,0 +1,21 @@
+{% load i18n %}
+
+            {% if categories %}
+            <div class="list-wrapper">
+                <h3>Income</h3>
+                <ul>
+                {% include "category/includes/category_list_items.html" with categories=income label=_("Income") account_type="I" %}
+                </ul>
+            </div>
+
+            <div class="list-wrapper">
+                <h3>Expense</h3>
+                <ul>
+                {% include "category/includes/category_list_items.html" with categories=expense label=_("Expense") account_type="E" %}
+                </ul>
+            </div>
+            {% else %}
+                <h3>{% trans 'You have no categories.' %}</h3>
+                <p>{% trans 'Categories are used to classify income and expense line items.' %}</p>
+                <br>
+            {% endif %}

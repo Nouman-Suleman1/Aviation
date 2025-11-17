@@ -1,0 +1,11 @@
+{
+  "serial_number": "1234",
+  "rate": "20",
+  "engine_hours": "10",
+  "carrying_capacity": "100",
+  "fuel_capacity": "100",
+  "date_purchased": "2023-09-12",
+  "purchase_price": "200",
+  "date_sold": "2023-11-13",
+  "sale_price": "300"
+}

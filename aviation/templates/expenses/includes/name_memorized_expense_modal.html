@@ -1,0 +1,22 @@
+{% load i18n %}
+
+<div id="warning-message">
+    {% block modal_header %}
+    <header>
+        <h1>{% trans 'Name Memorized Expense' %}</h1>
+    </header>
+    {% endblock %}
+    <div class="content">
+        <p class="memorized-name-info">
+            {% trans 'Please enter a name for the memorized expense.' %}
+        </p>
+        <input id="memorized_name_input" class="name-modal" type="text" placeholder="Name">
+        <div class="error memorized-error-message"></div>
+    </div>
+    {% block footer %}
+        <div class="warning-message-buttons">
+            <a id="cancel-name-button">Cancel</a>
+            <button id="save-button">Save</button>
+        </div>
+    {% endblock %}
+</div>

@@ -1,0 +1,21 @@
+{% load i18n %}
+{% for attachment in attachments %}
+    <div id="attachment-{{ attachment.pk }}" class="attachments-row">
+        <span class="{{ attachment.filetype }}">{{ attachment }}</span>
+        {% if attachment.placeholder %}
+            <small class="placeholder">{% trans "(unsaved)" %}</small>
+        {% endif %}
+        <label for="{{ name }}-delete-{{ attachment.pk }}">
+            <input type="checkbox"
+                   id="{{ name }}-delete-{{ attachment.pk }}"
+                   name="{{ name }}-delete"
+                   value="{{ attachment.pk }}"
+                   {% if attachment.pk in delete_pks %} checked="checked"{% endif %} />
+            {% trans "delete" %}
+        </label>
+    </div>
+{% endfor %}
+{% if placeholder_key %}
+    <input type="hidden" name="{{ name }}-placeholder" value="{{ placeholder_key }}" />
+{% endif %}
+<input{{ attrs }} />

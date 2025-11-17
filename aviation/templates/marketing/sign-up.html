@@ -1,0 +1,113 @@
+{% extends 'marketing/base_logged-out.html' %}
+{% load service_levels %}
+
+{% block head_title %}Sign up | {% endblock %}
+{% block body_class %} class="signup"{% endblock %}
+
+{% block content %}
+<section class="hero grey">
+    <div class="wrapper">
+        <article class="hero-blurb js-form">
+            <h1>Harness The Power of Awarnys&reg;</h1>
+            <p>Aviation&reg; by Awarnys&reg; is currently provided free of charge.<br />Sign up now to manage aviation expenses, activities, and employees.</p>
+            <form action="" enctype="multipart/form-data" id="sign-up-form" class="sign-up-form" method="post" name="sign-up-form">
+                {% csrf_token %}
+            
+                <fieldset class="cols two">
+                    <p class="field">
+                        <label for="id_first_name">First name:</label>
+                        <input id="id_first_name" maxlength="30" name="first_name" type="text">
+                    </p>
+            
+                    <p class="field">
+                        <label for="id_last_name">Last name:</label>
+                        <input id="id_last_name" maxlength="30" name="last_name" type="text">
+                    </p>
+                </fieldset>
+            
+                <p class="field">
+                    <label for="id_email">Email address:</label>
+                    <input id="id_email" maxlength="75" name="email" type="text">
+                </p>
+            
+                <fieldset class="cols two">
+                    <p class="field">
+                        <label for="id_password1">Choose a password:</label>
+                        <input id="id_password1" name="password1" type="password">
+                    </p>
+            
+                    <p class="field">
+                        <label for="id_password2">Confirm your password:</label>
+                        <input id="id_password2" name="password2" type="password">
+                        <span class="help-text">Enter the same password for verification.</span>
+                    </p>
+                </fieldset>
+            
+                <fieldset class="cols two">
+                    <p class="field">
+                        <label for="id_company">Company or Group Name:</label>
+                        <input id="id_company" maxlength="30" name="company" type="text">
+                    </p>
+            
+                    <p class="field">
+                        <label for="id_short_name">Short name (to be included in your URL):</label>
+                        <input id="id_short_name" maxlength="30" name="short_name" type="text">
+                        <span class="help-text">Example: https://aviation.aviation.com/short-name</span>
+                    </p>
+                </fieldset>
+
+                <h2>Pick your plan</h2>
+                <input type="hidden" name="awarnys_service_level" id="awarnys_service_level" />
+                <p id="plans-error"></p>
+                <div class="plans cols two">
+                    <div class="plan" id="service_level-Corporate">
+                        <h3>Corporate</h3>
+                        <input type="hidden" value="Corporate" />
+                        <p class="price">Free!</p>
+                        <ul>
+                            <li>Unlimited Aircraft</li>
+                            <li>Unlimited Users</li>
+                            <li>Unlimited Companies</li>
+                            <li>Invoicing</li>
+                        </ul>
+                    </div>
+                    <div class="plan" id="service_level-Private">
+                        <h3>Private</h3>
+                        <input type="hidden" value="Private" />
+                        <p class="price">Free!</p>
+                        <ul>
+                            <li>Unlimited Aircraft</li>
+                            <li>Unlimited Users</li>
+                            <li></li>
+                            <li>Invoicing</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <p class="note">
+                    By clicking, I agree to the
+                    <a href="/terms-of-service/">Terms of Service</a>
+                    and
+                    <a href="/privacy/">Privacy Policy</a>.
+                </p>
+                
+                <p class="button-group">
+                    <input name="next" type="hidden" value="">
+                    <button id="signup-create-button" class="button blue" type="submit">Create my account</button>
+                </p>
+
+            </form>
+        </article>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+{% get_service_levels as levels %}
+<script type="text/javascript">
+    aviation.service_levels = {{ levels|safe }};
+    aviation.registerUrl = '{% url 'api-register-client' %}';
+</script>
+
+{% endblock %}
+

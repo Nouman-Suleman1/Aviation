@@ -1,0 +1,263 @@
+/* Typography */
+/* line 13, ../scss/_variables.scss */
+.sans-serif {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+/* line 14, ../scss/_variables.scss */
+.serif {
+  font-family: Georgia, Times, "Times New Roman", serif;
+}
+
+/* Colors */
+/* Layout */
+/* Spacings */
+/* Border radius */
+/* Drop shadow */
+/* Transition */
+/* box model */
+/* --------------------------------------------------------------------------
+	=layout
+--------------------------------------------------------------------------- */
+/* line 8, ../scss/mid.scss */
+body {
+  font-size: 16px;
+  font-size: "1.6rem";
+}
+
+/* line 9, ../scss/mid.scss */
+body > header,
+body > section {
+  padding-left: 2em;
+  padding-right: 2em;
+}
+
+/* line 11, ../scss/mid.scss */
+.wrapper {
+  max-width: 1000px;
+  overflow: hidden;
+}
+
+/* ---------------------------------------------------------------------------
+	=typography
+--------------------------------------------------------------------------- */
+/* line 16, ../scss/mid.scss */
+h2 {
+  margin-bottom: 0.85em;
+}
+
+/* ---------------------------------------------------------------------------
+	=header / =nav
+--------------------------------------------------------------------------- */
+/* line 21, ../scss/mid.scss */
+.logo {
+  margin-left: 4.375em;
+}
+
+/* line 22, ../scss/mid.scss */
+.logo img {
+  /* width: 225px; */
+  height: 109px;
+  width: auto;
+}
+
+/* line 23, ../scss/mid.scss */
+body > header .wrapper {
+  position: relative;
+  text-align: left;
+}
+
+/* line 24, ../scss/mid.scss */
+body > header nav {
+  margin-top: 0;
+  position: absolute;
+  top: 50%;
+  right: 0;
+}
+
+/* ---------------------------------------------------------------------------
+	=hero
+--------------------------------------------------------------------------- */
+
+/* line 32, ../scss/mid.scss */
+.home .hero {
+  background-image: url("../img/LoginAviation.jpeg");
+  background-position: center 70%;
+  -webkit-background-size: cover;
+  -moz-background-size: cover;
+  -o-background-size: cover;
+  background-size: cover;
+  height: 32.125em;
+}
+
+/* line 52, ../scss/mid.scss */
+.tour .hero-blurb {
+  background: url("../img/tour-chrome.png") no-repeat center bottom;
+  -webkit-background-size: 870px 342px;
+  -moz-background-size: 870px 342px;
+  -o-background-size: 870px 342px;
+  background-size: 870px 342px;
+  padding-bottom: 342px;
+}
+
+/* line 61, ../scss/mid.scss */
+.tour .hero-blurb > p {
+  margin-bottom: 0.5em;
+}
+
+/* ---------------------------------------------------------------------------
+	=content
+--------------------------------------------------------------------------- */
+/* line 66, ../scss/mid.scss */
+.content.alt {
+  font-size: 125%;
+}
+
+/* line 67, ../scss/mid.scss */
+.content.alt h2 {
+  margin-bottom: 1em;
+}
+
+/* line 68, ../scss/mid.scss */
+.content.alt .lead {
+  line-height: 1.4em;
+}
+
+/* line 71, ../scss/mid.scss */
+.block {
+  display: inline-block;
+  font-size: 125%;
+  padding: 0 2.5%;
+  width: 31.75%;
+  margin-right: 1%;
+  margin-bottom: .25em;
+  text-align: left;
+  vertical-align: top;
+}
+
+/* line 81, ../scss/mid.scss */
+.block + .block {
+  margin-top: 0;
+}
+
+/* line 84, ../scss/mid.scss */
+.block.with-icon h2 {
+  -webkit-background-size: 85px auto;
+  -moz-background-size: 85px auto;
+  -o-background-size: 85px auto;
+  background-size: 85px auto;
+  height: 4.250em;
+  margin-bottom: 0;
+  margin-left: -1.5em;
+  padding-left: 4.5em;
+  padding-top: 6%;
+  -webkit-box-sizing: border-box;
+  /* Safari/Chrome, other WebKit */
+  -moz-box-sizing: border-box;
+  /* Firefox, other Gecko */
+  box-sizing: border-box;
+  /* Opera/IE 8+ */
+}
+
+/* line 99, ../scss/mid.scss */
+.block.with-icon.reporting h2 {
+  background-position: 0 -85px;
+}
+
+/* line 100, ../scss/mid.scss */
+.block.with-icon.trips h2 {
+  background-position: 0 -170px;
+}
+
+/* line 101, ../scss/mid.scss */
+.block.with-icon.history h2 {
+  background-position: 0 -255px;
+}
+
+/* line 102, ../scss/mid.scss */
+.block.with-icon.audits h2 {
+  background-position: 0 -340px;
+}
+
+/* line 103, ../scss/mid.scss */
+.block.with-icon.organize h2 {
+  background-position: 0 -425px;
+}
+
+/* line 104, ../scss/mid.scss */
+.block.with-icon.accuracy h2 {
+  background-position: 0 -510px;
+}
+
+/* line 105, ../scss/mid.scss */
+.block.with-icon.invoice h2 {
+  background-position: 0 -595px;
+}
+
+/* line 106, ../scss/mid.scss */
+.block.with-icon.teams h2 {
+  background-position: 0 -680px;
+}
+
+/* line 109, ../scss/mid.scss */
+.home .block {
+  margin-right: 0;
+  text-align: center;
+}
+
+/* line 110, ../scss/mid.scss */
+.home .block + .block {
+  margin-left: 1.7%;
+}
+
+/* line 113, ../scss/mid.scss */
+.wrapper.alt {
+  overflow: visible;
+}
+
+/* line 114, ../scss/mid.scss */
+.img-list {
+  margin-top: -1em;
+  margin-left: -1em;
+  margin-right: -5em;
+}
+
+/* line 115, ../scss/mid.scss */
+.img-list li {
+  display: inline-block;
+}
+
+/* line 116, ../scss/mid.scss */
+.img-list img {
+  width: auto;
+}
+
+/* ---------------------------------------------------------------------------
+	=#
+--------------------------------------------------------------------------- */
+/* line 123, ../scss/mid.scss */
+fieldset.cols {
+  text-align: left;
+  position: relative;
+}
+
+/* line 124, ../scss/mid.scss */
+fieldset.cols .field {
+  display: inline-block;
+  vertical-align: top;
+}
+
+/* line 125, ../scss/mid.scss */
+fieldset.cols.two .field {
+  float: left;
+  width: 47.5%;
+}
+
+/* line 126, ../scss/mid.scss */
+fieldset.cols.two .field + .field {
+  float: right;
+}
+
+/* ---------------------------------------------------------------------------
+	=misc
+--------------------------------------------------------------------------- */

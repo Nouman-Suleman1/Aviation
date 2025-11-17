@@ -1,0 +1,64 @@
+#invoices-new {
+    .billing-from, .billing-to {
+        input {
+            width: 30%;
+        }
+        select {
+            width: 240px;
+        }
+        a.ajax-modal {
+            margin-left: 10px;
+        }
+    }
+    .line-item-quantity, .line-item-amount {
+        text-align: center
+    }
+    tr.line-item {
+
+        .description {
+            a {
+                padding: 0;
+                color: $blue;
+            }
+            input {
+                width: 100%;
+            }
+        }
+    }
+
+    form table.line-items tbody.lineitems tr.line-item .line-item-actions a {
+        padding-top: 8px;
+    }
+}
+
+#recipient-dialog {
+    .input.field {
+        label {
+            display: none;
+        }
+        input, textarea {
+            width: 100%;
+            margin-left: 0;
+        }
+    }
+    .field.radio {
+        padding-bottom: 15px;
+        label {
+            padding: 0;
+            margin-right: 20px;
+        }
+    }
+}
+
+body.invoices-new .ui-menu {
+    width: 30%;
+}
+
+.invoices {
+    .edit-form {
+        .field .error-text {
+            margin-left: 25%;
+margin-bottom: 10px;
+        }
+    }
+}

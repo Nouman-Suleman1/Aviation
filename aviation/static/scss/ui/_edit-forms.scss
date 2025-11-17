@@ -1,0 +1,21 @@
+/* edit forms */
+
+.edit-form {
+	
+	.error-text, .error {
+		clear: both;
+	}
+
+	.error .error-text {
+		display: inline-block;
+	}
+
+	.error-text {
+		display: none;
+	}
+
+	//field errors
+	.field .error-text {
+     	margin-left: 20%;
+    }	
+}

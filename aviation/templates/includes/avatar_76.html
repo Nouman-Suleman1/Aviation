@@ -1,0 +1,13 @@
+{% comment  %} Reverted to old easy_thumbnails. Many comments. commit 4836f86083dc92afb015ba216d03f1c73342749d {% endcomment %}
+
+{% load easy_thumbnails %}
+{#{% load sorl_thumbnail %}#}
+{% if avatar %}
+<img src="{{ THUMBNAIL_SERVER_URL }}?source={{ avatar }}{{ full_thumb_url }}" width="76" height="76">
+{#    {% thumbnail avatar "76x76" as im %}#}
+{#        <img src="{{ im.url }}" width="76" height="76">#}
+{#    {% endthumbnail %}#}
+
+{% else %}
+	<img src="{{ STATIC_URL }}img/avatar.png" width="76" height="76">
+{% endif %}

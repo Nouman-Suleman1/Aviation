@@ -1,0 +1,18 @@
+{% load i18n %}
+
+<div id="warning-message">
+    {% block modal_header %}
+    <header>
+        <h1>{% trans 'Warning' %}</h1>
+    </header>
+    {% endblock %}
+    <div class="content">
+        <p>We detected that one or more lease rates are different.  Do you wish to continue?</p>
+    </div>
+    {% block footer %}
+        <div class="warning-message-buttons">
+            <a id="no-button">No</a>
+            <button id="yes-button">Yes</button>
+        </div>
+    {% endblock %}
+</div>

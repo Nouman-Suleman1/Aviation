@@ -1,0 +1,23 @@
+<script id="template-service-levels" type="text/html">
+{% verbatim %}
+<div class="js-service-levels">
+	<h1>Pick your plan</h2>
+	<p id="plans-error"></p>
+	<div class="plans cols two">
+	    <% $.each(service_levels, function(idx, itm){ %>
+	    	<div class="plan" id="service_level-<%= itm.name %>">
+	            <h3><%= itm.name %></h3>
+	            <input type="hidden" value="<%= itm.id %>" />
+	            <p class="price">Free!</p>
+	            <ul>
+	                <li>Unlimited Aircraft</li>
+	                <li>Unlimited Users</li>
+	                <% if (itm.multiple_companies_allowed) { %><li>Unlimited Companies</li><% } %>
+	                <% if (itm.has_invoicing) { %><li>Invoicing</li><% } %>
+	            </ul>
+	        </div>
+	    <% }); %>
+	</div>
+</div>
+{% endverbatim %}
+</script>

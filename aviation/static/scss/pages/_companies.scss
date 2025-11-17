@@ -1,0 +1,277 @@
+.accounts {
+	.account-name {
+		width:$c8*5;
+	}
+	.account-type {
+		width:$c8*1;
+	}
+	.account-balance {
+		width:$c8*1;
+		text-align:right;
+	}
+	.account-actions {
+		width:$c8*1;
+		text-align:right;
+	}
+}
+
+#company-list-table {
+    li.inactive {
+        opacity: 0.7;
+    }
+}
+
+#companies-edit-form, #new-company-form {
+    width: 600px!important;
+
+    .input label {
+        display: none;
+    }
+
+    .inactive {
+        label {
+            padding: 0;
+        }
+    }
+
+    .first-row.active-field {
+        margin-bottom: 10px;
+        overflow: hidden;
+
+        .company-name {
+            float: left;
+            width: 50%;
+
+            input {
+                width: 96%;
+            }
+        }
+        .active {
+            float: left;
+        }
+
+    }
+
+    .button {
+        margin-right: 0;
+    }
+
+    #company-accounts {
+        margin-top: 12px;
+
+        h3 {
+            margin-bottom: 12px;
+        }
+
+        .error-message {
+            margin: 12px 0 0 0;
+            width: 100%;
+        }
+    }
+
+    .accounts-table {
+        margin-bottom: 8px;
+        table-layout: fixed;
+
+        thead span {
+            margin-left: 6px;
+        }
+
+        .account-item {
+            background: #ccc;
+            border: 1px solid #ccc;
+
+            .account-type {
+                overflow: visible;
+            }
+        }
+
+        .account-expand {
+            &.hiding {
+                .hiding {
+                    display: block;
+                }
+
+                .showing {
+                    display: none;
+                }
+            }
+
+            &.showing {
+                .showing {
+                    display: block;
+                }
+
+                .hiding {
+                    display: none;
+                }
+            }
+        }
+
+        .button {
+            margin: 14px auto;
+            width: 70%;
+            text-align: center;
+            padding: 5px 5px 3px 5px;
+            display: block;
+        }
+
+        td {
+            padding: 0;
+        }
+
+        .field {
+            margin-top: 8px;
+
+            span {
+                margin-top: 8px;
+                display: inline-block;
+            }
+
+            span.error-text {
+                display: none;
+            }
+        }
+
+        input {
+            margin: 0 5px 8px;
+        }
+
+        select {
+            width: 97%;
+        }
+
+        .chosen-select {
+            margin-bottom: 0;
+        }
+
+        .chosen-container {
+            height: 34px;
+        }
+
+        .chosen-single {
+            height: 32px;
+            width: auto;
+        }
+
+        .chosen-container-single .chosen-single span,
+        .chosen-container-single .chosen-single div b {
+            margin-top: 5px;
+        }
+
+        .action-icon a {
+            width: auto;
+        }
+    }
+}
+
+#accounts-new-form, #accounts-edit-form {
+    .input label {
+        display: none;
+    }
+    select {
+        width:$c8*5;
+        margin: 0 0 10px 0;
+    }
+    input {
+        margin-bottom: 0;
+    }
+    .field {
+        margin: 0 0 15px 0;
+    }
+    .checkbox label {
+        padding-left: 0;
+    }
+    textarea {
+        margin-left: 0;
+        width:$c8*7;
+    }
+    .select.field, .account-type {
+        margin: 0 0 10px 0;
+    }
+}
+
+#accounts-assets-table {
+    tbody td {
+        padding: 10px;
+
+        a {
+            padding: 0;
+        }
+    }
+    tbody .sub-account td.account-name {
+        padding-left: 30px;
+        background-position: 15px 15px;
+    }
+}
+
+#company-index,
+.lessee-index {
+
+    .messaging {
+        margin-top: 28px;
+        margin-left: 48px;
+    }
+
+    .content {
+        padding: 20px;
+
+        thead {
+            background: $grey-l6;
+
+            th {
+                font-size: 0.9em;
+                line-height: 2em;
+                padding: 0 0.6875rem
+            }
+        }
+
+        td {
+            font-size: 0.9em;
+            vertical-align: top;
+            padding: 10px;
+
+            a {
+                padding: 0;
+            }
+        }
+
+        tr:hover {
+            background: $grey-l6;
+        }
+    }
+}
+#company-index {
+    tbody {
+        tr {
+            cursor: pointer;
+            &:hover {
+                background: $grey-l6;
+            }
+            a {
+                &:hover {
+                    color: #5c5955;
+                }
+            }
+            p {
+                margin: 10px 0;
+            }
+        }
+    }
+
+    #modal-container {
+        overflow: hidden;
+    }
+
+    #modal-container .filter-loader {
+        background: rgba(255, 255, 255, 0.6) image-url("icons/filter-loader.gif") no-repeat 50% 50%;
+    }
+}
+
+.account-actions .pictogram {
+    float: left;
+}
+
+.hide-row {
+    display: none;
+}

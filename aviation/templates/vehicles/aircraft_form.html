@@ -1,0 +1,126 @@
+{% extends 'base_2cols.html' %}
+{% load i18n compress %}
+
+{% block head_title %}{% trans 'Editing Aircraft Details' %}{% endblock %}
+{% block awarnys_class %}aircraft aircraft-new{% endblock %}
+
+{% block content %}
+<section id="aircraft-new" class="new view panel">
+    <form action="." method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <header>
+            <nav class="actions">
+                <button type="submit" class="primary button">
+                    {% if aircraft.pk %}{% trans 'Update' %}{% else %}{% trans 'Save' %}{% endif %}
+                </button>
+            </nav>
+            <h1>
+                {% if aircraft.pk %}
+                Edit Aircraft
+                {% else %}
+                    {% trans "New Aircraft" %}
+                {% endif %}
+            </h1>
+        </header>
+        <div class="content field-wrapper primary-secondary-content">
+            {% if form.non_field_errors %}
+                {% comment %} <div class="error-message">
+                {% for error in form.non_field_errors %}
+                    <p>{{ error }}</p>
+                {% endfor %}
+                </div> {% endcomment %}
+            {% endif %}
+            <div class="primary-content">
+                <div class="row">
+                    {% include "forms/input.html" with field=form.tail_number label="Tail Number *" extra_class="tail-number" %}
+                    {% include "forms/input.html" with field=form.make label="Make *" extra_class="make" %}
+                    {% include "forms/input.html" with field=form.model label="Model *" extra_class="model" %}
+                    {% include "forms/input.html" with field=form.serial_number label="Serial Number *" extra_class="serial-number" %}
+                </div>
+
+                <div class="row">
+                {% if request.awarnys_service_level.has_invoicing %}
+                    {% include "forms/input.html" with field=form.owner label="Owner *" extra_class="owner select show-overflow" %}
+                {% else %}
+                   {% include "forms/hidden_input.html" with field=form.owner %}
+                        <div class='owner select show-overflow input field'>
+                                <label>Owner</label>
+                                <select id='owner-select'>
+                                    <option>{{ client }}</option>
+                                </select>
+                        </div>
+                {% endif %}
+                    {% include "forms/input.html" with field=form.rate label="Lease Rate *" extra_class="rate" %}
+                    <abbr title="hours" class="unit aircraft-rate">$/hour</abbr>
+                    <div class="lease-rate-help"><img src="{{ STATIC_URL }}/marketing/img/help-text-icon.png" alt=""></div>
+
+                <div>
+                    <h3>{% trans "Optional Details" %}</h3>
+                </div>
+
+                <div class="row">
+                    {% include "forms/input.html" with field=form.engine_hours %}
+                    {% include "forms/input.html" with field=form.carrying_capacity extra_class="carrying-capacity" %}
+                    {% include "forms/input.html" with field=form.fuel_capacity extra_class="fuel-capacity" %}
+                </div>
+
+                <div class="row">
+                    {% include "forms/input.html" with field=form.date_purchased extra_class="date" %}
+                    {% include "forms/currency.html" with field=form.purchase_price %}
+                    {% include "forms/input.html" with field=form.date_sold extra_class="date" %}
+                    {% include "forms/currency.html" with field=form.sale_price %}
+                </div>
+
+                <div class="row">
+                    <fieldset id="attachments">
+                        <a class="button button-add">{% trans "Attachments" %}</a>
+                        <!-- <legend>Attachments</legend> -->
+                        <div class="attachment field">
+                            <label for="{{ form.attachments.auto_id }}">Attachment(s)</label>
+                            {{ form.attachments }}
+                        </div>
+                        <ul id="attachments-list"></ul>
+                    </fieldset>
+                </div>
+                {% if aircraft.id %}
+                <div class="row active-delete">
+                    {% include "forms/checkbox.html" with field=form.active extra_class="inactive" label="Active" title="Inactive aircraft cannot be associated with trips or expenses. " %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </form>
+    <div>
+        <p style=" padding-left: 10px; ">* Required Field</p>
+    </div>
+</section>
+
+
+<div id="modal-message">
+     {% include "vehicles/lease_rate_help_text.html"%}
+</div>
+
+{% endblock %}
+
+
+{% block extra_js %}
+    {% include "javascript/attachment.js.html" %}
+    {% compress js %}
+    <script type="text/javascript" src="{{ STATIC_URL }}js/components/Attachment.js"></script>
+    <script type="text/javascript" src="{{ STATIC_URL }}js/apps/Aircraft.js"></script>
+    {% endcompress %}
+    <script type="text/javascript">
+        new $$.AircraftFormAppView();
+        new $$.UploadAppView({
+            el: $('#attachments'),
+            fileInputContainerEl: $('#attachments .attachment.field'),
+            fileInputEl: $('#id_attachments'),
+            listEl: $('#attachments-list'),
+            buttonEl: $('#attachments .button-add'),
+            {% include "attachments/attachments_to_json.html" %}
+        });
+    $(document).ready(function(){
+        $('owner-select').css('display', 'block');
+    });
+    </script>
+{% endblock %}

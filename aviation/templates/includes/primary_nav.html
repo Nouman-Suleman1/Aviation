@@ -1,0 +1,25 @@
+{% load expenses_tags trip_tags %}
+{% load i18n %}
+
+<nav class="main">
+    <ul>
+        <li class="activity">
+            <a href="{% url 'dashboard-dashboard' %}"><span class="icon" data-icon="&#xf014;" aria-hidden="true"></span> <span class="label">Dashboard</span></a>
+        </li>
+    </ul>
+</nav><!-- nav.main -->
+{% url 'expenses' as expenses_url %}
+<nav class="expenses" style="width: 100%; overflow: hidden; margin-bottom: 10px; border-bottom: 1px solid #CCC;">
+    <header>
+        <h2><a href="{{ expenses_url }}">{% trans 'Expenses' %}</a></h2>
+        <a href="{% url 'expense-create' %}" class="button mini">{% trans 'New' %}</a>
+    </header>
+</nav>
+{% trip_totals %}
+{% url 'trip-list' as trips_url %}
+<nav class="trips">
+    <header>
+        <h2><a href="{{ trips_url }}">{% trans "Trips" %}</a></h2>
+        <a href="{% url 'trip-add' %}" class="button mini">{% trans 'New' %}</a>
+    </header>
+</nav>

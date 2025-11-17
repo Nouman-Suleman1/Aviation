@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+{% block awarnys_class %}dashboard{% endblock %}
+{% load i18n awarnys_tags discussions json %}
+{% load row_tags find_thumb compress %}
+{% block nav %}
+    {% load nav %}
+    {% nav "client.overview" %}
+    {{ block.super }}
+{% endblock %}
+
+{% block head_title %}{% trans 'Dashboard' %}{% endblock %}
+
+{% block logScript %}
+<script src="https://cdn.logr-ingest.com/LogRocket.min.js" crossorigin="anonymous"></script>
+<script>window.LogRocket && window.LogRocket.init('ndy2wl/awarnys');</script>
+{% endblock %}
+
+{% block main %}
+<section class="view panel" id="dashboard">
+
+	{% include "dashboard/includes/nav.html" %}
+
+    <!-- $$$ DASHBOARD CONTENT PANES $$$ -->
+    <div id="dash-panes" class="panes">
+
+        <!-- $$$ EXPENSES $$$ -->
+        <section id="dashboard-review" class="pane review">
+            <header>
+                <h2 class="headline"><a href="">{% trans 'Review' %}</a></h2>
+                {% include 'dashboard/includes/user_form.html' %}
+            </header>
+
+            <div class="js-nothing-to-see table-wrapper" style="display: none;">
+                <h3>Nothing to review.</h3>
+            </div>
+            <div id="unapproved" class="table-wrapper" style="display:none;">
+                <h3>To Review</h3>
+                <table id="unapproved-table">
+                    <colgroup>
+                        <col width="10%" />
+                        <col width="35%" />
+                        <col width="20%" />
+                        <col width="3%" />
+                        <col width="19%" />
+                        <col width="4%" />
+                    </colgroup>
+                    <thead>
+                        <tr class="tbody-thead">
+                            <td class="date">{% trans 'Date Paid' %}</td>
+                            <td class="payee">{% trans 'Payee' %}</td>
+                            <td class="by">{% trans 'Expensed By' %}</td>
+                            <td class="location">{% trans 'Location' %}</td>
+                            <td class="total">{% trans 'Amount' %}</td>
+                            <td class="actions"></td>
+                        </tr>
+                    </thead>
+
+                    <tbody class="js-review-list-unapproved">
+                        <tr class="js-no-comments no-comments"><td colspan="5"><p>No items to review.</p></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="approved" class="table-wrapper" style="display:none;">
+                <h3>Recently Approved <span>(past 2 days)</span></h3>
+                <table id="approved-table">
+                    <colgroup>
+                        <col width="10%" />
+                        <col width="35%" />
+                        <col width="20%" />
+                        <col width="3%" />
+                        <col width="19%" />
+                        <col width="4%" />
+                    </colgroup>
+                    <thead>
+                        <tr class="tbody-thead">
+                            <td class="date">{% trans 'Date Paid' %}</td>
+                            <td class="payee">{% trans 'Payee' %}</td>
+                            <td class="by">{% trans 'Expensed By' %}</td>
+                            <td class="location">{% trans 'Location' %}</td>
+                            <td class="total">{% trans 'Amount' %}</td>
+                            <td class="actions"></td>
+                        </tr>
+                    </thead>
+
+                    <tbody class="js-review-list-approved">
+                        <tr class="js-no-comments no-comments"><td colspan="5"><p>No recently approved items.</p></td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+    <div class="clearfix"></div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+    {{ block.super }}
+
+    {% include "javascript/executive-review-item.js.html" %}
+    <script type="text/javascript" src="{{ STATIC_URL }}js/apps/dashboard/dashboard.js"></script>
+    <script type="text/javascript" src="{{ STATIC_URL }}js/apps/dashboard/dashboard-executive-review.js"></script>
+    {% if viewing_as == request.user_profile %}
+        {% compress js %}
+        <script type="text/javascript" src="{{ STATIC_URL }}js/apps/dashboard/dashboardAuth.js"></script>
+
+        {% endcompress %}
+        <script type="text/javascript">
+            var bootstrap = {% jsonize review_items %};
+
+            {% load client_tags %}
+            {% get_profiles client as profile_list %}
+            $$.userProfiles = {% jsonize profile_list %};
+
+            //establish base object on each page to check for existence with if('dashboard' in $$) and to store info and functionality
+            $$.dashboard = {};
+            $$.dashboard.view = new $$.dashboardAuthClass({
+                panel: 'expenses'
+            });
+
+            $$.page = {
+                type: 'dashboard',
+
+                review: {
+                    collection: new $$.execReviewObjects.collection(bootstrap)
+                }
+            };
+
+            $$.page.review.view = new $$.execReviewObjects.panel({ collection: $$.page.review.collection });
+        </script>
+    {% else %}
+        {% compress js %}
+        <script type="text/javascript" src="{{ STATIC_URL }}js/apps/dashboard/dashboardNoAuth.js"></script>
+        <script type="text/javascript">
+            var bootstrap = {% jsonize review_items %};
+
+            //establish base object on each page to check for existence with if('dashboard' in $$) and to store info and functionality
+            $$.dashboard = {};
+            $$.dashboard.view = new $$.dashboardNoAuthClass({
+                panel: 'expenses'
+            });
+
+            $$.page = {
+                type: 'dashboard',
+
+                review: {
+                    collection: new $$.execReviewObjects.collection(bootstrap)
+                },
+
+                viewing_as: true
+            };
+
+            $$.page.review.view = new $$.execReviewObjects.panel({ collection: $$.page.review.collection });
+        </script>
+        {% endcompress %}
+    {% endif %}
+{% endblock %}

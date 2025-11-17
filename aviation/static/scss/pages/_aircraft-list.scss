@@ -1,0 +1,20 @@
+#aircraft-index {
+    h2 {
+        font-size: 16px;
+        text-transform: uppercase;
+        padding: 0 48px;
+
+        a {
+            color: $grey-l1;
+        }
+    }
+    section.aircraft {
+        padding-top: 20px;
+        margin-bottom: 20px;
+    }
+    #inactive-aircraft-collapse {
+        .label {
+            margin-right: 5px;
+        }
+    }
+}

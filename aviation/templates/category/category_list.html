@@ -1,0 +1,47 @@
+{% extends 'manage/base.html' %}
+
+{% load i18n compress %}
+
+{% block head_title %}{% trans 'Category List' %}{% endblock %}
+{% block awarnys_class %}manage categories-index{% endblock %}
+
+{% block content %}
+    <section id="categories-show" class="view index panel" data-awarnys-class="manage">
+        <header>
+            <nav class="actions">
+                <form id="search-filter-form" class="search">
+                    <select id="category-filter" name="id_is_active" class="chosen-no-search persist-state">
+                        <option value="show_active">{% trans "Show Active" %}</option>
+                        <option value="show_inactive">{% trans "Show Inactive" %}</option>
+                    </select>
+                    <a href="{% url 'category-new' %}" class="button big js-add">{% trans 'Add' %}</a>
+                </form>
+            </nav>
+            <h1>{% trans 'Manage Categories' %}</h1>
+        </header>
+
+        <div class="content-wrapper">
+            {% include 'category/includes/category_list_snippet.html' %}
+        </div>
+    </section>
+{% endblock %}
+
+{% block extra_js %}
+    {% include "javascript/widgets/select.js.html" %}
+    {% compress js %}
+    <script type="text/javascript" src="{{ STATIC_URL }}js/apps/Category.js"></script>
+    <script type="text/javascript">
+        $$.categories = {
+            page: {},
+            modal: {
+                configs: {},
+                instance: {}
+            }
+        };
+
+        $(document).ready(function(){
+            $$.categories.page = new $$.CategoryAppView();
+        });
+    </script>
+    {% endcompress %}
+{% endblock %}

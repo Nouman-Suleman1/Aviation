@@ -1,0 +1,61 @@
+{% load thumbnail find_thumb i18n discussions aviation_discussions %}
+
+<a name="{{ comment.id }}" class="comment-target"></a>
+{% find_thumb  comment.profile 'avatar' as full_thumb_url %}
+<article class="js-comment comment{% if comment.depth > 2 %} js-reply comment-reply{% endif %}" data-id="{{ comment.id }}" data-user="{{ comment.profile.id }}">
+{% with comment.is_system_comment as is_system_comment %}
+    <div class="comment-container">
+
+        <div class="vcard">
+            {% if is_system_comment %}
+                <figure><img style="visibility: hidden" src="{{ STATIC_URL }}img/tm-icon.png" width="48" height="48" /></figure>
+            {% else %}
+                    {% include 'includes/avatar_48.html' with avatar=comment.profile.public.avatar %}
+            {% endif %}
+        </div>
+
+        <div class="reply">
+            <span class="actions">
+            {% if not viewing_as or viewing_as == request.user_profile %}
+                {% actionable_by_profile comment request.user_profile as actionable %}
+                {% if actionable %}
+                    <a href="{% url "discussion-complete" comment.pk %}" class="js-twipsy js-clear-comment action-icon" data-comment-id="{{ comment.id }}" rel="twipsy" data-placement="right" data-original-title="{% if comment.is_todo and not comment.is_completed %}{% trans "Mark completed" %}{% else %}{% trans "Clear notification" %}{% endif %}">
+                        <span class="pictogram">&#10003;</span>
+                    </a>
+                {% endif %}
+                {% if not comment.is_system_comment %}
+                    <a href="{{ comment.get_reply_url }}" class="js-twipsy js-add-reply action-icon" data-comment-id="{{ comment.id }}" rel="twipsy" data-placement="right" data-original-title="{% trans "Reply with a comment" %}">
+                        <span class="pictogram">&#59154;</span>
+                    </a>
+                {% endif %}
+            {% endif %}
+            </span>
+        </div>
+
+        {% if comment.is_todo %}
+        {% if comment.is_completed %}
+            <span class="todo">
+                {% blocktrans with comment.completed_by as completed_by %}{{ completed_by }} completed this to-do{% endblocktrans %}
+            </span>
+        {% else %}
+            <span class="todo todo-flag">
+                {% blocktrans with comment.date_due as date_due %}Due: {{ date_due }}{% endblocktrans %}
+            </span>
+        {% endif %}
+        {% endif %}
+
+        <div class="comment-comment">
+            {% markup_mentioned_users comment as comment_text %}
+            <cite>
+                <time>{{ comment.date_submitted }}</time> GMT {% if not is_system_comment %}<b>{{ comment.profile }}</b> said:{% endif %}
+                {% if is_system_comment %}
+                    <span class="sent-to">sent to <span class="js-twipsy" data-comment-id="{{ comment.id }}" rel="twipsy" data-placement="bottom" data-original-title="{% get_mentioned_users comment as mentions %}{% for mention in mentions %}{{ mention }}<br />{% endfor %}"><span class="mentions-list">{{ mentions|length }} {{ mentions|length|pluralize:"person,people" }}</span></span></span>
+                {% endif %}
+            </cite>
+            <p>
+                {{ comment_text|safe|linebreaksbr }}
+            </p>
+        </div>
+    </div>
+{% endwith %}
+</article>

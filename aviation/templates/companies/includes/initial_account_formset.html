@@ -1,0 +1,42 @@
+{% comment %}
+|
+|
+|
+| If you make changes to this template, update javascript/accountForm.js.html
+|
+|
+|
+{% endcomment %}
+{% load i18n %}
+{% load row_tags %}
+<!-- {% load get_service_accounts_for_account from service_account %} -->
+<!-- {% load service_account_for_profile from service_account %} -->
+{{ account_formset.management_form }}
+<h3>Accounts</h3>
+<div class="table-wrapper">
+	<table class="accounts-table js-accounts-table">
+		<colgroup>
+			<col width="5%"></col>
+			<col width="7%"></col>
+			<col width="35%"></col>
+			<col width="20%"></col>
+			<col width="20%"></col>
+			<col width="7%"></col>
+		</colgroup>
+        <tbody>
+		{% for acct_form in account_formset %}
+			<tr class="account-item">
+				<td colspan="3">
+			    	{% include "forms/input.html" with field=acct_form.title %}
+			    </td>
+			    <td colspan="3" class='account-type'>
+			    	<div class="input field chosen-select">
+			    		{{ acct_form.account_type }}
+					</div>
+				</td>
+			</tr>
+		{% endfor %}
+		</tbody>
+	</table>
+</div>
+<a href="#" class="js-add-account big button">{% trans 'Add' %}</a>

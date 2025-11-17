@@ -1,0 +1,57 @@
+{% load i18n %}
+
+{% comment %} Prerendered user profile for read only viewing {% endcomment %}
+
+<div class="readonly-person-dialog" id="readonly-{{ user.id }}">
+    <div id="edit-person-dialog" class="read-only-profile">
+        <header>
+            <h1>{% blocktrans %}{{ user }}{% endblocktrans %}</h1>
+        </header>
+        <div class="content">
+            <div class="primary-secondary-content">
+                <div class="primary-content">
+                    <div class="avatar-management js-avatar">
+                        <div class="photo">
+                            {% include 'includes/avatar_76.html' with avatar=user.public.avatar %}
+                        </div>
+                    </div>
+                    <div class="field-wrapper basic-info">
+                        <span>{{ user.get_name }}</span>
+                        <span>{{ user.email }}</span>
+                    </div>
+                </div>
+                <div class="secondary-content">
+                    <div class="field-wrapper">
+                        <div class="user-status">
+                                <span>{% if user.active %}Active{% else %}Inactive{% endif %}</span>
+                                {% if user.is_admin %}Administrator{% endif %}
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="billing-info">
+                <div class="remittance-data">
+                    <h3>{% trans "Remittance Info" %}</h3>
+                    {% for b in user.billing.all %}
+                        <div>{{ b.remittance_email }}</div>
+                        <div>{{ b.remittance_address }}</div>
+                        <div>{{ b.remittance_instructions }}</div>
+                        {% if b.payment_terms %}<div>{{ b.payment_terms }}</div>{% endif %}
+                    {% endfor %}
+                </div>
+                <div class="billing-data">
+                    <h3>{% trans "Billing Info" %}</h3>
+                    {% for b in user.billing.all %}
+                        <div>{{ b.name }}</div>
+                        <div>{{ b.billing_email }}</div>
+                        <div>{{ b.billing_address }}</div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div><!-- div.content -->
+        <div class="footer">
+            <a class="cancel">{% trans 'Cancel' %}</a>
+        </div><!-- div.footer -->
+    </div>
+</div>

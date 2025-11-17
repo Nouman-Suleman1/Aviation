@@ -1,0 +1,20 @@
+<script id="template-executive-review-item" type="text/html">
+	<tr class="js-review-item instance detail-link" data-id="<%= review_pk %>" data-href="<%= object_url %>">
+        <td class="js-date"><% if(object.date_paid !== '') { %><%= object.date_paid %><% } else { %>Unpaid<% } %></td>
+        <td><%= object.payee %></td>
+        <td><%= object.expensed_by %></td>
+        <td><%= object.location %></td>
+        <td><%= object.amount %></td>
+        <td>
+        	<% if (status == 'approved'){ %>
+	            <a href="" class="js-twipsy js-unapprove js-nofollow action-icon" rel="twipsy" data-placement="right" data-original-title="Unapprove this expense">
+	                <span class="js-nofollow pictogram">&#10060;</span>
+	            </a>
+            <% } else { %>
+	            <a href="" class="js-twipsy js-approve js-nofollow action-icon" rel="twipsy" data-placement="right" data-original-title="Approve this expense">
+	                <span class="js-nofollow pictogram">&#10003;</span>
+	            </a>
+	        <% } %>
+        </td>
+    </tr>
+</script>

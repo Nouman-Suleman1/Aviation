@@ -1,0 +1,5 @@
+{% load i18n %}
+<form action="{{ current_url }}" method="POST">{% csrf_token %}
+    {{ form.as_p }}
+    <input type="submit" value="{% trans 'Submit' %}">
+</form>

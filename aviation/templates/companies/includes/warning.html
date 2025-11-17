@@ -1,0 +1,20 @@
+{% load i18n %}
+
+<div id="warning-message">
+    {% block modal_header %}
+    <header>
+        <h1>{% trans "Can not Delete this company" %}</h1>
+    </header>
+    {% endblock %}
+    <div class="content">
+        <p class="discard-changes">
+            {% trans error_message %}
+        </p>
+    </div>
+    {% block footer %}
+        <div class="warning-message-buttons">
+            <button id="ok-button">Ok</a>
+        </div>
+    {% endblock %}
+
+</div>

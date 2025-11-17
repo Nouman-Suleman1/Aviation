@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block javascript %}
+{% endblock %}
+
+{% block logScript %}
+<script src="https://cdn.logr-ingest.com/LogRocket.min.js" crossorigin="anonymous"></script>
+<script>window.LogRocket && window.LogRocket.init('ndy2wl/awarnys');</script>
+{% endblock %}
+
+{% block main %}
+
+<div class="view-panel">
+	<div class="show-panel">
+		<section id="page-404" class="view panel page-404">
+			<header>
+				<h1>{% trans 'Not Found' %}</h1>
+			</header>
+
+			<section class="message table-wrapper">
+				{% if messages %}
+					<ul class="messages">
+					    {% for message in messages %}
+					    <p>{{ message }}</p>
+					    {% endfor %}
+					</ul>
+				{% else %}
+					<p>{% trans 'The information you are looking for has either been moved or deleted.' %}</p>
+	    			<p>{% trans 'Contact the <a href="mailto:support@awarnys.com?subject=404%20error%20help">admin</a> if you need further assistance.' %}</p>
+    			{% endif %}
+    		</section>
+
+			<img class="clouds" src="{{ STATIC_URL }}img/awar404clouds.png" alt="clouds" />
+			<img class="flag" src="{{ STATIC_URL }}img/awar404windsock.png" alt="flag" />
+			<img class="runway" src="{{ STATIC_URL }}img/awar404runway.png" alt="runway" />
+		</section>
+	</div>
+</div>
+
+{% endblock %}

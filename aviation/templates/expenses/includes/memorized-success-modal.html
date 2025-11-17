@@ -1,0 +1,19 @@
+{% load i18n %}
+
+<div id="success-message">
+    {% block modal_header %}
+    <header>
+        <h1>{% trans 'Memorized Expense Saved' %}</h1>
+    </header>
+    {% endblock %}
+    <div class="content">
+        <p class="memorized-name-info">
+            {% trans 'The expense has been successfully memorized.' %}
+        </p>
+    </div>
+    {% block footer %}
+        <div class="warning-message-buttons">
+            <button id="ok-success-memorized">OK</button>
+        </div>
+    {% endblock %}
+</div>

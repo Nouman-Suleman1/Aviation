@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block extra_css %}<link rel="stylesheet" href="{{ STATIC_URL }}marketing/css/logged_in.min.css" media="screen" />{% endblock %}
+
+{% block logScript %}
+<script src="https://cdn.logr-ingest.com/LogRocket.min.js" crossorigin="anonymous"></script>
+<script>window.LogRocket && window.LogRocket.init('ndy2wl/awarnys');</script>
+{% endblock %}
+
+{% block main %}
+{% block content %}{% endblock %}
+{% block extra_js %}
+<script type="text/javascript">
+    window.aviation = {};
+</script>
+{% endblock %}
+{% endblock %}
+

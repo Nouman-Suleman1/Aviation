@@ -1,0 +1,19 @@
+{% load i18n %}
+
+<div class="billing-info">
+    <div class="remittance-data">
+        <h3>{% trans "Remittance Information" %}</h3>
+        <p>{% trans "Where payments are received." %}</p>
+        {% include "forms/input.html" with field=billinginfo_form.remittance_email %}
+        {% include "forms/input.html" with field=billinginfo_form.remittance_address %}
+        {% include "forms/input.html" with field=billinginfo_form.remittance_instructions %}
+        {# include "forms/input.html" with field=billinginfo_form.payment_terms #}
+    </div>
+    <div class="billing-data">
+        <h3>{% trans "Billing Information" %}</h3>
+        <p>{% trans "Where invoices are received." %}</p>
+        {% include "forms/input.html" with field=billinginfo_form.name %}
+        {% include "forms/input.html" with field=billinginfo_form.billing_email %}
+        {% include "forms/input.html" with field=billinginfo_form.billing_address %}
+    </div>
+</div>

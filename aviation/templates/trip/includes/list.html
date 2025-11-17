@@ -1,0 +1,48 @@
+{% load i18n %}
+{% load trip_tags awarnys_tags set_tag paginav %}
+
+    <header>
+        <h1>{% trans 'Trips' %}</h1>
+        <div class="actions field search-query">
+            <a href="{% url 'trip-add' %}" class="button">{% trans "Add" %}</a>
+        </div>
+    </header>
+    {% if trips %}
+    <div class="table-wrapper{% if is_paginated %} paginated{% endif %}">
+        <div class="filter-loader"></div>
+        {% if page_obj.has_previous %}
+            {% paginav page_obj %}
+        {% endif %}
+        <div class="list-title">
+            {% blocktrans count count=trip_count %}
+                {{ count }} trip
+                {% plural %}
+                {{ count }} trips
+            {% endblocktrans %}
+        </div>
+
+        {% for trip in trips %}
+            {% include "trip/includes/trip_row.html" with trip_info=trip|info %}
+        {% endfor %}
+
+    {% paginav page_obj %}
+    </div>
+
+    <footer>
+        <div class="signpost">
+            {% render as count %}<span class="total">{{ trip_count }}</span>{% endrender %}
+            {% blocktrans count counter=trip_count %}
+                {{ count }} trip
+            {% plural %}
+                {{ count }} trips
+            {% endblocktrans %}
+        </div>
+    </footer>
+    {% else %}
+    <div class="table-wrapper">
+        <div class="filter-loader"></div>
+        <h3>{% trans "Your search returned no results." %}</h3>
+        <p>{% blocktrans with url="." %}Either change your search criteria or <a class="js-clear" href="#">view all trips</a>.{% endblocktrans %}</p>
+        <br>
+    </div>
+    {% endif %}

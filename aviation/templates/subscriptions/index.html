@@ -1,0 +1,77 @@
+{% extends "manage/base.html" %}
+{% load i18n compress subscriptions service_levels %}
+
+{% block awarnys_class %}manage{% endblock %}
+
+{% block content %}
+    <section id="manage" class="view index">
+        <header>
+            <h1>{% trans 'Account subscription' %}</h1>
+        </header>
+        <div class="content">
+            <section id="client-subscription">
+                <div class="content-wrapper"></div>
+            </section>
+        </div>
+    </section>
+
+
+{% endblock %}
+
+
+{% block extra_js %}
+{{ block.super }}
+
+
+<script type="text/x-underscore-template" id="client-subscription-template">
+    
+
+    <div class="list-wrapper">
+        <h3>{% trans "Current plan" %}</h3>
+        <table class="plan-info">
+            <tbody>
+                <tr>
+                    <td><strong>{% trans "Plan" %}</strong></td>
+                    <td><%=subscription.level.name%></td>
+                </tr>
+                <tr>
+                    <td><strong>{% trans "Price" %}</strong></td>
+                    <td>Free</td>
+                </tr>
+                <tr>
+                    <td><strong>{% trans "Date created" %}</strong></td>
+                    <td><%=subscription.date_created%></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</script>
+
+
+
+
+{% compress js %}
+<script type="text/javascript" src="{{ STATIC_URL }}js/apps/Subscriptions.js"></script>
+{% endcompress %}
+
+{% get_subscription request as subscription %}
+{% get_service_levels as levels %}
+<script type="text/javascript">
+
+var levels = new $$.ServiceLevelsView({
+    levels: {{ levels }}
+});
+
+new $$.SubscriptionView({
+    subscription: {{ subscription }},
+    levels: levels
+});
+
+
+</script>
+
+
+
+{% endblock %}
+

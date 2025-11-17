@@ -1,0 +1,50 @@
+/* line 1, ../scss/logged_in.scss */
+.zero {
+  list-style: none;
+  margin-left: 0;
+  padding: 0;
+}
+
+/* line 3, ../scss/logged_in.scss */
+.content.alt h2 {
+  margin-bottom: 0;
+}
+
+/* line 4, ../scss/logged_in.scss */
+.content.alt p {
+  margin-bottom: 1em;
+}
+
+/* line 5, ../scss/logged_in.scss */
+.content.alt ol,
+.content.alt ul {
+  margin-left: 1.4em;
+  margin-bottom: 1em;
+}
+
+/* line 7, ../scss/logged_in.scss */
+.content.alt ol li {
+  margin-bottom: 1em;
+}
+
+/* line 8, ../scss/logged_in.scss */
+.content.alt ul li {
+  margin-bottom: 0.25em;
+}
+
+/* line 10, ../scss/logged_in.scss */
+.wrapper.alt {
+  overflow: visible;
+}
+
+/* line 11, ../scss/logged_in.scss */
+.content.alt .img-list {
+  margin-top: -1em;
+  margin-left: 0;
+  margin-right: -6em;
+}
+
+/* line 12, ../scss/logged_in.scss */
+.content.alt .img-list li {
+  display: inline-block;
+}

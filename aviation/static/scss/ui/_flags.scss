@@ -1,0 +1,54 @@
+div.flags {
+	position:relative;
+	clear:both;
+	
+	h2 {
+		.icon:before {
+			color:$red;
+			@include font-size(19,19);
+			top:0px;
+		}
+	}
+	.reason {
+		width:$c8*6;
+	}
+	.date {
+		width:$c8*2;
+		text-align:right;
+		
+	}
+	tr {
+		@include border-radius(3px);
+		border-bottom: 1px solid $white;
+        &.resolved td {
+            text-decoration: line-through;
+        }
+	}
+	td {
+		padding-top:6px;
+		padding-bottom:5px;
+	
+		&:last-child {
+			text-align:right;
+		}	
+	}
+    tr:first-child td {
+        border-top: none;
+    }
+    tr:last-child td {
+        border-bottom: none;
+    }
+	thead {
+		display:none;
+	}
+	tbody {
+		tr {
+
+		}
+		td {
+			&:first-child {
+				color:$red;
+			}
+		}
+	}
+}

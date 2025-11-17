@@ -1,0 +1,72 @@
+{% comment %}
+|
+|
+|
+| If you make changes to this template, update javascript/accountForm.js.html
+|
+|
+|
+{% endcomment %}
+{% load i18n %}
+{% load row_tags %}
+{% load get_form_field %}
+{{ account_formset.management_form }}
+<h3>Accounts</h3>
+<div class="table-wrapper">
+	<table class="accounts-table js-accounts-table">
+		<colgroup>
+			<col width="5%"></col>
+			<col width="7%"></col>
+			<col width="35%"></col>
+			<col width="20%"></col>
+			<col width="20%"></col>
+			<col width="20%"></col>
+			<col width="7%"></col>
+		</colgroup>
+		<thead>
+			<tr>
+				<td></td>
+				<td colspan="2"><span class="accounts-header-name">Name</span></td>
+				<td>Type</td>
+				<td>Active</td>
+			</tr>
+		</thead>
+			<tbody>
+			{% for acct_form in account_formset %}
+			{% with acct_form.instance as account %}
+				<tr class="account-item"
+					data-acct-num="{{ account.id }}"
+					{% if account.account_type == account.PAYABLE_TYPE %}data-payable="true"{% endif %}
+					{% if not account.can_delete %} data-deletable="false"{% endif %}
+				>
+					<td class="account-expand js-expand-account hiding">
+
+					</td>
+					<td colspan="2">
+				    	{% include "forms/input.html" with field=acct_form.title %}
+				    	{{ acct_form.company }}
+				    	{{ acct_form.id }}
+				    </td>
+				    <td class='account-type'>
+				    	<div class="input field chosen-select">
+						    {% if account.title %}
+						        <span>{{ account.get_account_type_display }}</span>
+						    {% endif %}
+						</div>
+					</td>
+					<td>
+				    	{% include "forms/checkbox.html" with field=acct_form.active %}
+				    </td>
+				    <td class="action-icon">
+				    	{% if account.can_delete %}
+				    	<a class="js-remove-account" data-toggle="tooltip" title="Remove this account" href="#"><span class="pictogram">&#10006;</span></a>
+				    	{% endif %}
+				    </td>
+				</tr>
+	        {% endwith %}
+			{% endfor %}
+	        </tbody>
+	</table>
+</div>
+<a href="#" class="js-add-account big button">{% trans 'Add' %}</a>
+<div class="error-message" style="display: none;"></div>

@@ -1,0 +1,27 @@
+{% extends base_template %}
+
+{% block head_title %}Security | {{block.super}}{% endblock %}
+
+{% block content %}
+<section class="content alt">
+    <div class="wrapper">
+        
+        <article>
+            <h1>Security</h1>
+            <p class="lead">Security is our priority. We follow industry best practices to protect your information:</p>
+
+            <ul>
+                <li>Browser communication with our servers uses SSL 256-bit encryption.</li>
+                <li>All data is backed up daily, encrypted, and stored in multiple locations on multiple servers hosted with Rackspace and Amazon.</li>
+                <li>Uploaded files are encrypted for secure transit and storage on multiple redundant servers with multiple access points for data durability and availability.</li>
+                <li>We obtain financial information (with your permission) only from services that meet Level 1 PCI certification standards. All credit card transactions are processed using bank-strength encryption.</li>
+                <li>Our continuously updated software test suite ensures no one but your group can view your Awarnys&reg; information.</li>
+            </ul>               
+            
+        </article>
+        
+    </div>
+</section>
+{% endblock %}
+
+

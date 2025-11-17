@@ -1,0 +1,43 @@
+{% load i18n %}
+{% load i18n expenses_tags awarnys_tags %}
+
+<div class="trip list-item" data-url="{{ trip_info.detail_url }}">
+    <a href="{{ trip_info.detail_url }}">
+        <div class="list-item-code">
+            <div class="trip-code-title">Trip Code</div>
+            <div class="list-item-status-value trip-code-value">{{ trip_info.code }}</div>
+        </div>
+        <div class="list-items trip-list-items">
+            <div class="list-item-section">
+                <div class="line-item">
+                    <div class="line-item-title">Start Date</div>
+                    <div class="line-item-value">{{ trip_info.start_date|date:"SHORT_DATE_FORMAT" }}</div>
+                </div>
+            </div>
+            <div class="list-item-section">
+                <div class="line-item">
+                    <div class="line-item-title">Name</div>
+                    <div class="line-item-value trip-name" title="{{ trip.title }}">
+                        {{ trip.title }}
+                        {% with object=trip %}
+                        {% include "collaborate/includes/collab_icon.html" %}
+                        {% endwith %}
+                    </div>
+                </div>
+            </div>
+            <div class="list-item-section">
+                <div class="line-item">
+                    <div class="line-item-title">Aircraft</div>
+                    <div class="line-item-value"> 
+                        {% for aircraft in trip_info.aircraft %} 
+                            {% with aircraft_info=aircraft|info %} 
+                            {{ aircraft_info }}{% if not forloop.last%}, {% endif %} 
+                            {% endwith %} 
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </a>
+</div>
+

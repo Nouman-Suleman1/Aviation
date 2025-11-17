@@ -1,0 +1,16 @@
+{
+  "name": "Test trip",
+  "description": "Test trip description",
+  "startLocation": "Dal",
+  "endLocation": "Max",
+  "aircraft": "N917BA (S10)",
+  "startDate": "2023-09-12",
+  "endDate": "2023-09-12",
+  "leasedBy": "Awarnys Aviation",
+  "hours": "24",
+  "galons": "100",
+  "nauticalMiles": "100",
+  "rate": "150.00",
+  "pilot": "Doug",
+  "passenger": "Doug"
+}

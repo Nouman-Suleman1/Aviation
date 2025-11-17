@@ -1,0 +1,12 @@
+{% extends "expenses/tracked/base_tracked.html" %}
+{% load i18n %}
+
+{% block modal_content %}
+    <section>
+        <div class="track-item-types">
+            <a id="new-association-trip" href="{% url 'expense-trip-list' %}" class="button">{% trans "Trip" %}</a>
+            <a id="new-association-aircraft" href="{% url 'expense-aircraft-list' %}" class="button">{% trans "Aircraft" %}</a>
+            <a class="tracked-select" style="margin-left: 10px;">{% trans "None" %}</a>
+        </div>
+    </section>
+{% endblock %}

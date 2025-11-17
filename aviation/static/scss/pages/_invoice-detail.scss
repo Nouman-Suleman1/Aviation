@@ -1,0 +1,127 @@
+#invoice-send-dialog {
+    width: 700px!important;
+
+    .content {
+        overflow: hidden;
+    }
+    fieldset {
+        width: 47%;
+
+        h2 {
+            @include font-size(18, 22);
+        }
+    }
+    .send-from {
+        float: left;
+        .date-due {
+            display: none;
+        }
+    }
+    .send-to {
+        float: right;
+    }
+    label {
+        display: none;
+    }
+    .content {
+        input, textarea {
+            width: 95%;
+        }
+    }
+    textarea {
+        height: 150px;
+        margin-left: 0;
+    }
+    footer {
+        clear: both;
+    }
+}
+
+#invoice-payment-dialog {
+
+    .content {
+        overflow: hidden;
+        input, textarea {
+            width: 100%;
+            margin-left: 0;
+        }
+    }
+    fieldset.date-amount {
+        .field {
+            float: right;
+            width: 47%;
+        }
+        .amount {
+            float: left;
+        }
+    }
+    label, .help-text {
+        display: none;
+    }
+    .billing-company {
+        display: inline-block;
+        padding: 5px;
+    }
+}
+
+#invoice-void-dialog {
+    .field.input label {
+        display: none;
+    }
+}
+
+#invoices-show {
+    .tracked-info {
+        position: relative;
+    }
+    #invoice-void {
+        position: absolute;
+        right: -80px;
+        top: 40px;
+        background: $red;
+        color: $white;
+        @include border-radius(4px);
+        @include font-size(24, 22);
+        font-weight: bold;
+        -webkit-transform: rotate(45deg);
+        -moz-transform:  rotate(45deg);
+        letter-spacing: 0.3em;
+
+        .void {
+            display: block;
+            padding: 15px 5em;
+            margin: 2px;
+            @include border-radius(4px);
+            border: 2px solid $white;
+        }
+    }
+    .button-group .paid {
+        position: absolute;
+        right: -80px;
+        top: 40px;
+        background: $green;
+        color: $white;
+        @include border-radius(4px);
+        @include font-size(24, 22);
+        font-weight: bold;
+        -webkit-transform: rotate(45deg);
+        -moz-transform:  rotate(45deg);
+        letter-spacing: 0.3em;
+
+        .paid-target {
+            display: block;
+            padding: 15px 5em;
+            margin: 2px;
+            @include border-radius(4px);
+            border: 2px solid $white;
+        }
+    }
+    a.delete {
+        background-color: #cccccc;
+        border: 1px solid #999999;
+        left: 0;
+        margin-top: 8px;
+        margin-left: 13px;
+    }
+}
+

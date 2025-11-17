@@ -1,0 +1,25 @@
+{
+  "name": "awarnys-aviation",
+  "version": "1.0.0",
+  "description": "Awarnys Aviation =====================",
+  "main": "index.js",
+  "license": "UNLICENSED",
+  "private": true,
+  "scripts": {
+    "test": "CYPRESS_BASE_URL=https://aviation-dev.awarnys.com/ cypress run --record --key 566fae09-5f45-41ba-9f08-94627a1d80ed",
+    "test-local": "CYPRESS_BASE_URL=https://aviation-dev.awarnys.com/ cypress run --record --key eaddnewclientacttoexistuserf860f9d-c8d6-4683-a05d-f6b3c61b8b6d",
+    "onetest": "CYPRESS_BASE_URL=http://165.22.230.194/ cypress run --record --key ef860f9d-c8d6-4683-a05d-f6b3c61b8b6d --spec",
+    "cypress": "cypress open --config baseUrl=https://aviation-dev.awarnys.com/",
+    "log-dev": "cw --profile=awarnys tail -tf /ecs/web-dev",
+    "log-prod": "cw --profile=awarnys tail -tf /ecs/web-prod",
+    "log-old": "cw --profile=awarnys tail -f RDSOSMetrics:aviation-prod-stream"
+  },
+  "devDependencies": {
+    "@cypress/code-coverage": "^3.9.8",
+    "cypress": "^4.7.0",
+    "cypress-file-upload": "^5.0.6"
+  },
+  "dependencies": {
+    "faker": "^5.5.3"
+  }
+}

@@ -1,0 +1,88 @@
+{% extends 'marketing/base_logged-out.html' %}
+{% load i18n compress %}
+
+{% block body_class %} class="home"{% endblock %}
+
+{% block content %}
+<section class="hero">
+	<div class="wrapper">
+		<article class="hero-blurb">
+			<h1 class="alt">Take Flight</h1>
+
+			<section id="sign-in" class="view">
+
+				<form action="." method="POST">{% csrf_token %} {% if next %}
+					<input type="hidden" name="next" value="{{ next }}" id="next"> {% endif %}
+
+					<div id="error-messages" style="{% if not form.errors %}display: none;{% endif %}">
+						<ul class="errorlist">
+							{% for error in form.non_field_errors %}
+							<li>{{ error }}</li>
+							{% endfor %} {% if form.email.errors %}
+							<li>{% trans "You must specify an email address." %}</li>
+							{% endif %} {% if form.password.errors %}
+							<li>{% trans "You must specify a password." %}</li>
+							{% endif %}
+						</ul>
+					</div>
+
+					<div class="field login-field {% if form.email.errors or form.non_field_errors %}error{% endif %}">
+						<input id="id_email" name="email" type="email" value="{{ form.email.value|default:" " }}" placeholder="User Name" />
+					</div>
+
+					<div class="field {% if form.password.errors or form.non_field_errors %}error{% endif %}">
+						<div class="login-field">
+							<input id="id_password" name="password" type="password" placeholder="Password">
+						</div>
+
+						<div id="password-help">
+							<a id="password-reset" href="{% url 'password-reset' %}" tabindex="-1">{% trans 'Forgot Password?' %}</a>
+							<label class="remember-me"><input type="checkbox" name="remember_me" />Remember Me</label>
+						</div>
+					</div>
+					<div id="login-submit">
+						<input id="login-button" type="submit" name="" value="{% trans 'Log In' %}" class="button">
+					</div>
+				</form>
+
+			</section>
+		</article>
+	</div>
+</section>
+
+<section class="content">
+	<div class="wrapper">
+
+		<article class="marketing-description">
+			<h1>Expense Tracking Made Simple</h1>
+			<h2>Lighter Workload</h2>
+			<h2>Greater Visibility</h2>
+		</article>
+
+	</div>
+</section>
+{# because this doesn't inherit from base.html or base_xcols.html, this script block must be placed here in order to prevent base.js from losing its mind #}
+<script type="text/javascript">
+    window.$$ = window.$$ ? $$ : {};
+    $$.settings = {
+        client: '{{ client.slug }}',
+        dateInputFormat: '{% trans "%Y-%m-%d" %}',
+
+        MEDIA_URL: '{{ MEDIA_URL }}'
+	};
+</script>
+{% endblock %}
+
+{% block extra_js %}
+	{% compress js %}
+	<script type="text/javascript" src="{{ STATIC_URL }}js/vendor/jquery-1.7.min.js"></script>
+	<script type="text/javascript" src="{{ STATIC_URL }}js/vendor/underscore-1.7.js"></script>
+	<script type="text/javascript" src="{{ STATIC_URL }}js/vendor/backbone-1.1.0.js"></script>
+	<script type="text/javascript" src="{{ STATIC_URL }}js/common/base.js"></script>
+    <script type="text/javascript" src="{{ STATIC_URL }}js/apps/auth/Login.js"></script>
+    <script type="text/javascript">
+    	new $$.LoginAppView();
+    </script>
+    {% endcompress %}
+{% endblock %}
+

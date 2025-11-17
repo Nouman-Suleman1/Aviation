@@ -1,0 +1,382 @@
+//Modal Theme
+
+#modal-container form {
+    width: 400px;
+}
+
+.ui-dialog {
+	position:absolute;
+	@include border-radius;
+	background:$grey-l5;
+	border:2px solid $grey-l4 * 1.05;
+	-webkit-tap-highlight-color: rgba(0,0,0,0);
+	@include box-shadow(12px 12px 20px rgba(0,0,0,0.3), 1px 1px 1px rgba(255,255,255,0.5) inset, -1px -1px 0px rgba(255,255,255,0.25) inset);
+    text-align: left;
+
+    .content, .footer {
+        text-align: left;
+        margin:22px 22px 11px 22px;
+    }
+
+    header {
+        border-top: 1px solid $grey-l5 * 1.05;
+        border-bottom: 1px solid $grey-l5 * 1.05;
+        padding-bottom: 0;
+        h1 {
+            padding:22px 22px 11px 22px;
+            margin-bottom: 0!important;
+            @include font-size(22.624, 22);
+            border-bottom: 1px solid $grey-l4 * 1.05;
+            text-align: center;
+            text-transform: uppercase;
+            color: $grey-l2;
+        }
+    }
+
+	form {
+		-webkit-tap-highlight-color: rgba(0,0,0,0);
+		margin-bottom:0;
+
+		input[type='text'],
+		input[type='email'],
+		input[type='tel'],
+		input[type='search'],
+		textarea {
+			width:$c8*5;
+		}
+
+        table input[type='text'],
+        table input[type='email'],
+        table input[type='tel'],
+        table input[type='search'],
+        table textarea {
+            width: 95%;
+        }
+	}
+    .error-text {
+        padding: 3px 5px 1px !important;
+        margin: 5px 0 !important;
+        display: none;
+    }
+	div {
+	-webkit-tap-highlight-color: rgba(0,0,0,0);
+	}
+	.tracked-item-heading {
+	 -webkit-tap-highlight-color: rgba(0,0,0,0.5);
+	}
+	.footer {
+        text-align: right;
+
+        .cancel {
+            margin-right: 28px;
+        }
+
+        .button {
+            
+            margin-bottom: 14px;
+        }
+	}
+    table {
+        a.button {
+            width: auto;
+            margin: 5px auto;
+        }
+    }
+}
+#awarnys-modal {
+	height:600px;
+}
+.ui-dialog-titlebar {
+	position:absolute;
+    z-index: 999;
+	top:7px;
+	right:11px;
+	display:block;
+	width:16px;
+	height:16px;
+}
+.ui-icon-closethick {
+	position:absolute;
+	left:0px;
+	top:2px;
+	display:block;
+	@include border-radius(2px);
+	//@include icon(16px, 16px);
+	background-image: image-url("icons/close.png");
+	background-repeat:no-repeat;
+	text-indent:-9999em;
+	background-position:center center;
+	background-size:16px 16px;
+  	background-color:rgba(0,0,0,0.04);
+  	border-bottom:1px solid $bg;
+  	width:20px;
+  	height:20px;
+  	@include box-shadow(0 1px 1px  rgba(0,0,0,0.25) inset);
+
+	&:hover {
+		background-color:rgba(0,0,0,0.12);
+	}
+}
+
+
+
+
+/* ------------------------------------------------------------
++ Overrides Stylesheet
++ Author: Marco Louro
++ Company: LincolnLoop
+------------------------------------------------------------ */
+
+/* ------------------------------------------------------------
++ Modals
+------------------------------------------------------------ */
+//html, body { background: #FFF; height: auto!important; }
+//body { padding: 15px 20px 20px 20px; color: #000; }
+
+//a { cursor: pointer; }
+.modal-body {
+	background:$grey-texture;
+}
+#awarnys-modal {
+	width: auto;
+	position: relative;
+
+
+	header {
+		z-index: 999;
+		position: relative;
+
+		h1 {
+			font-style:italic;
+			@include font-size(22.624, 22);
+		}
+		a {
+			position: absolute;
+			left: 0;
+			top: 10px;
+		}
+	}
+
+}
+
+//#awarnys-modal .filters { padding: 0 0 0 8px; margin-bottom: 20px; border: 1px solid #CCC; border-left: none; border-right: none;  }
+//#awarnys-modal .filters label { display: inline-block; font-size: auto; font-weight: 600; color: #222222; font-size: 11px; }
+//#awarnys-modal .filters select { width: auto; vertical-align: baseline; }
+//#awarnys-modal .filters .button { display: none; }
+//
+//#awarnys-modal .field { margin-bottom: 3px; }
+//#awarnys-modal .field a { display: block; color: #333; }
+//#awarnys-modal .field a:hover { background-color: #D8D8D8; }
+
+
+/* ------------------------------------------------------------
++ Association modal
+------------------------------------------------------------ */
+#new-association {
+    header  {
+		margin-bottom:11px;
+
+		h1 {
+			margin-bottom:11px;
+		}
+
+		a {
+			position:relative;
+			//top:22px;
+			left:11px;
+			width:auto;
+			color:$bg;
+			background: $grey;
+			padding: 4px 7px 4px 3px;
+			text-decoration: none;
+			outline:none;
+			@include border-top-right-radius(3px);
+			@include border-bottom-right-radius(3px);
+			@include font-size(11.315, 12);
+
+			&:hover {
+				background: $grey-d1;
+			}
+			&:hover::before {
+				border-right-color: $grey-d1;
+			}
+			&::before {
+				position: absolute;
+				border-color: transparent $grey transparent transparent;
+				border-width: 12px;
+				border-style: solid;
+				content: "";
+				display: block;
+				width: 0;
+				height: 0;
+				top: 0;
+				right: 100%;
+				z-index: 1;
+			}
+		}
+	}
+    .tabs {
+        padding: 20px 20px 0 20px;
+        margin-bottom: -1px;
+        a {
+            display: inline-block;
+            padding: 5px 20px;
+            border: $solid;
+            border-color: $grey-l2;
+            border-bottom: none;
+            background: $grey-l2;
+            color: $white;
+        }
+        a.none {
+            border: none;
+            background: none;
+            color: $blue;
+
+            &:hover {
+                color: $orange;
+            }
+        }
+        a:focus {
+            outline: 1px dotted $grey-l4;
+        }
+    }
+    .trips .tabs a.trips,
+    .aircraft .tabs a.aircraft {
+        background: $white;
+        border-bottom: 1px solid $white;
+        color: $grey-l1;
+        font-weight: bold;
+    }
+	form {
+		margin-bottom:11px;
+		label {
+			text-align:left;
+			width:auto;
+			padding:0;
+		}
+	}
+    form.filters {
+        position: absolute;
+        top: 82px;
+        right: 20px;
+        label {
+            display: none;
+        }
+    }
+	.content {
+        min-height: 30px;
+		padding: 0;
+        margin: 0 20px 20px 20px;
+        border: $solid;
+        border-color: $grey-l2;
+
+		.tracked {
+			max-height: 280px;
+			overflow: auto;
+            background: $white;
+		}
+        ul.tracked-list {
+            margin-bottom: 0;
+            li {
+                border-bottom: $solid;
+
+                &.active {
+                    .show-legs {
+                        background: $light-blue;
+                    }
+                }
+                .tracked-info {
+                    a, span {
+                        display: inline-block;
+                        padding: 2%;
+                    }
+                    a {
+                        text-align: center;
+                    }
+                    .trip-title {
+                        width: 60%;
+                    }
+                    .entire-trip, .show-legs {
+                        width: 13%;
+                    }
+                }
+                .legs {
+                    display: none;
+                    margin-bottom: 0!important;
+                    padding: 0;
+                    a {
+                        display: block;
+                        padding: 1% 2% 1% 10%;
+                        border-top: $solid;
+                        background: $light-blue;
+                        &:hover {
+                            background-color: $grey-l5;
+                        }
+                    }
+                }
+            }
+            li:last-child {
+                border-bottom: none;
+            }
+            &.aircraft li a {
+                display: block;
+                padding: 8px 10px;
+                &:hover {
+                    background-color: $grey-l5;
+                }
+            }
+        }
+		.leg {
+			max-height: 320px;
+			margin-top: 20px;
+			overflow: auto;
+		}
+        .empty {
+            padding: 20px;
+        }
+	}
+	.tracked-item-heading {
+		display: block;
+		width: 100%;
+    	text-overflow: ellipsis;
+    	padding: 5px 0;
+    	text-decoration: none;
+    	border-bottom: 1px solid #E3E3E3;
+    	&.leg {
+    		margin:0;
+    	}
+    }
+    section.tracked > h2 {
+        display: none;
+    }
+    .current,
+    .leg {
+        div {
+    		padding-left:3px;
+    		padding-right:3px;
+    		overflow:hidden;
+
+    		span {
+    			border:0;
+    			overflow:hidden;
+    		text-overflow:ellipsis;
+    		white-space:nowrap;
+    		}
+
+    		&:hover {
+    			background:$white;
+    		}
+    	}
+    }
+    .footer {
+        text-align: left;
+    }
+}
+
+
+/* tracked list type */
+.track-item-types a {
+	display: inline-block;
+	float: none !important;
+	margin-bottom: 11px;
+}

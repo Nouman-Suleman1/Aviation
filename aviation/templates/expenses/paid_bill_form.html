@@ -1,0 +1,203 @@
+{% extends "base_2cols.html" %}
+{% load i18n json compress %}
+
+{% block head_title %}{% trans 'Editing Expense Details' %}{% endblock %}
+{% block awarnys_class %}expenses expense-new{% endblock %}
+
+{% block extra_css %}
+    <style type="text/css">
+        #id_amount { display: none; }
+    </style>
+{% endblock %}
+
+{% block content %}
+    <section id="expenses-new" class="new view panel tracked-object">
+        <form id="expenses-new-form" action="" method="post" enctype="multipart/form-data" accept-charset="utf-8" class="expense-new line-item-form">
+        <header>
+            <h1>{% trans 'Edit Bill' %}</h1>
+            <nav class="actions">
+                <button id="expense-form-submit" type="submit" class="primary button">{% trans 'Save' %}</button>
+            </nav>
+        </header>
+        {% csrf_token %}
+        {{ lineitem_formset.management_form }}
+
+        {% if form.errors %}
+            <ul class="errorlist">
+            {% for field in form %}
+                {% for error in field.errors %}
+                    <li class="error reg-error">{{error}}</li>
+                {% endfor %}
+            {% endfor %}
+            </ul>
+        {% endif %}
+        {% if form.non_field_errors %}
+            <ul class="errorlist">
+            {% for err in form.non_field_errors %}
+                <li class="error non-error">{{ err }}</li>
+            {% endfor %}
+            </ul>
+        {% endif %}
+        {% if lineitem_formset.errors %}
+            <ul class="errorlist">
+            {% for error in lineitem_formset.errors %}
+                <li class="error li-error">{{ error }}</li>
+            {% endfor %}
+            </ul>
+        {% endif %}
+
+        <div class="content-primary">
+
+            <div id="expense-meta">
+            <fieldset id="date-payee">
+                {% include "forms/input.html" with field=form.payee extra_class="payee" %}
+            </fieldset>
+
+            <fieldset id="amount-location">
+                    {% include "forms/currency_readonly.html" with field=form.amount extra_class="expense-amount auto" placeholder="Amount" label=_("Total") %}
+            </fieldset>
+
+            <fieldset id="expensed-invoicee">
+                {% if form.expensed_by %}
+                    {% include "forms/input.html" with field=form.expensed_by extra_class="expensed-by" label=_("Expensed by") %}
+                {% endif %}
+                </fieldset>
+                </div>
+
+            <div id="payment-information" class="paid">
+                This bill is paid.
+                {{ form.paid }}
+                <fieldset id="paid">
+                    <legend><span>{% trans 'Paid Payment Information' %}</span></legend>
+                    {% include "forms/input.html" with field=form.account extra_class="account-payable" label=_("Paid with") %}
+                    {% include "forms/input.html" with field=form.payment_number extra_class="check-number" label=_("Check number") %}
+                    {% include "forms/input.html" with field=form.date_paid extra_class="payment-date date" %}
+                </fieldset>
+            </div>
+
+            <fieldset id="attachments" class="expense new">
+                <div class="attachment field">
+                    <label for="{{ form.attachments.auto_id }}">{% trans "Receipt(s)" %}</label>
+                    {{ form.attachments }}
+                    <a class="add">ADD</a>
+                    {% include "forms/checkbox.html" with field=form.no_receipt extra_class="no-receipts" label=_("No Receipts") %}
+                </div>
+                <ul id="attachments-list"></ul>
+            </fieldset>
+        </div>
+
+        {# lineitem_formset #}
+        {# lineitem_formset.errors #}
+        {# lineitem_formset #}
+
+        <!-- hidden inputs for posting to Django are attached here upon saving -->
+        <div class="js-hidden-inputs"></div>
+
+    </form>
+
+    <!-- this form is ONLY used client side. all inputs are rendered at time of saving as hidden inputs for django. -->
+    <form class="lineitem-live-data">
+        <section class="line-items">
+            <header>
+                <h2>{% trans 'Line Items' %}</h2>
+                <span class="total">
+                    <strong>{% trans 'TOTAL' %} </strong>
+                    <span class="total-amount"></span>
+                </span>
+            </header>
+            <div class="line-items table-wrapper">
+                <a id="new-lineitem-button" class="button button-add" href="#">
+                    {% trans 'New Line Item' %}
+                </a>
+                <table class="line-items">
+                    <thead>
+                    <tr>
+                        <td class="line-item-category"><span class="label">{% trans 'Category' %}</span></td>
+                        <td class="line-item-description"><span class="label">{% trans "Description" %}</span></td>
+                        <td class="line-item-quantity"><span class="label"><abbr title="{% trans 'Quantity' %}">{% trans 'Qty' %}</abbr></span></td>
+                        <td class="line-item-amount"><span class="label">{% trans 'Amount' %}</span></td>
+                        <td class="line-item-actions line-item-link"><span class="icon" aria-hidden="true"></span><span class="label">{% trans 'Link' %}</span></td>
+                        <td class="line-item-actions line-extra-show"><span class="icon" aria-hidden="true"></span><span class="label">{% trans 'Show/Hide extra fields' %}</span></td>
+                        <td class="line-item-actions"><span class="label">{% trans 'Actions' %}</span></td>
+                    </tr>
+                    </thead>
+                    <tbody class="lineitems"></tbody>
+                    <tfoot>
+                        <tr>
+                            <td colspan="2">&nbsp;</td>
+                            <td colspan="5" class="amount-td">
+                                <strong class="total-amount-label">TOTAL</strong>
+                                <span class="total-amount">0.00</span>
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </section>
+    </form>
+</section>
+<footer>
+    <nav class="actions">
+        <button id="expense-form-submit-bottom" type="submit" class="js-submit primary button">{% trans 'Save' %}</button>
+    </nav>
+</footer>
+{% endblock %}
+
+
+{% block extra_js %}
+    {% include "javascript/attachment.js.html" %}
+    {% compress js %}
+    <script type="text/javascript" src="{{ STATIC_URL }}js/components/Attachment.js"></script>
+    <script type="text/javascript" src="{{ STATIC_URL }}js/components/LineItem.js"></script>
+    <script type="text/javascript" src="{{ STATIC_URL }}js/components/Association.js"></script>
+    <script type="text/javascript" src="{{ STATIC_URL }}js/components/LineItemForm.js"></script>
+    <script type="text/javascript" src="{{ STATIC_URL }}js/apps/expenses/ExpenseLineItem.js"></script>
+    <script type="text/javascript" src="{{ STATIC_URL }}js/apps/expenses/ExpenseForm.js"></script>
+    {% endcompress %}
+    {% include "javascript/lineitem.js.html" %}
+    <script type="text/javascript">
+        $$.page = {
+            type: 'paid-edit',
+            category: 'expenses'
+        };
+
+        $$.allowedCategories = {% jsonize allowed_categories %};
+        $$.allowedCompanies = {% jsonize company_list %};
+        $$.invoicees = {% jsonize invoicees %};
+        $$.bankAccountPkList = {{ bank_account_pk_list|default:"[]" }};
+        $$.associationsModalUrl = "{% url 'expense-trip-list' %}";
+        $$.lineItems = new $$.LineItemCollection({{ lineitems|safe }});
+        //need to initialize existing lineitems as such.
+        $$.lineItems.each(function(itm, idx){
+            itm.set({ existing: true });
+        });
+        $$.existingLineItems = new Backbone.Collection({% jsonize lineitems %});
+        $$.expense = new $$.ExpenseFormAppView({
+            initialData: {% jsonize form.instance %},
+            isSubmitted: {% jsonize form.instance.is_submitted %}
+        });
+        new $$.UploadAppView({
+            el: $('#attachments'),
+            fileInputContainerEl: $('#attachments .attachment.field'),
+            fileInputEl: $('#id_attachments'),
+            listEl: $('#attachments-list'),
+            {% include "attachments/attachments_to_json.html" %}
+        });
+    </script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            var target = $('#id_account'),
+            selectedOption = $('option:selected', target),
+            selectedId = parseInt(selectedOption.val()),
+            selectedLabel = $('<span class="field-account-payable-company" />');
+            /*
+             * Display the name of the company used to pay
+             */
+            $('.field-account-payable-company').remove();
+            if (selectedId) {
+                selectedLabel.text(selectedOption.parent('optgroup').attr('label'))
+                    .insertBefore(target);
+            }
+        });
+    </script>
+{% endblock %}

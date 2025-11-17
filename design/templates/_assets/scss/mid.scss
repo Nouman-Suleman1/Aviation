@@ -1,0 +1,133 @@
+// Core variables and mixins
+@import "_variables";
+@import "_mixins";
+
+/* --------------------------------------------------------------------------
+	=layout
+--------------------------------------------------------------------------- */
+body { @include font-size(16); }
+body > header,
+body > section { padding-left: 2em; padding-right: 2em; }
+.wrapper { max-width: $base-width-large; overflow: hidden; }
+
+/* ---------------------------------------------------------------------------
+	=typography
+--------------------------------------------------------------------------- */
+h2 { margin-bottom: 1.6em; }
+
+/* ---------------------------------------------------------------------------
+	=header / =nav
+--------------------------------------------------------------------------- */
+.logo { margin-left: 4.375em; }
+.logo img { width: 225px; height: 109px; }
+body > header .wrapper { position: relative; text-align: left; }
+body > header nav { margin-top: 0; position: absolute; top: 50%; right: 0; }
+
+/* ---------------------------------------------------------------------------
+	=hero
+--------------------------------------------------------------------------- */
+.hero-blurb { font-size: 156.25%; }
+
+// = home
+.home .hero {
+    background-image: url('../img/hero_home.jpg');
+    background-position: center 70%;
+    $bg-size: cover;
+    -webkit-background-size: $bg-size;
+    -moz-background-size: $bg-size;
+    -o-background-size: $bg-size;
+    background-size: $bg-size;
+    /*
+    filter: progid:DXImageTransform.Microsoft.AlphaImageLoader(src='.myBackground.jpg', sizingMethod='scale');
+    -ms-filter: "progid:DXImageTransform.Microsoft.AlphaImageLoader(src='myBackground.jpg', sizingMethod='scale')";
+    */
+    -ms-behavior: url('../misc/backgroundsize.min.htc');
+    
+    height: 28.125em;
+}
+
+.home .hero-blurb {
+    float: right;
+    font-size: 175%;
+    margin-top: 2em;
+    width: 49%;
+}
+
+// =tour
+.tour .hero-blurb {
+    background: url('../img/tour-chrome.png') no-repeat center bottom;
+    $bg-size: 870px 342px;
+    -webkit-background-size: $bg-size;
+    -moz-background-size: $bg-size;
+    -o-background-size: $bg-size;
+    background-size: $bg-size;
+    padding-bottom: 342px;
+    
+    -ms-behavior: url('../misc/backgroundsize.min.htc');
+}
+.tour .hero-blurb > p { margin-bottom: 0.5em; }
+
+/* ---------------------------------------------------------------------------
+	=content
+--------------------------------------------------------------------------- */
+.content.alt { font-size: 125%; }
+.content.alt h2 { margin-bottom: 1em; }
+.content.alt .lead { line-height: 1.4em; }
+
+//
+.block {
+    display: inline-block;
+    font-size: 125%;
+    padding: 0 2.5%;
+    width: 31.75%;
+    margin-right: 1%;
+    margin-bottom: 3em;
+    text-align: left;
+    vertical-align: top;
+}
+.block + .block { margin-top: 0; }
+
+$base-step: 85px;
+.block.with-icon h2 {
+    $bg-size: $base-step auto;
+    -webkit-background-size: $bg-size;
+    -moz-background-size: $bg-size;
+    -o-background-size: $bg-size;
+    background-size: $bg-size;
+    
+    height: 4.250em;
+    margin-bottom: 0;
+    margin-left: -1.5em;
+    padding-left: 4.5em;
+    padding-top: 6%;
+    @include box-sizing();
+    
+    -ms-behavior: url('../misc/backgroundsize.min.htc');
+}
+
+.block.with-icon.reporting h2 { background-position: 0 (-$base-step); }
+.block.with-icon.trips h2 { background-position: 0 (-2 * $base-step); }
+.block.with-icon.history h2 { background-position: 0 (-3 * $base-step); }
+.block.with-icon.audits h2 { background-position: 0 (-4 * $base-step); }
+.block.with-icon.organize h2 { background-position: 0 (-5 * $base-step); }
+.block.with-icon.accuracy h2 { background-position: 0 (-6 * $base-step); }
+.block.with-icon.invoice h2 { background-position: 0 (-7 * $base-step); }
+.block.with-icon.teams h2 { background-position: 0 (-8 * $base-step); }
+
+//
+.home .block { margin-right: 0; text-align: center; }
+.home .block + .block { margin-left: 1.7%; }
+
+/* ---------------------------------------------------------------------------
+	=form
+--------------------------------------------------------------------------- */
+
+//
+fieldset.cols { text-align: left; position: relative; }
+fieldset.cols .field { display: inline-block; vertical-align: top; }
+fieldset.cols.two .field { float: left; width: 47.5%; }
+fieldset.cols.two .field + .field { float: right; }
+
+/* ---------------------------------------------------------------------------
+	=misc
+--------------------------------------------------------------------------- */

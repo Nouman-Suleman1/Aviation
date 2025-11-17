@@ -1,0 +1,12 @@
+{% if request.user_profile.is_admin %}
+{% comment %}
+    Note, the ID below is to ensure the form shows or not in tests.
+
+    Please don't change it unless you fix the tests that will break.
+
+    Sorry, this isn't the best, but meh.  <3  -greg
+{% endcomment %}
+<form class="js-view-as" id="view-as-user" action="" method="GET">
+    {{ form }}
+</form>
+{% endif %}

@@ -1,0 +1,11 @@
+{% load i18n %}
+
+{% if object.amount and object.payee and object.date_paid and object.location %}
+{% blocktrans with user=profile location=object.location amount=object.amount payee=object.paye date_paid=object.date_paid %}
+{{ user }} deleted your expense of {{ amount }} to {{ payee }} on {{ date_paid }} in {{ location }}.
+{% endblocktrans %}
+{% else %}
+{% blocktrans with user=profile object=object %}
+{{ user }} deleted your expense.
+{% endblocktrans %}
+{% endif %}

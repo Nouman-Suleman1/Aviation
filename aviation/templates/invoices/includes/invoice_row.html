@@ -1,0 +1,45 @@
+{% load i18n awarnys_tags paginav row_tags %}
+
+
+{% with invoice_info=invoice|info %}
+<div class="list-item {% if invoice.status == 'Late' %} list-item-error {% endif %}" data-url="{{ invoice_info.detail_url }}">
+    <a href="{{ invoice_info.detail_url }}">
+        <div class="list-items">
+            <div class="list-item-section">
+                <div class="line-item">
+                    <div class="{% if invoice.date_due %} line-item-title {%else%} no-due-date-title {% endif %}">Due Date</div>
+                    <div class="{% if invoice.date_due %} line-item-value line-item-date {%else%} no-due-date {% endif %}">{% if invoice.date_due %}{{ invoice.date_due|date:"j b Y" }}{% endif %}</div>
+                </div>
+                <div class="line-item">
+                    <div class="line-item-title">Amount</div>
+                    <div class="line-item-value">${{ invoice_info.amount|currency }}</div>
+                </div>
+            </div>
+            <div class="list-item-section">
+                <div class="line-item">
+                    <div class="line-item-title">Invoice By</div>
+                    <div class="line-item-value">{{ invoice.billing_from }}</div>
+                </div>
+                <div class="line-item">
+                    <div class="line-item-title">Paid</div>
+                    <div class="line-item-value">${{ invoice_info.paid|default_if_none:"0"|currency }}</div>
+                </div>
+            </div>
+            <div class="list-item-section">
+                <div class="line-item">
+                    <div class="line-item-title">Invoicee</div>
+                    <div class="line-item-value">{{ invoice.billing_to }}</div>
+                </div>
+                <div class="line-item">
+                    <div class="line-item-title">Balance</div>
+                    <div class="line-item-value">${{ invoice_info.amount_owed|currency }}</div>
+                </div>
+            </div>
+        </div>
+        <div class="list-item-status">
+            Status
+            <div class="list-item-status-value">{{ invoice.status }}</div>
+        </div>
+    </a>
+</div>
+{% endwith %}

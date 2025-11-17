@@ -1,0 +1,32 @@
+{% load i18n %}
+{% load row_tags awarnys_tags %}
+
+{% with expense_info=object|info %}
+
+<form id="expenses-mark-as-paid-form" action="{{ expense_info.mark_as_paid_url }}" method="POST">{% csrf_token %}
+    <header>
+        <h1>{% trans 'Mark As Paid' %}</h1>
+    </header>
+    <div class="content">
+        <div class="error-message" style="display: none;"></div>
+
+        <div class="company-paying-label"></div>
+
+        <div class="company-paying input field ">
+            {% include "forms/input.html" with field=form.account label=_("Paid with") extra_class="field-account-payable" %}
+        </div>
+
+        <fieldset id="paid">
+            <legend><span>{% trans 'Paid Payment Information' %}</span></legend>
+            {% include "forms/input.html" with field=form.check_number label=_("Check number") extra_class="payment-check-number ui-helper-hidden" div_id="check-number" %}
+            {% include "forms/input.html" with field=form.date_transacted label=_("Payment date") extra_class="payment-date date" %}
+
+        </fieldset>
+    </div>
+
+    <div class="footer">
+        <a class="cancel gray" href="{{ info.detail_url }}">{% trans 'Cancel' %}</a>
+        <input id="paid-submit" type="submit" name="" value="{% trans 'Mark as paid' %}" class="button">
+    </div>
+</form>
+{% endwith %}

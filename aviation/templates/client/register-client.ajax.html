@@ -1,0 +1,29 @@
+{% load i18n %}
+
+<section id="setup" class="view">
+    <div class="admin-block panel">
+        {% include "client/awarnys-aviation-logo.html" %}
+        <h1>{% trans 'Set up your Awarnys account.' %}</h1>
+
+        <form action="" method="post" enctype="multipart/form-data">{% csrf_token %}
+            <div class="field-wrapper">
+                <input type="hidden" name="next" value="{{ next }}" />
+                {{ user_form.non_field_errors }}
+                {{ client_form.non_field_errors }}
+
+                {% include "forms/input_error.html" with field=user_form.first_name %}
+                {% include "forms/input_error.html" with field=user_form.last_name %}
+                {% include "forms/input_error.html" with field=user_form.email %}
+                {% include "forms/input_error.html" with field=user_form.password1 %}
+                {% include "forms/input_error.html" with field=user_form.password2 %}
+            </div>
+            <div class="field-wrapper">
+                {% include "forms/input_error.html" with field=client_form.name extra_class="field" %}
+                {% include "forms/input_error.html" with field=client_form.slug extra_class="field" %}
+            </div>
+            <div class="footer">
+                <input type="submit" name="" value="{% trans "Let's do this!" %}" class="button">
+            </div>
+        </form>
+    </div>
+</section>

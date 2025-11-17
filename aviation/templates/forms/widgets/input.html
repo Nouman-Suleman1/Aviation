@@ -1,0 +1,7 @@
+{% if field %}
+<input id="{{ field.auto_id }}" {% if extra_class %}class="{{ extra_class }}"{% endif %} 
+       type="{{ field_type|default:"text" }}" 
+       name="{{ field.name }}" 
+       value="{{ field.value|default_if_none:"" }}" 
+       placeholder="{{ field.label }}" />
+{% endif %}

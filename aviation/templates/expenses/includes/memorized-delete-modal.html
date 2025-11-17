@@ -1,0 +1,21 @@
+{% load i18n %}
+
+<div id="warning-message">
+    {% block modal_header %}
+    <header>
+        <h1>{% trans 'Delete Memorized Expense' %}</h1>
+    </header>
+    {% endblock %}
+    <div class="content">
+        <p class="memorized-name-info">
+            {% trans 'Are you sure you want to delete the following Memorized Expense' %}
+        </p>
+        <p id="memorized-to-delete"></p>
+    </div>
+    {% block footer %}
+        <div class="warning-message-buttons">
+            <a id="cancel-delete-button">Cancel</a>
+            <button id="delete-button">{% trans 'OK' %}</button>
+        </div>
+    {% endblock %}
+</div>

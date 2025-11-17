@@ -1,0 +1,259 @@
+form {
+	margin-bottom:44px;
+
+	.field {
+		overflow:hidden;
+
+		label {
+			text-align:right;
+			float:left;
+			width:$c8*2;
+			margin-top:6px;
+			@include wrap;
+		}
+		input,
+		select {
+			float:left;
+		}
+
+		p {
+			clear:both;
+			margin-left:$c8*2;
+			width:$c8*3;
+			@include wrap;
+		}
+
+		&.expense-amount.currency {
+			input {
+				width:$c16*3;
+				min-width:142px;
+			}
+		}
+		ul {
+			list-style:none;
+			li {
+				display:block;
+				float:none;
+			}
+		}
+	}
+	.field.show-overflow {
+		overflow: visible;
+	}
+	.action-icon:hover .pictogram {
+		color: #999999;
+	}
+	textarea {
+		margin-left:$c8*2;
+		width:$c8*3;
+		@include wrap;
+	}
+	input[type='text'],
+	input[type='email'],
+	input[type='tel'],
+	input[type='search'],
+	input[type='password'],
+	input[type='date'],
+	input[type='number'],
+	textarea {
+		@include wrap;
+		border:$solid;
+		padding-top:7px;
+		padding-bottom:4px;
+		margin-bottom:11px;
+		margin-top:0;
+		font-family:$sans;
+		background:$white;
+		color:$grey;
+		width:$c8*3;
+		display:block;
+		vertical-align: baseline;
+		*vertical-align: middle;
+		@include font-size(14, 14);
+		@include border-radius;
+
+		&:focus{
+	    outline:none !important;
+		}
+        &:-moz-placeholder {
+            color: $grey-l3;
+        }
+	}
+	textarea {
+		line-height: 22px;
+	}
+    .field.error {
+        input[type='text'],
+        input[type='email'],
+        input[type='tel'],
+        input[type='search'],
+        input[type='password'],
+        input[type='date'],
+        textarea {
+            border-color: red;
+        }
+    }
+
+	input[type='file'],
+	.field-account-payable-company {
+		margin-top:7px;
+	}
+	.radio,
+	.checkbox {
+		label {
+			text-align:left;
+			cursor:pointer;
+			width:auto;
+		}
+		input {
+			margin-right:11px;
+            vertical-align: middle;
+		}
+
+	}
+
+	.field.date,
+	.check-number.field,
+	.carrying-capacity.field,
+	.fuel-capacity.field,
+	.rate.field  {
+		input {
+			min-width:124px;
+			width:$c8*1.1;
+		}
+	}
+	.currency,
+	.location {
+		input {
+			background-repeat:no-repeat;
+			background-position:7px center;
+			padding-left:28px;
+            background-size:14px 14px;
+		}
+	}
+
+	.date input{
+        padding-right: 34px;
+		background: $white no-repeat image-url("icons/calendar.png") right center;
+	}
+	.currency input {
+		background-image:image-url("icons/dollar.png");
+	}
+	.location input {
+		background-image:image-url("icons/locate.png");
+
+	}
+
+	select,
+	.multi,
+	.chosen-select {
+		margin-top:7px;
+		margin-bottom:11px;
+
+		&.field {
+			overflow: visible;
+		}
+
+		.field {
+			overflow: visible;
+		}
+
+		select {
+			width: 100%;
+		}
+	}
+
+	.chosen-select {
+
+	}
+
+	.chosen-container {
+        height: 34px;
+    }
+
+    .field .chosen-container-single .chosen-single span,
+    .field .chosen-container-single .chosen-single div b {
+        margin-top: 5px;
+    }
+
+	input.disabled {
+		opacity: 0.5;
+	}
+
+}
+.help-text {
+	clear:both;
+	margin-bottom:22px;
+	font-family:$serif;
+	display:block;
+	@include font-size(11.315, 22);
+}
+.description label {
+	clear:both;
+}
+
+#attachments {
+	.attachments-row {
+		display:none;
+	}
+	input.multi {
+		margin-bottom:22px;
+		padding:0;
+		display: none;
+	}
+	#attachments-list {
+		margin-left:$c8*2;
+		margin-bottom:22px;
+		list-style:none;
+		font-style:italic;
+		@include wrap;
+		border-left: $solid;
+		a {
+			margin-left:0.5em;
+			.label {
+				display:none;
+			}
+			.icon:before {
+				color:$grey;
+			}
+			.icon {
+				opacity:0.5;
+			&:hover {
+				opacity:1;
+			}
+			}
+
+		}
+	}
+}
+
+
+legend { display: none; }
+
+.error-message {
+	@include wrap;
+	background:$red;
+	color:$bg;
+	padding:11px;
+	margin-bottom:22px;
+	margin-left:$c8*2;
+	width:$c8*3;
+	@include border-radius;
+
+	.errorlist {
+		list-style:none;
+		text-align:left;
+		li {
+			color:$bg;
+		}
+	}
+}
+
+input::-webkit-input-placeholder {
+    padding-top: 3px;
+    color: $grey-l3;
+}
+input:-ms-input-placeholder {
+    padding-top: 3px;
+    color: $grey-l3;
+}

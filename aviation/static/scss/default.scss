@@ -1,0 +1,88 @@
+/* Welcome to Compass.
+ * In this file you should write your main styles. (or centralize your imports)
+ * Import this file using the following HTML or equivalent:
+ * <link href="/stylesheets/screen.css" media="screen, projection" rel="stylesheet" type="text/css" /> */
+
+//Compass Defaults
+$default-border-radius:3px;
+
+//Compass Mixins
+@import "compass/css3/transform";
+@import "compass/css3/transition";
+@import "compass/css3/border-radius";
+@import "compass/css3/box-shadow";
+@import "compass/utilities/general/clearfix";
+
+//Sprites
+//$icons-layout:smart;
+@import "icons/*.png";
+
+//Reset
+@import "ui/reset";
+
+//Jquery UI
+@import "ui/jquery-ui";
+
+//Get Sassy
+@import "ui/variables";
+@import "ui/mixins";
+
+//Global UI
+@import "ui/theme";
+@import "ui/typography";
+@import "ui/forms";
+@import "ui/edit-forms";
+@import "ui/buttons";
+@import "ui/tables";
+@import "ui/history";
+@import "ui/modals";
+@import "ui/datepicker";
+@import "ui/autocomplete";
+@import "ui/tooltips";
+@import "ui/messages";
+@import "ui/comments";
+@import "ui/flags";
+@import "ui/lineitems";
+@import "ui/people";
+@import "ui/select-menu";
+@import "ui/tabs";
+@import "ui/badges";
+@import "ui/animation";
+@include all-icons-sprites;
+
+//Site specific styles
+@import "site/layout";
+@import "site/masthead";
+@import "site/nav-panel";
+@import "site/collab-panel";
+@import "site/search";
+@import "site/404";
+
+//Page specific styles
+@import "pages/account";
+@import "pages/comments";
+@import "pages/common-list";
+@import "pages/common-edit";
+@import "pages/common-tracked";
+@import "pages/expense-list";
+@import "pages/expense-detail";
+@import "pages/expense-edit";
+@import "pages/lessee";
+@import "pages/payees";
+@import "pages/trips-list";
+@import "pages/trip-detail";
+@import "pages/trip-edit";
+@import "pages/manage";
+@import "pages/manage-people";
+@import "pages/dashboard";
+@import "pages/admin";
+@import "pages/current-user";
+@import "pages/categories";
+@import "pages/companies";
+@import "pages/aircraft-list";
+@import "pages/aircraft-edit";
+@import "pages/aircraft-detail";
+@import "pages/invoice-detail";
+@import "pages/invoice-list";
+@import "pages/invoice-edit";
+@import "pages/invoice-public";

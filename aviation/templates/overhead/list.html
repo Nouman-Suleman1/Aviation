@@ -1,0 +1,91 @@
+{% extends 'base_2cols.html' %}
+{% load i18n awarnys_tags obj_perms compress %}
+
+{% block head_title %}{% trans 'Overhead List' %}{% endblock %}
+{% block awarnys_class %}overhead{% endblock %}
+
+{% block content %}
+<section id="overhead-index" class="view index panel">
+    <header>
+        <h1>{% trans 'Overhead' %}</h1>
+        {% if profile.is_admin %}
+        <nav class="actions">
+            <a href="{% url 'overhead-add' %}" class="button">{% trans 'Add' %}</a>
+        </nav>
+        {% endif %}
+    </header>
+    {% if active_overhead or inactive_overhead %}
+        <div class="content">
+            <section class="active overhead">
+                <h2>{% trans "Active Overhead" %}</h2>
+                <div class="table-wrapper">
+                    {% if active_overhead %}
+                        <table id="overhead-table" class="overhead zebra">
+                            <thead>
+                            <tr class="tbody-thead">
+                                <td class="overhead-td-title">{% trans 'Overhead Group Name' %}</td>
+                                <td class="overhead-td-description">{% trans 'Description' %}</td>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            {% for overhead in active_overhead %}
+                                <tr>
+                                {% with overhead_info=overhead|info %}
+                                <td><a href="{{ overhead_info.detail_url }}">{{ overhead.title }}</a></td>
+                                <td><a href="{{ overhead_info.detail_url }}">{{ overhead.description }}</a></td>
+                                {% endwith %}
+                                </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    {% else %}
+                        <p id="active-overhead-empty">{% trans "There are no active overhead expenses." %}</p>
+                    {% endif %}
+                </div>
+            </section>
+            {% if inactive_overhead %}
+                <section class="inactive overhead">
+                    <h2 id="inactive-overhead-collapse">
+                        <a><span class="icon"></span><span class="label">Inactive Overhead</span></a>
+                    </h2>
+                    <div class="table-wrapper" style="display: none;">
+                        <table id="inactive-overhead-table" class="overhead zebra">
+                            <thead>
+                                <tr class="tbody-thead">
+                                <td class="overhead-td-title">{% trans 'Overhead Group Name' %}</td>
+                                <td class="overhead-td-description">{% trans 'Description' %}</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for overhead in inactive_overhead %}
+                                <tr>
+                                {% with overhead_info=overhead|info %}
+                                <td><a href="{{ overhead_info.detail_url }}">{{ overhead.title }}</a></td>
+                                <td><a href="{{ overhead_info.detail_url }}">{{ overhead.description }}</a></td>
+                                {% endwith %}
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            {% endif %}
+        </div><!-- div.content -->
+    {% else %}
+        <div class="table-wrapper">
+            <h3>{% trans "Your search returned no results." %}</h3>
+            <p>{% blocktrans with url="." %}Either change your search criteria or <a href="{{ url }}">view all overhead expenses.</a>.{% endblocktrans %}</p>
+            <br>
+        </div>
+    {% endif %}
+</section><!-- section.view -->
+{% endblock %}
+
+{% block extra_js %}
+{% compress js %}
+    <script type="text/javascript" src="{{ STATIC_URL }}js/apps/Overhead.js"></script>
+    <script type="text/javascript">
+        new $$.OverheadListAppView();
+    </script>
+{% endcompress %}
+{% endblock %}

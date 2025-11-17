@@ -1,0 +1,56 @@
+{% load i18n compress %}
+<!DOCTYPE html>
+<!--[if lt IE 7 ]> <html lang="en" class="no-js ie6"> <![endif]-->
+<!--[if IE 7 ]>    <html lang="en" class="no-js ie7"> <![endif]-->
+<!--[if IE 8 ]>    <html lang="en" class="no-js ie8"> <![endif]-->
+<!--[if IE 9 ]>    <html lang="en" class="no-js ie9"> <![endif]-->
+<!--[if (gt IE 9)|!(IE)]><!--> <html lang="en" class="no-js"> <!--<![endif]-->
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8, maximum-scale=0.8, user-scalable=1" />
+    <link rel="icon" type="image/png" href="{{ STATIC_URL }}img/favicon-temp.png?">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="{{ STATIC_URL }}img/Icon-144.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="{{ STATIC_URL }}img/Icon-114.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="{{ STATIC_URL }}img/Icon-72.png">
+    <link rel="apple-touch-icon-precomposed" href="{{ STATIC_URL }}img/Icon-57.png">
+
+    <title>{% block head_title %}{{ system_name }}{% endblock %}</title>
+	<meta name="googlebot" content="index,follow">
+	<meta name="robots" content="index,follow">
+	<meta name="description" content="User-friendly and secure online aviation accounting and adminstration">
+    <meta name="keywords" content="executive jet management, aviation management, aircraft management company, aviation asset management, aviation audit management, flight operations management, aircraft logbook software, aviation data management, aircraft management software">
+
+{#    <script type="text/javascript" src="//use.typekit.net/mqg2qjj.js"></script>#}
+{#    <script type="text/javascript">try { Typekit.load(); } catch (e) { }</script>#}
+
+    <link rel="stylesheet" href="{{ STATIC_URL }}css/default.css">
+	{% block extra_css %}{% endblock %}
+</head>
+<body aria-role="application" class="{% block body_class %}{% endblock %}">
+    <div id="awarnys" class="default">
+        <div id="content">
+		{% block content %}{% endblock %}
+		</div>
+	</div>
+
+    <script type="text/javascript">
+        // global $$ variable
+        window.$$ = window.$$ ? $$ : {};
+        $$.settings = {
+            dateInputFormat: '{% trans "%Y-%m-%d" %}'
+        };
+    </script>
+
+    {% block javascript %}
+        {% compress js %}
+        <script type="text/javascript" src="{{ STATIC_URL }}js/vendor/jquery-1.7.min.js"></script>
+        <script type="text/javascript" src="{{ STATIC_URL }}js/vendor/underscore-1.7.js"></script>
+        <script type="text/javascript" src="{{ STATIC_URL }}js/vendor/backbone-1.1.0.js"></script>
+        <script type="text/javascript" src="{{ STATIC_URL }}js/common/base.js"></script>
+        <script type="text/javascript" src="{{ STATIC_URL }}js/common/polling.js"></script>
+        <script src="//rum-static.pingdom.net/pa-5ac6f0284c407700070005cd.js" async></script>
+        {% endcompress %}
+    {% endblock %}
+	{% block extra_js %}{% endblock %}
+</body>
+</html>

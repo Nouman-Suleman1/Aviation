@@ -1,0 +1,95 @@
+#payee-list {
+    nav {
+        input {
+            margin: 0 5px;
+            float: right;
+        }
+    }
+    .payee-actions {
+        margin: 20px 0 0 34px;
+        @include clearfix;
+        form {
+        	margin-bottom: 0;
+        }
+
+        .payee-search, .payee-rename {
+            float: left;
+            width: 45%;
+            padding: 0 10px;
+        }
+
+        .payee-rename {
+            button {
+                width: 24%;
+                margin-left: 4px;
+            }
+
+            input {
+                width: 50%;
+                border: 1px solid #909090;
+            }
+        }
+
+        .payee-search {
+            form {
+                margin-bottom: 0;
+
+                #payee-search {
+                    width: 50%;
+                }
+            }
+        }
+
+        input[type=text] {
+            font-size: 14px;
+            line-height: 1.3em;
+            padding: 3px 5px;
+            display: inline-block;
+            margin-top: 2px;
+
+            &#payee-search {
+                margin-right: 2px;
+            }
+        }
+        button {
+            margin-top: -2px;
+
+            &:disabled {
+                opacity: 0.5;
+
+                &:active {
+                    background: $blue;
+                    color: $bg;
+                }
+            }
+        }
+    }
+    tr {
+        td {
+            padding: 5px;
+        }
+        td:first-child {
+            width: 1%;
+        }
+    }
+
+    #payee-table-body {
+        tr {
+            td:first-child {
+                width: 1%;
+            }
+        }
+    }
+    .payee-select-row {
+        width: 2%;
+    }
+    .payee-expenses {
+        a {
+            display: inline;
+        }
+    }
+    .payee-expenses a {
+        color: $dark-blue;
+        text-decoration: underline;
+    }
+}

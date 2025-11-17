@@ -1,0 +1,14 @@
+{% load i18n cache %}
+{% load row_tags awarnys_tags expenses_tags set_tag %}
+
+<tr>
+    <td class="memorized-name">{{ memorized.memorized_name }}</td>
+    <td class="memorized-payee">{{ memorized.payee }}</td>
+    {% with memorized_info=memorized|info %}
+    {# need this line so jquery ui will arbitrarily focus the `ui-helper-hidden-accessible` instead of the `select-memorized` element #}
+    <span class="ui-helper-hidden-accessible"><input type="text"/></span>
+    <td><a data-id="{{ memorized.id }}" class="select-memorized memorized-button" href="{{ memorized_info.memorized_url }}">Select</a></td>
+    {% endwith %}
+    <td><a data-id="{{ memorized.id }}" class="rename-memorized memorized-button">Rename</a></td>
+    <td><a data-id="{{ memorized.id }}" class="delete-memorized memorized-button">Delete</a></td>
+</tr>

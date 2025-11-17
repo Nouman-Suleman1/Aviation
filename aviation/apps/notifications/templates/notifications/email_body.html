@@ -1,0 +1,14 @@
+<p>Activity:</p>
+
+<ul>
+	{% for message in messages %}
+	<li>{% if message.url %}
+		<a href="{{ base_url }}{{ message.url }}">
+		{% else %}
+		<a href="{{ base_url }}{{ message.get_absolute_url }}">
+		{% endif %}
+
+		{{ message.text|linebreaksbr }}
+	</a></li>
+	{% endfor %}
+</ul>

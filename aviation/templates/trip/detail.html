@@ -1,0 +1,390 @@
+{% extends "base_3cols.html" %}
+{% load i18n awarnys_tags obj_perms json set_tag activity_tags compress %}
+
+{% block head_title %}{% trans 'Trip Details' %}{% endblock %}
+{% block awarnys_class %}trip{% endblock %}
+
+{% block extra_css %}
+    {{ block.super }}
+    <style type="text/css">
+	#id_collaborators { display: none; }
+    section.people.with-pending-invites .note { display: block; }
+    </style>
+{% endblock %}
+
+{% block content %}
+    {% with trip_info=trip|info %}
+    <div class="show-panel">
+        <section id="trips-show" class="show trip view details tracked-object">
+            <header>
+                <h1>Trip Details</h1>
+                <nav class="actions">
+                    {% if trip|check_perm:profile.permissions.edit %}
+                    <a href="{{ trip_info.edit_url }}" class="edit button">{% trans 'Edit' %}</a>
+                    {% else %}
+                        <strike class="edit button disabled" style="text-decoration: strike-through">{% trans 'Edit' %}</strike>
+                    {% endif %}
+                </nav>
+            </header>
+
+            <section class="meta">
+                <div class="meta table-wrapper">
+                    <table class="meta">
+                        <thead>
+                            <tr>
+                                <td>{% trans 'Key' %}</td>
+                                <td>{% trans 'Value' %}</td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr class="trip-table-item">
+                                <th>{% trans 'Trip Name' %}</th>
+                                <td>{{ trip.title}}</td>
+                            </tr>
+                            <tr class="trip-table-item">
+                                <th>{% trans 'Trip Code' %}</th>
+                                <td>{{ trip.code}}</td>
+                            </tr>
+                            <tr class="trip-description">
+                                <th>{% trans 'Description' %}</th>
+                                <td>{{ trip.description }}</td>
+                            </tr>
+                            <tr>
+                                <th>{% trans 'Dates' %}</th>
+                                <td>
+                                    {% if trip_info.start_date and trip_info.end_date %}
+                                        {{ trip_info.start_date|date:"SHORT_DATE_FORMAT" }} - {{ trip_info.end_date|date:"SHORT_DATE_FORMAT" }}
+                                    {% else %}
+                                        {% trans 'Dates not set' %}
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>{% trans 'Aircraft' %}</th>
+                                <td>
+                                {% for vehicle in trip_info.vehicle_use %}
+                                    {{ vehicle.title }} - Total: {{ vehicle.hours|floatformat:1 }} hours{% if not forloop.last %}<br />{% endif %}
+                                {% empty %}
+                                    {% trans "None" %}
+                                {% endfor %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>{% trans 'Legs' %}</th>
+                                <td>
+                                    {% if trip_info.location_string %}
+                                        {% for loc in trip_info.locations %}
+                                            {% if forloop.last %}
+                                                <span title="{{ loc.tooltip }}">{{ loc.main_code }}</span>
+                                            {% else %}
+                                                <span title="{{ loc.tooltip }}">{{ loc.main_code }} &rsaquo;</span>
+                                            {% endif %}
+                                        {% endfor %}
+                                    {% else %}
+                                        {% trans "None" %}
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>{% trans 'Crew' %}</th>
+                                <td>
+                                    {% if trip_info.pilots %}
+                                        {{ trip_info.pilots|join:", " }}
+                                    {% else %}
+                                        {% trans "None" %}
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            <tr>
+                                <th>{% trans 'Passengers' %}</th>
+                                <td>
+                                    {% if trip_info.passengers %}
+                                        {{ trip_info.passengers|join:", " }}
+                                    {% else %}
+                                        {% trans "None" %}
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% if profile.is_admin %}
+                            <tr>
+                                <th>{% trans 'Lessees' %}</th>
+                                <td>
+                                {% if trip_info.invoicees %}
+                                    {{ trip_info.invoicees|join:", " }}
+                                {% else %}
+                                    {% trans "None" %}
+                                {% endif %}
+                                </td>
+                            </tr>
+                            {% endif %}
+                            {% include "attachments/attachment_list.html" %}
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="legs simple-collapsible" data-type="legs">
+                <header>
+                    <h2>
+						{% blocktrans with items=trip_info.legs|length %}
+							Legs ({{ items }})
+						{% endblocktrans %}
+					</h2>
+                    <a class="collapsible-trigger">[Expand]</a>
+                </header>
+
+                <div class="content-wrapper collapsible-container clearfix">
+                {% for leg in trip_info.legs %}
+                {% with leg_info=leg|info %}
+
+                <div class="leg" data-type="leg-{{ leg.id}}">
+                    {% blocktrans with count=forloop.counter %}
+                    <span class="label">Leg</span>
+                    <span class="count">
+                        {{ count }}
+                    </span>
+                    {% endblocktrans %}
+                    <span class="icon caret" aria-hidden="true">&#9660;</span>
+
+                    <div class="content">
+                        <dl class="from-to-lease">
+                            <dt class="from">{% trans 'From' %}</dt>
+                            <dd class="from">
+                                <dl>
+                                    <dt>{% trans 'Location' %}</dt>
+                                    {% if not leg.start_location %}
+                                        <dd>Null</dd>
+                                    {% else %}
+                                        <dd title="{{ leg.start_location.tooltip }}">{{ leg_info.start_title }}</dd>
+                                    {% endif %}
+                                    <dt>{% trans 'Date' %}</dt>
+                                    <dd>{{ leg.start_date|date:"SHORT_DATE_FORMAT" }}</dd>
+                                </dl>
+                            </dd>
+                            <dt class="to">{% trans 'To' %}</dt>
+                            <dd class="to">
+                                <dl>
+                                    <dt>{% trans 'Location' %}</dt>
+                                    {% if not leg.start_location %}
+                                        <dd>Null</dd>
+                                    {% else %}
+                                        <dd title="{{ leg.end_location.tooltip }}">{{ leg_info.end_title }}</dd>
+                                    {% endif %}
+                                    <dt>{% trans 'Date' %}</dt>
+                                    <dd>{{ leg.end_date|date:"SHORT_DATE_FORMAT" }}</dd>
+                                </dl>
+                            </dd>
+                            <dt class="lease">{% trans 'Aircraft' %}{% if profile.is_admin and request.awarnys_service_level.has_invoicing %}{% trans '/Lessee/Rate' %}{% endif %}</dt>
+                            <dd class="lease">
+                                <dl>
+                                    <dt>{% trans 'Aircraft' %}</dt>
+                                    <dd>{% if leg.asset_used %}{% with aircraft_info=leg.asset_used|info %}
+                                        {{ aircraft_info }}
+                                        {% endwith %}{% endif %}</dd>
+									{% if profile.is_admin %}
+                                        {% if request.awarnys_service_level.has_invoicing %}
+                                            <dt>{% trans 'Lessee' %}</dt>
+                                            <dd>{{ leg.invoicee }}</dd>
+                                            <dt>{% trans 'Rate' %}</dt>
+                                            <dd>{{ leg.rate|default:'0.00' }} $/hr</dd>
+                                        {% endif %}
+									{% endif %}
+                                </dl>
+                            </dd>
+                            {% if leg.distance or leg.fuel_burned or leg.engine_hours %}
+                            <dt class="details">{% trans 'Flight Details' %}</dt>
+                            <dd class="details">
+                                <ul>
+                                    {% if leg.engine_hours %}
+                                    <li>
+                                        {% blocktrans with time=leg.engine_hours|floatformat:2 %}
+                                        Engine hours: {{ time }}
+                                        {% endblocktrans %}
+                                    </li>
+                                    {% endif %}
+                                    {% if leg.fuel_burned %}
+                                    <li>
+                                        {% blocktrans with gallons=leg.fuel_burned|floatformat %}
+                                        Fuel burn: {{ gallons }} gal
+                                        {% endblocktrans %}
+                                    </li>
+                                    {% endif %}
+                                    {% if leg.distance %}
+                                    <li>
+                                        {% blocktrans with distance=leg.distance|floatformat %}
+                                        Distance: {{ distance }} nm
+                                        {% endblocktrans %}
+                                    </li>
+                                    {% endif %}
+                                    {% if leg_info.is_locked %}
+                                    <li>
+                                        <b><a href="{{ leg_info.invoice_link }}">{% trans "Invoiced" %}</a></b>
+                                    </li>
+                                    {% endif %}
+                                </ul>
+                            </dd>
+                            {% endif %}
+                        </dl>
+                        <dl class="passengers-pilots-rates content-wrapper">
+                            <dt class="passengers">{% trans 'Passengers' %}</dt>
+                            <dd class="passengers">
+                                {% if leg.passengers.all or leg.non_client_passengers %}
+                                    <ul>
+                                        {% for passenger in leg.passengers.all %}
+                                            <li>{{ passenger }}</li>
+                                        {% endfor %}
+                                        {% for passenger in leg_info.non_client_passengers %}
+                                            <li>{{ passenger }}</li>
+                                        {% endfor %}
+                                    </ul>
+                                {% else %}
+                                    {% trans "None" %}
+                                {% endif %}
+                            </dd>
+                            <dt class="pilots">{% trans 'Pilots' %}</dt>
+                            <dd class="pilots">
+                                {% with pilots=leg.pilots.all %}
+                                {% if pilots %}
+                                <ul>
+                                    {% for pilot in pilots %}
+                                    <li>{{ pilot }}</li>
+                                    {% endfor %}
+                                </ul>
+                                {% else %}
+                                    {% trans "None" %}
+                                {% endif %}
+                                {% endwith %}
+                            </dd>
+                        </dl>
+                    </div>
+                </div>
+                {% endwith %}
+                {% endfor %}
+                </div>
+            </section>
+
+            {% include "discussions/discussion.html" with object=trip %}
+
+            <section class="expenseslist simple-collapsible" data-type="expenseslist">
+                <header>
+                    <h2>
+                        {% trans "Expenses" %} (<span class="js-expense-count">{% trans "loading" %}...</span>)
+                    </h2>
+                    <a class="collapsible-trigger">[Expand]</a>
+                </header>
+                <div class="content-wrapper collapsible-container">
+                    <div id="expense-list-wrapper">
+                        <div class="filter-loader"></div>
+                        <div id="expense-list"></div>
+                    </div>
+                </div>
+            </section>
+
+			{% if request.awarnys_service_level.has_invoicing %}
+            <section class="chargeslist simple-collapsible" data-type="chargeslist">
+                <header>
+                    <h2>
+                        {% trans "Invoice Charges" %} (<span class="js-charges-count">{% trans "loading" %}...</span>)
+                    </h2>
+                    <a class="collapsible-trigger">[Expand]</a>
+                </header>
+                <div class="content-wrapper collapsible-container">
+                    <div id="charges-list-wrapper">
+                        <div class="filter-loader"></div>
+                        <div id="charges-list"></div>
+                    </div>
+                </div>
+            </section>
+			{% endif %}
+
+            {% include "includes/activity.html" with history=activity verbose_name=_('trip') hide_target=1 this_name=" " %}
+
+            <footer>
+                <nav class="actions">
+                    {% if trip|check_perm:profile.permissions.edit and trip.can_delete %}
+                    <a class="delete ajax-modal" href="{{ trip_info.delete_url }}" data-original-title="{% trans 'Delete this trip' %}">
+                        <span class="label">{% trans 'Delete this trip' %}</span>
+                    </a>
+                    {% endif %}
+                    {% if trip|check_perm:profile.permissions.edit %}
+                    <a href="{{ trip_info.edit_url }}" class="edit button">{% trans 'Edit' %}</a>
+                    {% else %}
+                        <strike class="edit button disabled" style="text-decoration: strike-through">{% trans 'Edit' %}</strike>
+                    {% endif %}
+                </nav>
+            </footer>
+        </section>
+    </div>
+    {% endwith %}
+
+{% endblock %}
+
+
+{% block extra_js %}
+    {% include "javascript/collaborator.js.html" %}
+    <script type="text/javascript">
+        {% load client_tags %}
+        {% get_profiles client as profile_list %}
+        $$.userProfiles = {% jsonize profile_list %};
+    </script>
+
+    {% compress js %}
+    <script type="text/javascript" src="{{ STATIC_URL }}js/components/Comment.js"></script>
+    <script type="text/javascript" src="{{ STATIC_URL }}js/components/Activity.js"></script>
+    <script type="text/javascript" src="{{ STATIC_URL }}js/components/trackedObject.js"></script>
+    <script type="text/javascript" src="{{ STATIC_URL }}js/apps/trips/TripDetail.js"></script>
+    <script type="text/javascript">
+        var bootstrap = []; //THIS IS WHERE BACK END JSON DUMP WOULD GO i.e. {# jsonize comment_list #};
+
+        $$.page = {
+            type: 'detail',
+            category: 'trips',
+            comments: new $$.Comments(bootstrap),
+            commentsEl: ($('.comments').length > 0) ? $('.comments') : '.comments'
+        };
+
+        $$.page.comments.view = new $$.CommentsListView({
+            collection: $$.page.comments,
+            el: $$.page.commentsEl
+        });
+
+        $('.leg').simpleCollapsible({
+            triggerSelector: '.icon',
+            containerSelector: '.passengers-pilots-rates',
+            expandText: '[Expand]',
+            collapseText: '[Collapse]',
+            expandedClass: 'expanded',
+            collapsedClass: 'collapsed',
+            storeState: false
+        }).on('expand', function(e){
+            $(e.target).html('&#9650;');
+        }).on('collapse', function(e){
+            $(e.target).html('&#9660;')
+        });
+
+        new $$.TrackedObjectAppView();
+
+        //for scrolling comments into view; the masthead screws up the calculation by the browser so we have to give it a little boost.
+        if (window.location.href.match('#') != null){
+            setTimeout(function(){
+                newScroll = $('body').scrollTop();
+
+                $('body').animate({
+                    scrollTop: newScroll - 95
+                }, 500);
+            }, 100);
+        }
+    </script>
+    {% endcompress %}
+
+    <script type="text/javascript">
+        $(document).ready(function () {
+            new $$.TripDetailAppView({
+              tripExpensesUrl: '{% url 'trip-expenses' trip.pk %}',
+              tripChargesUrl: '{% url 'trip-charges' trip.pk %}',
+              has_invoicing: {{ request.awarnys_service_level.has_invoicing|yesno:'true,false' }}
+            });
+        });
+    </script>
+
+{% endblock %}

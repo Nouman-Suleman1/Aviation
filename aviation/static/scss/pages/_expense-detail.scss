@@ -1,0 +1,153 @@
+header h1 .sub-heading {
+    text-transform: none;
+    @include font-size(14, 22);
+}
+
+.expense-status {
+	font-style: italic;
+}
+
+.tracked-object > header {
+	margin-bottom: 10px;
+}
+
+#expense nav {
+	width: 63.5%;
+}
+
+section.meta {
+	margin-bottom: 0;
+}
+
+.meta fieldset#attachments.new {
+	margin-left: 0;
+	margin-right: 0;
+	float: right;
+	width: 30%;
+}
+
+table.meta {
+	margin-bottom: 10px;
+	width: 83%;
+}
+
+.approved {
+    float: right;
+    background: $green;
+    color: $white;
+    @include border-radius(4px);
+    @include font-size(20, 8);
+    font-weight: bold;
+    letter-spacing: 0.2em;
+
+    .approved-target {
+        display: block;
+        padding: 15px .8em 10px 1em;
+        margin: 2px;
+        @include border-radius(4px);
+        border: 2px solid $white;
+    }
+}
+
+#expense {
+	section.meta td {
+		width: 70%;
+	}
+
+	.tracked-info section.meta {
+		width: 100%;
+	}
+
+	.meta .table-wrapper {
+		width: 75%;
+	}
+
+	/* firefox.... */
+	.tracked-info > .meta {
+		width: 85%;
+	}
+
+	nav a, strike {
+		float: right;
+		margin-left: 10px;
+	}
+
+	a.delete {
+		left: 0;
+		margin-top: 8px;
+		margin-left: 13px;
+	}
+}
+
+.invoicee a {
+	color: #24a8e0;
+	
+	&:hover {
+		color: #eb7624;
+	}
+}
+
+.assignment-card {
+	float: right;
+	margin-bottom: 0;
+	margin-right: 5px;
+
+	a, strike {
+		float: right;
+	}
+
+	button {
+		margin: 0;
+	}
+}
+
+#modal-container form#expenses-mark-as-paid-form {
+	width: 535px;
+
+	a.gray {
+		margin-right: 15px;
+	}
+
+	.company-paying {
+		right: -70px;
+		position: relative;
+
+		span {
+			margin-top: 6px;
+			display: inline-block;
+		}
+	}
+
+	#paid {
+		right: -70px;
+		position: relative;
+	}
+
+	.hasDatepicker,
+	#id_number {
+		width: 29%;
+	}
+
+	#paid-submit {
+		margin-right: 0;
+	}
+
+    #id_check_number {
+        width: 141px;
+    }
+
+    .company-paying-label {
+    	height: 22px;
+    	padding-left: 195px;
+
+    	.field-account-payable-company {
+	        color:$orange;
+	        font-weight:$bold;
+	    }
+    }
+}
+
+.expense-delete .footer .cancel {
+	margin-right: 19px;
+	margin-left: 13px;
+}

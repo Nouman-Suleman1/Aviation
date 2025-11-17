@@ -1,0 +1,5 @@
+<script id="template-select-box" type="text/html">
+    <% $.each(options, function(key, value){ %>
+        <option value="<%= value.id %>"><%= value.name %></option>
+    <% }); %>
+</script>

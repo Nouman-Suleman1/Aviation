@@ -1,0 +1,64 @@
+fieldset#attachments.new {
+    position: relative;
+    margin-left: 70%;
+    width: 30%;
+    .attachment.field {
+        margin-bottom: 10px;
+    }
+    input.multi {
+        display: none;
+    }
+    #attachments-list {
+        margin: 0;
+        padding: 0;
+        border-left: none;
+
+        li {
+            position: relative;
+            padding: 3px 30px 2px 10px;
+            max-width: 180px;
+            a {
+                margin: 0;
+            }
+            .filename {
+                display: block;
+                white-space: nowrap;
+                overflow: hidden;
+            }
+
+            .delete {
+                position: absolute;
+                right: 5px;
+                top: 1px;
+                display: none;
+            }
+            &:hover {
+                background: $grey-l5;
+                cursor: pointer;
+
+                .delete {
+                    display: block;
+                }
+            }
+        }
+    }
+    label {
+        width: 100%;
+        display: block;
+        border-bottom: $solid;
+        text-align: left;
+        text-transform: uppercase;
+    }
+    #id_attachments {
+        position: absolute;
+        top: 0;
+        right: 0;
+        opacity: 0;
+    }
+    a.add {
+        position: absolute;
+        top: 5px;
+        right: 0;
+        font-weight: bold;
+    }
+}

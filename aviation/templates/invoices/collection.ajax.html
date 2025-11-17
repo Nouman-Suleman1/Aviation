@@ -1,0 +1,27 @@
+{% load i18n %}
+
+<form id="invoice-payment-dialog" action="{{ current_url }}" method="POST" class="ajax-submit">
+    {% csrf_token %}
+    <header>
+    <h1>{% trans "Record Payment" %}</h1>
+    </header>
+    <div class="content">
+        <fieldset class="date-amount">
+            {% include "forms/input.html" with field=form.amount extra_class="amount" %}
+            {% include "forms/input.html" with field=form.date_paid extra_class="date" %}
+        </fieldset>
+        <fieldset class="received-comments">
+            {% include "forms/input.html" with field=form.received_from %}
+            {% include "forms/input.html" with field=form.comment %}
+            <div class="input field {% if form.deposit_to.errors %}error{% endif %}">
+                {{ form.deposit_to.label_tag }}
+                <span class="billing-company">{{ object.billing_from.billing_object }}</span>
+                {{ form.deposit_to }}
+            </div>
+        </fieldset>
+    </div>
+    <div class="footer">
+        <a class="cancel" href="#">{% trans 'Cancel' %}</a>
+        <input type="submit" class="button" value="{% trans 'Save' %}">
+    </div>
+</form>

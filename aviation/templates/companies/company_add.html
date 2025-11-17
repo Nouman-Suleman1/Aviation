@@ -1,0 +1,33 @@
+{% load i18n %}
+
+{% block content %}
+<form id="new-company-form" action="{% url 'companies-add-company' %}" method="POST" class="billing-edit group-errors">
+    {% csrf_token %}
+    <header>
+        <h1>
+            {% trans "New company" %}
+        </h1>
+    </header>
+
+    <div class="content">
+        <div class="error-message" style="display: none;"></div>
+        <div class="field-wrapper">
+            <div class="first-row active-field">
+                {% include "forms/input.html" with field=form.name extra_class="company-name" %}
+            </div>
+        </div>
+        {% if request.awarnys_service_level.has_invoicing %}
+            {% include "companies/includes/billing_info.html" %}
+        {% endif %}
+
+        <div id="company-accounts">
+            {% include "companies/includes/initial_account_formset.html" %}
+        </div>
+    </div>
+
+    <div class="footer">
+        <a class="cancel">{% trans 'Cancel' %}</a>
+        <input type="submit" value="{% trans 'Add company' %}" class="button">
+    </div>
+</form>
+{% endblock %}

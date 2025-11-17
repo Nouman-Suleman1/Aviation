@@ -1,0 +1,45 @@
+{% load i18n awarnys_tags %}
+
+<form action="{{ current_url }}" method="post" class="ajax-submit">
+    {% csrf_token %}
+    <header>
+        <h1>{% trans 'Delete aircraft' %}</h1>
+    </header>
+    <div class="content">
+        <p>
+            {% trans 'Are you sure you want to delete this aircraft? There is no undo.' %}
+        </p>
+    </div>
+    <div class="footer">
+        {% with aircraft_info=object|info %}
+            <a class="cancel" href="{{ aircraft_info.detail_url }}">{% trans 'Cancel' %}</a>
+        {% endwith %}
+        <input type="submit" class="button blue" value="{% trans 'Yes, delete this aircraft.' %}" name="">
+    </div>
+</form>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script>
+    $(document).on('submit', '.ajax-submit', function(e) {
+        e.preventDefault();  // Prevent the default form submission
+
+        var form = $(this);
+        var url = form.attr('action');
+
+        $.ajax({
+            type: 'POST',
+            url: url,
+            data: form.serialize(),  // Serialize form data
+            success: function(response) {
+                if (response.success) {
+                    // Redirect to the list page after successful deletion
+                    window.location.href = response.redirect_url;
+                }
+            },
+            error: function(xhr, status, error) {
+                console.error("Error occurred:", status, error);
+                // You can also display an error message to the user here
+            }
+        });
+    });
+</script>

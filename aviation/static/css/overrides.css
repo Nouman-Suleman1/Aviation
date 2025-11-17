@@ -1,0 +1,751 @@
+/* ------------------------------------------------------------
++ Overrides Stylesheet
++ Author: Marco Louro
++ Company: LincolnLoop
+------------------------------------------------------------ */
+
+/* ------------------------------------------------------------
++ Global
+------------------------------------------------------------ */
+
+#masthead #primary-nav {
+	margin: auto;
+}
+
+.right-align-nav {
+	float: right;
+}
+
+a {
+	cursor: pointer;
+	color: #2d67ad;
+}
+
+a:hover {
+	color: #548ac8;
+}
+
+#modal-container { display: none; }
+
+/* button in modal*/
+.warning-message-buttons a,
+.warning-message-buttons button {
+	margin-left: 10px;
+}
+
+button, input[type="button"], input[type="reset"], input[type="submit"] {
+    cursor: pointer;
+    -webkit-appearance: button;
+    -moz-appearance: button;
+    background-color: #2d67ad;
+    border-radius: 5px;
+    border: none;
+    font-weight: 500;
+    padding: 8px 13px;
+    font-size: 14px;
+}
+
+select {
+	/* -moz-appearance: none;
+    -webkit-appearance: none; */
+    height: 32px;
+    font-size: 14px;
+    padding-bottom: 5px;
+	padding-left: 9px;
+	color: #4f4f4f;
+	border: 1px solid #d0cec9;
+}
+
+/* override select margin for secific boxes */
+
+select#id_paid, select#id_account, select#id_expensed_by {
+	margin-top: 0px
+}
+
+input.persist-state {
+	height: 32px;
+}
+
+header div a.button {
+	margin-top: 3px;
+}
+
+.no-display {
+	display: none !important;
+}
+
+a.delete {
+	padding-right: 12px;
+    padding-top: 4px;
+    color: #2d67ad;
+}
+
+a.delete:hover {
+	color: #548ac8;
+}
+
+.expense-nav-top {
+	margin-right: 22px;
+	margin-top: 3px;
+}
+
+.manage-actions {
+	top: 11px !important;
+}
+
+select.invoicee {
+	margin-top: 21.5px;
+}
+
+/* aircraft */
+
+abbr.aircraft-rate {
+	margin-right: 25.5px;
+}
+
+span.error-text {
+	color: #ad1e35;
+}
+
+.js-hidden-inputs {
+	display: none;
+}
+
+.primary.disabled,
+.disabled {
+	cursor: not-allowed !important;
+	color: #858076 !important;
+}
+
+/* ensure modals are not displayed on page load */
+#name-memorized-modal,
+#rename-memorized-modal,
+#duplicate-memorized-modal,
+#memorized-delete-modal,
+#overwrite-warning-modal,
+#leave-warning-modal,
+#memorize-success-modal,
+#warning-modal,
+#modal-message {
+	display: none;
+}
+
+/*
+ * Associations dialog
+
+.ui-dialog.associations,
+.ui-dialog.associations iframe { width: 600px!important; height: 500px; }*/
+
+/* chosen.js overrides */
+.chosen-container-single .chosen-single {
+	border-radius: 3px;
+}
+
+.chosen-container-multi .chosen-choices li.search-field input[type="text"] {
+  	padding-top:7px;
+	padding-bottom:4px;
+	margin-bottom: 7px;
+	margin-top: 5px;
+	margin-left: 5px;
+	height: 1.5em;
+	line-height: 1;
+	vertical-align: baseline;
+	color: #5c5955;
+	font-family: "proxima-nova", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+@-moz-document url-prefix() {
+    .chosen-container-multi .chosen-choices li.search-field input[type="text"] {
+        height: 1.8em;
+    }
+}
+
+.chosen-container-multi .chosen-choices li.search-choice {
+	margin: 7px 0 0 5px;
+}
+
+.chosen-container-active .chosen-choices {
+	box-shadow: 0;
+	border-radius: 3px;
+	border: 1px solid #d0cec9;
+}
+
+.chosen-container .chosen-drop {
+	top: 34px;
+}
+
+.chosen-container {
+	border-radius: 3px;
+	padding-bottom: 10px;
+}
+
+.field .chosen-container .chosen-single {
+    height: 32px;
+	width: auto;
+	border: 1px solid #d0cec9;
+}
+
+nav .chosen-container {
+	padding-bottom: 0;
+}
+
+nav .chosen-container .chosen-drop {
+	top: 31px;
+}
+
+nav .chosen-container .chosen-single {
+	text-align: left;
+	height: 29px;
+}
+
+nav .chosen-container .chosen-single span {
+	margin: 4px 0 0 2px;
+}
+
+nav .chosen-container .chosen-single div {
+	top: 4px;
+}
+
+.line-item .chosen-container-single .chosen-single {
+	height: 31px;
+	margin-top: 7px;
+}
+
+.line-item .chosen-select .chosen-drop {
+	top: 33px;
+}
+
+.line-item .chosen-container-single .chosen-single span {
+	margin-top: 5px;
+}
+
+/* Missing Information */
+
+#id_missing li label {
+	display: block;
+	width: 100%;
+	padding-left: 0px;
+	text-align: left;
+}
+
+input.missing {
+	width: 7% !important;
+	margin-top: 4.5px;
+	margin-left: 0px;
+	height: 13px;
+}
+
+/* trip page -- trip.js.html */
+span.required {
+  color: #4f4f4f;
+};
+
+form .field.error input[type='text'],
+form .field.error input[type='email'],
+form .field.error input[type='tel'],
+form .field.error input[type='search'],
+form .field.error input[type='password'],
+form .field.error input[type='date'],
+form .field.error textarea {
+  border-color: #ad1e35;
+};
+
+#nav-img {
+	text-align: left;
+}
+#nav-img img {
+	width: 37%;
+	float: left;
+}
+
+#awarnys.dashboard a.inbox,
+#awarnys.dashboard a.inbox:hover,
+#awarnys.trip a.trips,
+#awarnys.trip a.trips:hover,
+#awarnys.aircraft a.aircraft,
+#awarnys.aircraft a.aircraft:hover,
+#awarnys.overhead a.overhead,
+#awarnys.overhead a.overhead:hover,
+#awarnys.expenses a.expenses,
+#awarnys.expenses a.expenses:hover,
+#awarnys.invoices a.invoices,
+#awarnys.invoices a.invoices:hover {
+    color: #4f4f4f !important;
+}
+
+.primary-nav-pipe {
+	background-color: #e6e7e8;
+	width: 2px;
+	height: 20px;
+	position: absolute;
+	bottom: 16px;
+}
+
+button:hover, a.button:hover {
+	color: #ffffff;
+	background-color: #548ac8;
+}
+
+.trip-error-message {
+	margin-bottom: 15px; }
+
+li:hover {
+	background-color: none;
+}
+
+.list-title {
+	text-transform: capitalize;
+	padding-bottom: 12px;
+	font-weight: 600;
+	border-bottom: 2px solid #e6e7e8;
+}
+
+.list-items {
+	color: #4f4f4f;
+}
+
+.trip-list-items {
+	border-bottom: 2px solid #e6e7e8;
+	overflow: hidden;
+	padding-bottom: 10px;
+}
+
+.list-item {
+	padding-left: 5px;
+	overflow: hidden;
+}
+
+.list-item-error {
+	border-left: 4px solid #ad1e35;
+}
+
+.list-item:hover {
+	cursor: pointer;
+	background-color: #f7f7f7;
+}
+
+.list-item-section {
+	float: left;
+	width: 33%;
+	padding-top: 8px;
+}
+
+.list-item .list-item-section:last-child .line-item-value {
+	border-right: none;
+}
+
+.list-item-description,
+.list-item-bottom {
+	float: left;
+	width: 100%;
+	padding-top: 10px;
+}
+
+.list-item-bottom:last-child {
+	border-bottom: 2px solid #e6e7e8;
+}
+
+.list-item-description-title,
+.list-item-description-value,
+.list-item-bottom-title,
+.list-item-bottom-value {
+	float: left;
+}
+
+.list-item-description-title,
+.list-item-bottom-title {
+	color: #858076;
+	width: 17%;
+}
+
+.list-item-description-value,
+.list-item-bottom-value {
+	color: #4f4f4f;
+	width: 83%;
+}
+
+.list-item-bottom-right {
+	display: inline-block;
+    width: 62%;
+}
+
+.list-item-status {
+	color: #858076;
+	padding-bottom: 4px;
+	text-align: right;
+	border-bottom: 2px solid #e6e7e8;
+	width: 100%;
+	display: inline-block;
+}
+
+.list-item-status-value {
+	display: inline;
+	color: #2d67ad;
+    font-size: 15px;
+    padding-left: 11px;
+}
+
+.list-item-code {
+	color: #858076;
+	padding-top: 5px;
+	padding-bottom: 4px;
+	text-align: left;
+	width: 100%;
+	display: inline-block;
+}
+
+.line-item {
+	width: 91%;
+	border-right: 2px solid #e6e7e8;
+}
+
+.line-item-title, .line-item-value {
+	float: left;
+}
+
+.line-item-date {
+	text-transform: capitalize;
+}
+
+.line-item-title {
+	color: #858076;
+	width: 40%;
+}
+
+.line-item-value {
+	font-weight: 400;
+	border-right: 2px solid #e6e7e8;
+	width: 58%;
+}
+
+.no-due-date-title {
+	color: #858076;
+	float: left;
+	width: 98%;
+	border-right: 2px solid #e6e7e8;
+}
+
+.no-due-date {
+	float: left;
+	width: 100%;
+	border-right: 2px solid #e6e7e8;
+}
+
+.separator {
+	height: 2px;
+	width: 100%;
+	background-color: #ccc;
+	margin-bottom: 11px;
+}
+
+.warning-message-buttons {
+	text-align: right;
+	margin-bottom: 15px;
+	margin-right: 15px;
+}
+
+.okay-button-div {
+	text-align: center;
+}
+
+.lease-rate-help {
+    padding: 10px;
+    cursor: pointer;
+    display: inline-block;
+    margin-top: 24px;
+	margin-left: -22px;
+}
+
+.lease-rate-help img {
+	width: 20%;
+}
+
+.serial-number .error-text {
+	position: absolute;
+}
+
+.cancel,
+.secondary {
+	background-color: rgba(0,0,0,0);
+	color: #2d67ad;
+}
+
+.trip-code-field {
+	margin-bottom: 25px;
+}
+
+.trip-code-label {
+	position: relative;
+    float: left;
+    width: 13%;
+    padding-right: 10px;
+}
+
+.trip-code {
+	color: #858076;
+    position: relative;
+    float: left;
+    width: 84%;
+}
+
+.trip-code-title {
+	float: left;
+	width: 10%
+}
+
+.trip-code-value {
+	float: left;
+	width: 88%;
+}
+
+.category select {
+	margin-top: 7px;
+}
+
+span.expense-help-text {
+    text-transform: initial;
+}
+
+.lineitems .line-item {
+	border-right: none;
+}
+
+a.icon-delete:hover {
+	color: #ad1e35;
+}
+
+/* needed to allow error message to overlow into next td */
+td.line-item-amount {
+    table-layout: fixed;
+    overflow: visible;
+}
+
+.error.expenses-error-message {
+    margin-left: 41%;
+}
+
+.account-payable .expenses-error-message,
+.date .expenses-error-message,
+.check-number .expenses-error-message {
+	margin-left: 33%;
+}
+
+#id_account .error.line-item-error-message, {
+	margin-left: 33%;
+}
+
+.error.line-item-error-message {
+    width: 117%;
+    padding-left: 11px;
+}
+
+.expensed-by .expenses-error-message {
+	width: 66%
+}
+
+.association-label {
+	display: inline;
+	padding-right: 10px !important;
+}
+
+.expense-amount {
+	display: inline-block;
+	width: 37%;
+	border-bottom: none;
+}
+
+.description-title {
+	color: #858076;
+	width: 27%;
+	float: left;
+}
+
+.description-value {
+	color: #4f4f4f;
+	float: left;
+	width: 72%;
+}
+
+.association-img {
+	margin-left: 20px;
+	margin-bottom: 6px;
+	float: left;
+}
+
+tr.js-no-comments.no-comments td {
+    border-top: 0;
+}
+
+/* overhead expenses */
+.overhead-td-title {
+	width: 30%;
+}
+
+.overhead-td-description {
+	width: 70%;
+}
+
+.overhead-title {
+	width: 18%;
+	float: left;
+}
+
+.overhead-description {
+	color: #4f4f4f
+}
+.expense-required {
+	margin-left: 50px;
+}
+
+.category label,
+.line-item-description label,
+.quantity label,
+.amount label,
+.line-item-date label,
+.line-item-location label,
+.line-item-invoicee label {
+	display: inline-block !important;
+    width: 100% !important;
+    text-align: left !important;
+    color: #858076;
+    padding-left: 3px !important;
+}
+
+textarea#id_description {
+	height: 126px;
+}
+
+.trip-name {
+	height: 36px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+td.amount:last-child {
+	border-bottom: 0px;
+}
+
+div#ui-datepicker-div:hover {
+    cursor: pointer;
+}
+
+a.ui-state-default:hover {
+    color: #548ac8 !important;
+}
+
+/* top level detail info screens */
+.meta .table-wrapper th {
+    color: #858076;
+}
+
+.meta .table-wrapper td {
+    color: #4f4f4f;
+}
+
+/* expenses form */
+#expenses-new-form .actions span,
+#expenses-new-form .actions button,
+.expenses footer .actions span,
+.expenses footer .actions button,
+.search-query a {
+	margin-left: 15px;
+}
+
+/* override base footer */
+#overhead .table-wrapper,
+#aircraft .table-wrapper {
+    padding: 0 70px 51px;
+}
+
+/* overhead form */
+.overhead-new .primary-content .row .overhead-group-title {
+	width: 25%;
+}
+
+.overhead-new .primary-content .row .overhead-description {
+	width: 68%;
+}
+
+fieldset#memorized,
+fieldset#memorized-name {
+	display: none;
+}
+
+.memorized-name-info,.discard-changes {
+	margin-bottom: 10px;
+}
+
+input.name-modal {
+	padding-left: 8px;
+    height: 24px;
+    width: 46%;
+    font-size: 14px;
+}
+
+
+/* memorized list modal */
+#memorized-list {
+	overflow: auto;
+}
+#memorized-list header {
+	position: absolute;
+    width: 900px;
+}
+#memorized-list .content {
+	margin-top: 68px;
+}
+
+#memorized-table thead th {
+	color: #858076;
+}
+
+#memorized-table tbody tr:first-child td {
+    border-top: 0;
+}
+
+#memorized-table td {
+	padding: 5px 0;
+}
+
+td.memorized-name {
+	width: 40%;
+}
+
+td.memorized-payee {
+	width: 30.5%;
+}
+
+#memorized-table td a {
+	padding-top: 0px;
+	color: #2a62bc;
+	float: right;
+	text-align: right;
+	margin-left: 30px;
+}
+
+#memorized-table td a:hover {
+	color: #548ac8;
+}
+
+#memorized-to-delete {
+	text-indent: 0;
+	color: #858076;
+}
+
+.attachment-tooltip {
+	background-color: rgba(0, 0, 0, 0.2);
+    position: absolute;
+    font-size: 12px;
+    right: -187px;
+    width: 24%;
+    color: #4f4f4f;
+    padding: 0px 5px;
+}
+
+input#id_active {
+    display: inline;
+    width: auto;
+}

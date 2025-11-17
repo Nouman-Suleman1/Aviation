@@ -1,0 +1,117 @@
+# -*- coding: utf-8 -*-
+from __future__ import unicode_literals
+
+from django.db import migrations, models
+
+
+class Migration(migrations.Migration):
+
+    dependencies = [
+        ('account', '0001_initial'),
+        ('enterprise', '0001_initial'),
+        ('location', '0001_initial'),
+        ('track', '0001_add_trip_code_field'),
+    ]
+
+    operations = [
+        migrations.CreateModel(
+            name='Category',
+            fields=[
+                ('id', models.AutoField(serialize=False, auto_created=True, verbose_name='ID', primary_key=True)),
+                ('date_purchased', models.BooleanField(default=False)),
+                ('purchase_price', models.BooleanField(default=False)),
+                ('date_sold', models.BooleanField(default=False)),
+                ('sale_price', models.BooleanField(default=False)),
+                ('location', models.BooleanField(default=False)),
+                ('start_date', models.BooleanField(default=False)),
+                ('end_date', models.BooleanField(default=False)),
+                ('start_location', models.BooleanField(default=False)),
+                ('end_location', models.BooleanField(default=False)),
+                ('distance', models.BooleanField(default=False)),
+                ('engine_hours', models.BooleanField(default=False)),
+                ('description', models.BooleanField(default=True)),
+                ('tail_number', models.BooleanField(default=False)),
+                ('serial_number', models.BooleanField(default=False)),
+                ('pilots', models.BooleanField(default=False)),
+                ('passengers', models.BooleanField(default=False)),
+                ('non_client_passengers', models.BooleanField(default=False)),
+                ('make', models.BooleanField(default=False)),
+                ('model', models.BooleanField(default=False)),
+                ('carrying_capacity', models.BooleanField(default=False)),
+                ('fuel_capacity', models.BooleanField(default=False)),
+                ('rate', models.BooleanField(default=False)),
+                ('fuel_burned', models.BooleanField(default=False)),
+                ('rank', models.BooleanField(default=False)),
+                ('tracked_slug', models.BooleanField(default=False)),
+                ('name', models.CharField(max_length=30)),
+                ('slug', models.SlugField(max_length=30, unique=True)),
+                ('top_category', models.BooleanField(default=False)),
+                ('assets', models.ManyToManyField(related_name='asset_for', help_text='Select all categories which can be used as an asset for an object in this category.', to='track.Category', blank=True)),
+                ('associated_categories', models.ManyToManyField(verbose_name='allowed children', help_text='Select all possible sub-categories of this category<br />For instance, Leg is a sub-category of Trip.<br />', to='track.Category', blank=True)),
+            ],
+            options={
+                'verbose_name_plural': 'categories',
+            },
+        ),
+        migrations.CreateModel(
+            name='CategoryGroup',
+            fields=[
+                ('id', models.AutoField(serialize=False, auto_created=True, verbose_name='ID', primary_key=True)),
+                ('name', models.CharField(max_length=50, unique=True)),
+                ('categories', models.ManyToManyField(to='track.Category')),
+            ],
+            options={
+                'verbose_name': 'vertical',
+                'ordering': ('name',),
+            },
+        ),
+        migrations.CreateModel(
+            name='TrackedObject',
+            fields=[
+                ('id', models.AutoField(serialize=False, auto_created=True, verbose_name='ID', primary_key=True)),
+                ('assigned_deadline', models.DateField(null=True, blank=True)),
+                ('title', models.CharField(max_length=256, null=True, blank=True)),
+                ('tracked_slug', models.SlugField(max_length=100, null=True, blank=True)),
+                ('date_added', models.DateField(auto_now_add=True)),
+                ('active', models.BooleanField(default=True)),
+                ('date_purchased', models.DateTimeField(null=True, blank=True)),
+                ('purchase_price', models.DecimalField(null=True, decimal_places=2, blank=True, max_digits=10)),
+                ('date_sold', models.DateTimeField(null=True, blank=True)),
+                ('sale_price', models.DecimalField(null=True, decimal_places=2, blank=True, max_digits=10)),
+                ('location', models.CharField(max_length=100, blank=True)),
+                ('start_date', models.DateTimeField(null=True, blank=True)),
+                ('end_date', models.DateTimeField(null=True, blank=True)),
+                ('distance', models.DecimalField(null=True, decimal_places=2, blank=True, max_digits=8)),
+                ('engine_hours', models.DecimalField(null=True, decimal_places=2, blank=True, max_digits=8)),
+                ('description', models.TextField(blank=True)),
+                ('tail_number', models.CharField(max_length=100, blank=True)),
+                ('serial_number', models.CharField(max_length=100, blank=True)),
+                ('non_client_passengers', models.TextField(blank=True)),
+                ('make', models.CharField(max_length=255, help_text='Aircraft Make', blank=True)),
+                ('model', models.CharField(max_length=255, help_text='Aircraft Model', blank=True)),
+                ('carrying_capacity', models.DecimalField(help_text='Aircraft Carrying Capacity, in Pounds', null=True, decimal_places=2, blank=True, max_digits=10)),
+                ('fuel_capacity', models.DecimalField(help_text='Aircraft Fuel Capacity, in Gallons', null=True, decimal_places=2, blank=True, max_digits=10)),
+                ('rate', models.DecimalField(help_text='Rate per hour', null=True, decimal_places=2, blank=True, max_digits=6)),
+                ('rank', models.IntegerField(null=True, blank=True)),
+                ('fuel_burned', models.DecimalField(verbose_name='fuel burned', null=True, decimal_places=2, blank=True, help_text='Fuel burned on a trip', max_digits=10)),
+                ('code', models.TextField(blank=True)),
+                ('asset_used', models.ForeignKey(related_name='used_by', blank=True, null=True, to='track.TrackedObject')),
+                ('assigned', models.ForeignKey(related_name='track_trackedobject_assigned', blank=True, null=True, to='account.ClientProfile')),
+                ('category', models.ForeignKey(to='track.Category')),
+                ('client', models.ForeignKey(to='account.Client')),
+                ('collaborate_owner', models.ForeignKey(related_name='track_trackedobject_owned', blank=True, null=True, to='account.ClientProfile')),
+                ('collaborators', models.ManyToManyField(related_name='track_trackedobject_shared', to='account.ClientProfile')),
+                ('created_by', models.ForeignKey(blank=True, null=True, to='account.ClientProfile')),
+                ('end_location', models.ForeignKey(related_name='loc_end_location', blank=True, null=True, to='location.Location')),
+                ('invoicee', models.ForeignKey(blank=True, null=True, to='enterprise.BillingInfo')),
+                ('owner', models.ForeignKey(blank=True, null=True, to='enterprise.Company')),
+                ('parent', models.ForeignKey(related_name='children', blank=True, null=True, to='track.TrackedObject')),
+                ('passengers', models.ManyToManyField(related_name='vehicles', to='account.ClientProfile', blank=True)),
+                ('pilots', models.ManyToManyField(related_name='piloted_objects', to='account.ClientProfile', blank=True)),
+                ('start_location', models.ForeignKey(related_name='loc_start_location', blank=True, null=True, to='location.Location')),
+            ],
+            options={
+                'ordering': ['title'],
+            },
+        ),
+    ]

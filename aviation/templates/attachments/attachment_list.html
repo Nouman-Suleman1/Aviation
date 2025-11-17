@@ -1,0 +1,30 @@
+{% load find_thumb %}
+{% load i18n set_tag row_tags awarnys_tags %}
+
+<fieldset id="attachments" class="new">
+    {% blocktrans with attachment_label=attachment_label|default:"attachments" %}
+    <label>{{ attachment_label }}</label>
+    {% endblocktrans %}
+    <ul id="attachments-list">
+        {% for attachment in attachments %}
+            {% include "attachments/attachment_row.html" %}
+        {% empty %}
+            <li>
+            {% if no_attachments %}
+            {% blocktrans with attachment_label=attachment_label|default:"attachments" object_label=object_label %}
+            Submitter has no {{ attachment_label }} for this {{ object_label }}
+            {% endblocktrans %}
+            {% else %}
+                {% if attachment_label %}
+                Missing {{ attachment_label }}
+                {% else %}
+                {% blocktrans with attachment_label=attachment_label|default:"attachments" %}
+                No {{ attachment_label }}
+                {% endblocktrans %}
+                {% endif %}
+            {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+</fieldset>
+

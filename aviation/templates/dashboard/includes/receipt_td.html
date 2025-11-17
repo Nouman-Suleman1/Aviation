@@ -1,0 +1,29 @@
+{% load i18n find_thumb awarnys_tags cache %}
+
+{% with obj_info=expense|info %}
+{% with attachments=expense.attachments.all %}
+{% with attachment_count=attachments.count %}
+<td class="{% if attachments %}receipt{% else %}no-receipt{% endif %} attachment-preview">
+    {% if attachment_count > 0%}
+     <span class="icon" data-icon="&#128206;" aria-hidden="true"></span>
+    {% endif %}
+    {% if allow_preview %}
+    {% if attachments %}
+        {% if not skip_thumbs %}
+            {% find_thumb attachments 'attachment_file' as thumb %}
+        {% endif %}
+        {% if viewing_as != request.user_profile and not expense.is_submitted %}
+        <a class="inactive disabled" {% if thumb %} {% if allow_preview %} data-receipt-preview="{{ thumb }}"{% endif %} {% else %} title="Permission denied"{% endif %}>
+            <span class="icon disabled" data-icon="&#128206;" aria-hidden="true"></span><span class="label icons-receipt">{% trans 'Receipt' %}</span>
+        </a>
+        {% else  %}
+        <a href="{{ obj_info.detail_url }}"{% if thumb %}  {% if allow_preview %}data-receipt-preview="{{ thumb }}" {% endif %}{% else %} data-title="{{ attachment_count }} receipt{{ attachment_count|pluralize }} click to view on expense screen {{ expense.attachment_names }}"{% endif %}>
+            <span class="icon" data-icon="&#128206;" aria-hidden="true"></span><span class="label icons-receipt">{% trans 'Receipt' %}</span>
+        </a>
+        {% endif %}
+    {% endif %}
+    {% endif %}
+</td>
+{% endwith %}
+{% endwith %}
+{% endwith %}

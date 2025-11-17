@@ -1,0 +1,67 @@
+{% load i18n %}
+<div id="edit-person-dialog">
+    <form id="people-edit-form" enctype="multipart/form-data" class="billing-edit" action="{% url 'client-profile-edit' pk=object.pk %}" method="post">
+        {% csrf_token %}
+        <header>
+            <h1>{% blocktrans %}Update {{ object }}{% endblocktrans %}</h1>
+        </header>
+        <div class="content">
+            <div class="error-message" style="display: none;"></div>
+            <div class="primary-secondary-content">
+                <div class="primary-content">
+                    {% include "people/includes/profile_fields.html" %}
+                </div>
+                <div class="secondary-content">
+                    <div class="field-wrapper">
+                        <div class="make-inactive field checkbox {% if form.active.errors %}error{% endif %}">
+                            <label for="{{ form.active.auto_id }}" title="{{ form.active.help_text }}">
+                                {{ form.active }} {{ form.active.label }}
+                            </label>
+                            <label for="{{ form.admin.auto_id }}" title="{% trans "Has administrative permissions." %}">
+                                {{ form.admin }} {{ form.admin.label }}
+                            </label>
+                            <label for="{{ form.receive_system_comments.auto_id }}" title="{% trans "Receive System Comments." %}">
+                                {{ form.receive_system_comments }} {{ form.receive_system_comments.label }}
+                            </label>
+                            <label for="{{ form.executive_reviewer.auto_id }}" title="{% trans "Executive Reviewer." %}">
+                                {% if request.profile.executive_reviewer and request.awarnys_service_level.has_invoicing %}
+                                    <span class="er-badge">EXECUTIVE REVIEWER</span>
+                                {% endif %}
+
+                                {% if request.user_profile.is_admin %}
+                                    {{ form.executive_reviewer }} {{ form.executive_reviewer.label }}
+                                {% endif %}
+                            </label>
+                        </div>
+                        {% if form.delete %}
+                        <div class="delete field checkbox {% if form.delete.errors %}error{% endif %}">
+                            <label for="{{ form.delete.auto_id }}" title="{% blocktrans %}Permanently remove {{ name }}.{% endblocktrans %}">
+                                {{ form.delete }} {{ form.delete.label }}
+                            </label>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            {% if is_awaiting_profile_claim %}
+            <div class="instructions">
+                <span class="loading-icon"></span>
+                <h2 class="unconfirmed badge">{% trans 'Unconfirmed' %}</h2>
+                <p class="profile-claim">
+                    {% include "people/includes/profile_claim.html" %}
+                </p>
+                <a href="{% url 'resend-invitation' pk=clientprofile.id %}" class="button" id="resend-invitation">{% trans "Re-send invitation" %}</a>
+                <span class="notice" style="display: none;">{% trans 'This account cannot be confirmed.' %}</span>
+            </div>
+            {% endif %}
+            {% if request.awarnys_service_level.has_invoicing %}
+                {% include "people/includes/billinginfo.html" %}
+            {% endif %}
+        </div><!-- div.content -->
+        <div class="footer">
+            <a class="cancel">{% trans 'Cancel' %}</a>
+            <input type="submit" class="button" value="{% trans "Update" %}">
+        </div><!-- div.footer -->
+    </form>
+</div>

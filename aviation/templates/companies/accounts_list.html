@@ -1,0 +1,46 @@
+{% extends 'manage/base.html' %}
+{% load i18n json compress %}
+{% load row_tags %}
+
+{% block content %}
+    <section id="companies-show" class="view index company panel" data-awarnys-class="manage companies company-{{ company.pk }}">
+        <header>
+            <nav class="button-group actions">
+                <a href="{{ company.get_edit_url }}" class="button big ajax-modal">{% trans 'Edit' %}</a>
+                <a id="companies-add-account" href="{% url 'companies-add-account' company_id=company.id %}" class="button big">{% trans 'New account' %}</a>
+            </nav>
+            <h1>
+                {{ company.name }}
+                {% if not company.active %}
+                    <span class="badge badge-inactive">Inactive</span>
+                {% endif %}
+            </h1>
+        </header>
+
+        <div class="table-wrapper">
+            <table id="accounts-assets-table" class="accounts zebra">
+                <thead>
+                    <tr class="account">
+                        <td class="account-name">{% trans 'Name' %}</td>
+                        <td class="account-type">{% trans 'Type' %}</td>
+                        <td class="account-actions">{% trans 'Actions' %}</td>
+                    </tr>
+                </thead>
+                {% include "companies/includes/coa.html" %}
+            </table>
+            <a id="toggle-inactive-accounts">{% trans 'Show inactive accounts' %}</a>
+        </div>
+    </section>
+{% endblock %}
+
+{% block extra_js %}
+    {% include "javascript/account.js.html" %}
+    {% include "javascript/widgets/select.js.html" %}
+
+    {% compress js %}
+    <script type="text/javascript" src="{{ STATIC_URL }}js/apps/Company.js"></script>
+    <script type="text/javascript">
+        new $$.CompanyAppView();
+    </script>
+    {% endcompress %}
+{% endblock %}

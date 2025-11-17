@@ -1,0 +1,190 @@
+#trips-new {
+    label {
+        display: none;
+    }
+    .content-primary {
+        overflow: hidden;
+        padding: 0 75px 30px 75px;
+        fieldset.description.textarea.field {
+            float: left;
+            width:$c16*10;
+            margin-right:$c16;
+            input, textarea {
+                width: 95%;
+            }
+            textarea {
+                height:110px;
+                margin: 0;
+            }
+        }
+    }
+	h2 {
+		@include wrap;
+	}
+	.leg {
+        padding-top:22px;
+        background-color: #ECF7FB;
+        .move-actions {
+            position: absolute;
+            bottom: 10px;
+            left: 13px;
+            a {
+                display: block;
+                color: $grey-l1;
+                text-align: center;
+                span:before {
+                    font-size: 40px;
+                }
+            }
+            a:hover {
+                color: $orange;
+            }
+            a label {
+                display: none;
+            }
+        }
+        .fieldset-flight-details.locked {
+            .field {
+                padding-left: 25px;
+                margin-bottom: 8px;
+            }
+        }
+        .field .value {
+            margin-bottom: 8px;
+            display: inline-block;
+        }
+        .field-flight-time {
+            h5 {
+                float: left;
+            }
+            .value {
+                float: left;
+                margin-left: 10px;
+            }
+        }
+    }
+    .remove-row {
+        margin-bottom: 10px;
+        text-align: right;
+        a {
+            position: relative;
+            margin-right: 130px;
+            cursor: pointer;
+            span:before {
+                font-size: 40px;
+            }
+        }
+        label {
+            display: block;
+            position: absolute;
+            left: 6px;
+            top: -2px;
+            text-shadow: none;
+            width: 100px;
+            cursor: pointer;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+    }
+    .add-leg {
+        padding-top: 5px;
+        text-align: right;
+        .button {
+            border-top: 1px solid $grey-l3;
+        }
+    }
+}
+
+
+
+h1.legend {
+	display:none;
+}
+.from-to-lease {
+	@include clearfix;
+	fieldset {
+		width:31%;
+		float:left;
+		padding-left:11px;
+		margin-bottom:11px;
+	}
+	input {
+		width:90%!important;
+	}
+    .rate {
+        width: 70%!important;
+    }
+    .field-rate abbr {
+        margin-top: 8px;
+        display: inline-block;
+    }
+	label {
+		display:none;
+	}
+}
+form .passengers-pilots-rates {
+
+	padding:22px 0 0;
+	overflow:hidden;
+	width:100%;
+
+	.passengers,
+	.pilots {
+		width:32%;
+		min-width:210px;
+		float:left;
+		@include wrap;
+	}
+
+	.passengers,
+	.pilots {
+		//clear:both;
+		input[type="text"] {
+			float:none;
+			margin-right:11px;
+			width:100%;
+		}
+	}
+	.passenger,
+	.pilot {
+		@include font-size(14, 22);
+		font-family: $serif;
+		padding:7px;
+		margin-bottom:3px;
+        color: $dark-blue;
+
+		.delete {
+            cursor:pointer;
+            display: inline-block;
+            opacity:0.1;
+            color:$grey;
+            float:right;
+
+			label {
+				display:none;
+				float:none;
+			}
+		}
+		&:hover {
+            background:$grey-l5;
+			.delete {
+				opacity:1;
+				color:$grey;
+			}
+		}
+	}
+}
+
+.fieldset-flight-details {
+    h4 {
+        padding: 20px 20px 10px 20px;
+    }
+}
+
+.trip {
+    .edit-form {
+        .field .error-text {
+
+        }
+    }
+}

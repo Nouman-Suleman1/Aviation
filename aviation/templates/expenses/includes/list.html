@@ -1,0 +1,58 @@
+{% load i18n %}
+{% load row_tags awarnys_tags set_tag paginav %}
+{% load expenses_tags %}
+
+{% set as render_totals %}
+    <td class="count" colspan="2">
+        {% render as expense_count %}
+            {{ lineitem_count }}
+        {% endrender %}
+        {% blocktrans count count=lineitem_count %}
+            {{ expense_count }} expense
+        {% plural %}
+            {{ expense_count }} expenses
+        {% endblocktrans %}
+    </td>
+    <td class="amount" colspan="3">
+        {% if lineitem_total %}
+            Total ${{ lineitem_total|currency|default:"0.00" }}
+        {% endif %}
+    </td>
+{% endset %}
+
+<header>
+    <h1>
+        {% trans 'Expenses' %}
+    </h1>
+    <div class="actions field search-query">
+        {% if profile.is_admin %}
+            <a {% if expense|find_any_memorized:profile %} href="{% url 'memorized-list' %}" {% endif %} class="secondary {% if expense|find_any_memorized:profile %} use-memorized {% else %} disabled {% endif %}">Use Memorized</a>
+        {% endif %}
+        <a href="{% url 'expense-create' %}" class="button">{% trans "Add" %}</a>
+    </div>
+</header>
+<div class="table-wrapper{% if is_paginated %} paginated{% endif %}">
+    <div class="filter-loader"></div>
+    {% if lineitem_list %}
+        {% if page_obj.has_previous %}
+            {% paginav page_obj %}
+        {% endif %}
+        <div class="list-title">
+            {{ render_totals }}
+        </div>
+        {% for lineitem in lineitem_list %}
+            {% include "expenses/includes/list/expense_row.html" with expense_info=lineitem.transaction.transaction_expense.get|info %}
+        {% endfor %}
+        </table>
+        {% paginav page_obj %}
+    {% else %}
+        {% if filtered %}
+        <h3>{% trans "Your search returned no results." %}</h3>
+        <p>{% blocktrans with url="." %}Either change your search criteria or <a class="js-clear" href="#">view all expenses</a>.{% endblocktrans %}</p>
+        <br />
+        {% else %}
+        <h3>{% trans "Searching..." %}</h3>
+        <br />
+        {% endif %}
+    {% endif %}
+</div>

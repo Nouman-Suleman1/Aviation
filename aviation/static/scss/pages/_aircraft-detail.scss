@@ -1,0 +1,25 @@
+#aircraft.view {
+    header {
+        position: relative;
+        overflow: visible;
+
+        nav {
+            min-width: 280px;
+        }
+    }
+    header .actions {
+        width: auto;
+    }
+    .related-link {
+        position: absolute;
+        top: 60px;
+        right: 15px;
+    }
+    table th {
+        width: 140px;
+        text-align: right;
+    }
+    table td {
+        width: auto;
+    }
+}

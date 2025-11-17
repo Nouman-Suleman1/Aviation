@@ -1,0 +1,19 @@
+{% load i18n %}
+
+<div id="warning-message">
+    {% block modal_header %}
+    <header>
+        <h1>{% trans 'Replace Memorized Expense' %}</h1>
+    </header>
+    {% endblock %}
+    <div class="content">
+        <p>A memorized expense already exists for this Payee. Do you want to replace it or create a new one?</p>
+    </div>
+    {% block footer %}
+        <div class="warning-message-buttons">
+            <a id="cancel-replace-button">Cancel</a>
+            <button id="replace-button">Replace</button>
+            <button id="create-button">Create</button>
+        </div>
+    {% endblock %}
+</div>

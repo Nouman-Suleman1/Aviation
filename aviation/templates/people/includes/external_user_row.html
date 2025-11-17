@@ -1,0 +1,16 @@
+{% load i18n awarnys_tags %}
+
+{% if can_admin %}
+{% with info=user|info %}
+<li id="external-user-{{ user.pk }}" class="user-account">
+    <div class="user-info">
+        {% include 'includes/avatar_48.html' %}
+        <h3>{{ user.name }}</h3>
+        <a href="mailto:{{ user.billing_email }}">{{ user.billing_email }}</a>
+        {% if can_admin %}
+            <a href="{{ info.edit_url }}" class="edit slide-button">{% trans "Edit" %}</a>
+        {% endif %}
+    </div>
+</li>
+{% endwith %}
+{% endif %}

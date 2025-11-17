@@ -1,0 +1,3 @@
+"""
+Awarnys Dashboard app
+"""

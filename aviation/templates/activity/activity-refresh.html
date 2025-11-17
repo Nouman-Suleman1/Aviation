@@ -1,0 +1,7 @@
+{% load activity_tags %}
+
+{% with hide_target=1 %}
+{% for action in history %}
+    {% display_action action %}
+{% endfor %}
+{% endwith %}

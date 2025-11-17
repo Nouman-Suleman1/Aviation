@@ -1,0 +1,57 @@
+{% extends 'manage/base.html' %}
+
+{% load i18n awarnys_tags compress %}
+
+{% block head_title %}{% trans 'Manage Payees' %}{% endblock %}
+{% block awarnys_class %}manage payee-index{% endblock %}
+
+{% block content %}
+  <section id="payee-list" class="payee index view index-panel" data-awarnys-class="payees">
+    <header>
+      <nav class="actions">
+      </nav>
+      <h1>{% trans 'Rename Payees' %}</h1>
+    </header>
+    <div class="payee-actions">
+
+      <div class="payee-search">
+        <form id="payee-search-form" action="{% url 'payee-search' %}" class="search payees">
+            <input type="text" class="search" id="payee-search" name="q" placeholder="Payee" results="5" />
+            <input type="submit" class="small js-payee-search-button" value="Search" />
+        </form>
+      </div>
+
+      <div class="payee-rename">
+        <form method="POST" action="{% url 'payee-rename' %}" id="payee-rename-form">
+          {% csrf_token %}
+          {{ form.name }}
+          <button class="small" id="payee-rename-button" disabled>Rename</button>
+        </form>
+      </div>
+
+    </div>
+    <div class="content table-wrapper">
+      <table>
+        <thead>
+            <tr class="tbody-thead">
+                <td></td>
+                <td>Payee Name</td>
+                <td></td>
+            </tr>
+        </thead>
+        <tbody id="payee-table-body">
+          {% include "payees/includes/list.html" %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+{% endblock %}
+
+{% block extra_js %}
+    {% compress js %}
+    <script type="text/javascript" src="{{ STATIC_URL }}js/apps/Payee.js"></script>
+    <script type="text/javascript">
+        new $$.PayeeAppView();
+    </script>
+    {% endcompress %}
+{% endblock %}

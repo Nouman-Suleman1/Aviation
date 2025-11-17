@@ -1,0 +1,17 @@
+{% load awarnys_tags %}
+
+{% with info=object|info %}
+<div class="radio field">
+    <a class="tracked-select" data-id="{{ object.id }}"
+        data-startDate="{{ object.start_date|date:"SHORT_DATE_FORMAT" }}"
+        data-endDate="{{ object.end_date|date:"SHORT_DATE_FORMAT" }}"
+        data-client="{{ object.client }}"
+        data-startLocation="{{ object.start_location }}"
+        data-category="trip"
+        data-title="{{ info }}" class="leg">
+        <span class="tracked-item-heading leg">
+            {{ info }}
+        </span>
+    </a>
+</div>
+{% endwith %}

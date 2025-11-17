@@ -1,0 +1,256 @@
+{% load i18n %}
+
+<script id="template-line-item-association" type="text/x-jquery-tmpl">
+{% verbatim %}
+    <tr class="line-item association-heading">
+        <th colspan="7">
+            <span class="js-add-association add-association" style="display:none">
+                <button class="btn">Add Association</button>
+                {{if 'id' in association && association.id != 0}}
+                <input type="hidden" class="js-association" name="association" value="${association.id}">
+                {{/if}}
+            </span>
+            <div class="js-existing-association" style="display:none">
+                <span class="tracked-item-heading leg">
+                    ${association.title}
+                </span>
+                <a class="delete-association" title="{% endverbatim %}{% trans 'Delete this association' %}{% verbatim %}">&nbsp;</a>
+            </div>
+        </th>
+    </tr>
+{% endverbatim %}
+</script>
+
+<script id="template-line-item-delete" type="text/x-jquery-tmpl">
+{% verbatim %}
+    <input type="hidden" name="lineitems-${cOrder}-id" value="${id}">
+    <input type="hidden" name="lineitems-${cOrder}-tracked_object" value="${association.id}">
+    <input type="hidden" name="lineitems-${cOrder}-DELETE" value="true">
+{% endverbatim %}
+</script>
+
+<script id="template-line-item-expense-save" type="text/x-jquery-tmpl">
+    <!-- ID -->
+    <input type="hidden" name="lineitems-${cOrder}-id" value="${id}" />
+    <!-- DATE -->
+    <input type="hidden" name="lineitems-${cOrder}-date" value="${date}" />
+    <!-- LOCATION -->
+    <input type="hidden" name="lineitems-${cOrder}-location" value="${location.id}" />
+    <!-- INVOICEE -->
+    <input type="hidden" name="lineitems-${cOrder}-invoicee" value="${invoicee}" />
+    <!-- DESCRIPTION -->
+    <input type="hidden" name="lineitems-${cOrder}-description" value="${description}" />
+    <!-- CATEGORY -->
+    <input type="hidden" name="lineitems-${cOrder}-account" value="${account}" />
+    <!-- QUANTITY -->
+    <input type="hidden" name="lineitems-${cOrder}-charge_units" value="{% verbatim %}{{if charge_units != 0}}${charge_units}{{/if}}{% endverbatim %}" />
+    <!-- AMOUNT -->
+    <input type="hidden" name="lineitems-${cOrder}-amount" value="${amount}" />
+    <!-- ASSOCIATION -->
+    <input type="hidden" name="lineitems-${cOrder}-tracked_object" value="${association.id}" />
+</script>
+
+<script id="template-line-item-extra-meta" type="text/x-jquery-tmpl">
+{% verbatim %}
+    <tr class="line-item line-item-extra">
+        <td>
+            <div class="line-item-date field date">
+                <label for="date">{% endverbatim %}{% trans 'Date' %}{% verbatim %}</label>
+                <input type="text" name="date"
+                        placeholder="{% endverbatim %}{% trans 'Date' %}{% verbatim %}"
+                        value="${date}">
+            </div>
+        </td>
+        <td>
+            <div class="field line-item-location">
+                <label for="location">{% endverbatim %}{% trans 'Location' %}{% verbatim %}</label>
+                <input id="autocomplete-lineitems-${cOrder}-location-shown" {{if location}}title="${location.tooltip}"{{/if}} name="location[title]" type="text" {{if location}}value="${location.name}"{{/if}}{% endverbatim %} placeholder="{% trans "Location" %}">
+            </div>
+            {% verbatim %}
+            <input type="hidden" name="location[id]"  class="line-item-location-hidden" {{if location}}value="${location.id}"{{/if}} />
+        </td>
+        <td colspan="2" class="line-item-invoicee-td">
+            <div class="line-item-invoicee field chosen-select select">
+            {{if $$.settings.userIsAdmin}}
+                <label for="invoicee">{% endverbatim %}{% trans 'Invoicee' %}{% verbatim %}</label>
+                {{if is_invoiced}}
+                    {{each(groupIndex, group) invoicees}}
+                        {{each(index, obj) group.items}}
+                            {{if invoicee===obj.id}}<span class="value">${obj.name}</span>{{/if}}
+                        {{/each}}
+                    {{/each}}
+                    <div style="display: none;">
+                        <select name="invoicee">
+                            <option value="">{% endverbatim %}{% trans 'Invoicee' %}{% verbatim %}</option>
+                            {{each(groupIndex, group) invoicees}}
+                                <optgroup label="${group.name}">
+                                {{each(index, obj) group.items}}
+                                    <option value="${obj.id}" {{if invoicee==obj.id}}selected="selected"{{/if}}>${obj.name}</option>
+                                {{/each}}
+                                </optgroup>
+                            {{/each}}
+                        </select>
+                    </div>
+                {{else}}
+                    <select name="invoicee" {{if !service_level.has_invoicing}}style="display:none"{{/if}}>
+                    <option value="">{% endverbatim %}{% trans 'Invoicee' %}{% verbatim %}</option>
+                    {{each(groupIndex, group) invoicees}}
+                        <optgroup label="${group.name}">
+                        {{each(index, obj) group.items}}
+                            <option value="${obj.id}" {{if invoicee==obj.id}}selected="selected"{{/if}}>${obj.name}</option>
+                        {{/each}}
+                        </optgroup>
+                    {{/each}}
+                    </select>
+                {{/if}}
+            {{/if}}
+            </div>
+        </td>
+        <td colspan="3"></td>
+    </tr>
+{% endverbatim %}
+</script>
+
+<script id="template-line-item-main" type="text/x-jquery-tmpl">
+{% verbatim %}
+    <tr class="line-item line-item-expense-main">
+        {{if !is_expense}}
+        <td class="line-item-description">
+            <div class="description field">
+                <label>{% endverbatim %}{% trans 'Description' %}{% verbatim %}</label>
+                <input type="text" placeholder="{% endverbatim %}{% trans 'Description' %}{% verbatim %}" name="description" value="${description}">
+            </div>
+        </td>
+        {{/if}}
+        <td class="line-item-category">
+            <div class="category field select">
+                <label for="lineitems-${cOrder}-account">{% endverbatim %}{% trans 'Category *' %}{% verbatim %}</label>
+                <select name="account">
+                    <option value="">{% endverbatim %}{% trans 'Category' %}{% verbatim %}</option>
+                    {{each(groupIndex, group) categories}}
+                        <optgroup label="${group.name}">
+                        {{each(index, value) group.items}}
+                            <option value="${value.id}" {{if account==value.id}}selected="selected"{{/if}}>${value.title}</option>
+                        {{/each}}
+                        </optgroup>
+                    {{/each}}
+                </select>
+            </div>
+            <div class="error line-item-error-message"></div>
+        </td>
+        {{if is_expense}}
+        <td class="line-item-description">
+            <div class="field">
+                <label>{% endverbatim %}{% trans 'Description' %}{% verbatim %}</label>
+                <input class="description" type="text" placeholder="{% endverbatim %}{% trans 'Description' %}{% verbatim %}" name="description" value="${description}">
+            </div>
+       </td>
+       {{/if}}
+        <td class="line-item-quantity">
+            <div class="quantity field">
+                <label>{% endverbatim %}{% trans 'Quantity' %}{% verbatim %}</label>
+                <input class="quantity" type="text" placeholder="{% endverbatim %}{% trans 'Qty' %}{% verbatim %}" name="charge_units" value="{{if charge_units != 0}}${charge_units}{{/if}}">
+            </div>
+        </td>
+        <td class="line-item-amount">
+            <div class="amount field currency">
+                <label>{% endverbatim %}{% trans 'Amount *' %}{% verbatim %}</label>
+                {{if is_invoiced}}
+                    <span class="value">$${amount}</span>
+                    <input class="line-amount" type="text" placeholder="Amount" name="currency[lineAmount]" value="${amount}" data-target="lineAmount-${cid}" style="display: none;" />
+                {{else}}
+                    <input class="line-amount" type="text" placeholder="Amount" name="currency[lineAmount]" value="${amount}" data-target="lineAmount-${cid}" />
+                {{/if}}
+                <input id="lineAmount-${cid}" name="amount" value="${amount}" class="lineitems-amount" style="display:none">
+            </div>
+            <div class="error line-item-error-message"></div>
+        </td>
+        <td class="line-item-actions" colspan="2">
+            {{if !is_invoiced}}
+            <a class="line-item-delete icon icon-delete" data-toggle="tooltip" title="Delete line item" data-icon="&#10006;"></a>
+            {{/if}}
+        </td>
+        {{if is_expense}}
+        <td class="line-item-actions"></td>
+        {{/if}}\
+    </tr>
+{% endverbatim %}
+</script>
+
+<script id="template-line-item-invoice-save" type="text/x-jquery-tmpl">
+    <!-- ID -->
+    <input type="hidden" name="lineitems-${cOrder}-id" value="${id}" />
+    <!-- DESCRIPTION -->
+    <input type="hidden" name="lineitems-${cOrder}-description" value="${description}" />
+    <!-- CATEGORY -->
+    <input type="hidden" name="lineitems-${cOrder}-account" value="${account}" />
+    <!-- QUANTITY -->
+    <input type="hidden" name="lineitems-${cOrder}-charge_units" value="{% verbatim %}{{if charge_units != 0}}${charge_units}{{/if}}{% endverbatim %}" />
+    <!-- AMOUNT -->
+    <input type="hidden" name="lineitems-${cOrder}-amount" value="${amount}" />
+    <!-- ASSOCIATION -->
+    <input type="hidden" name="lineitems-${cOrder}-tracked_object" value="${association.id}" />
+</script>
+
+<script id="template-line-item-invoice" type="text/x-jquery-tmpl">
+{% verbatim %}
+    <tr class="line-item line-item-invoice-main">
+        <td class="line-item-description">
+            <div class="description field">
+                <label>{% endverbatim %}{% trans 'Description' %}{% verbatim %}</label>
+                <input type="hidden" placeholder="{% endverbatim %}{% trans 'Description' %}{% verbatim %}" name="description" value="${description}">
+                <a href="${charge.source_url}">${charge.title}</a>
+                <span class="subtitle">${charge.subtitle}</span>
+            </div>
+        </td>
+        <td class="line-item-category">
+            <div class="category field select chosen-select">
+                <label for="account">{% endverbatim %}{% trans 'Category' %}{% verbatim %}</label>
+                <select name="account">
+                    <option value="">{% endverbatim %}{% trans 'Category' %}{% verbatim %}</option>
+                    {{each(groupIndex, group) categories}}
+                        <optgroup label="${group.name}">
+                        {{each(index, value) group.items}}
+                            <option value="${value.id}" {{if account==value.id}}selected="selected"{{/if}}>${value.title}</option>
+                        {{/each}}
+                        </optgroup>
+                    {{/each}}
+                </select>
+            </div>
+        </td>
+        <td class="line-item-quantity">
+            <div class="quantity field">
+                <label>{% endverbatim %}{% trans 'Quantity' %}{% verbatim %}</label>
+                <input type="hidden" placeholder="{% endverbatim %}{% trans 'Qty' %}{% verbatim %}" name="charge_units" value="${charge_units}">
+                ${charge_units}
+            </div>
+        </td>
+        <td class="line-item-amount">
+            <div class="amount field currency">
+                <label>{% endverbatim %}{% trans 'Amount' %}{% verbatim %}</label>
+                {{if charge_type == 'U'}}
+                <input class="line-amount" type="text" placeholder="Amount" name="currency[lineAmount]" value="${amount}" data-target="lineAmount-${cid}" />
+                <input id="lineAmount-${cid}" name="amount" value="${amount}" class="lineitems-amount" style="display:none">
+                {{else}}
+                <input type="hidden" id="lineAmount-${cid}" name="currency[lineAmount]" value="${amount}" class="lineitems-amount" style="display:none">
+                ${amount}
+                {{/if}}
+            </div>
+        </td>
+        <td class="line-item-actions">
+            <a class="line-item-delete icon icon-delete" data-icon="&#10006;"></a>
+        </td>
+        <td class="line-item-actions">
+            <input type="hidden" name="lineitems-${cOrder}-tracked_object" value="${association.id}">
+        </td>
+    </tr>
+{% endverbatim %}
+</script>
+
+<script id="expenseAmountErrorTemplate" type="text/x-jquery-tmpl">
+{% verbatim %}
+    <span title="{% endverbatim %}{% trans 'The line items for this expense do not sum to the total expense amount.' %}{% verbatim %}" class="error">
+        <span class="expense-help-text">{% endverbatim %}{% trans 'Amounts do not match.' %}{% verbatim %}</span>
+    </span>
+{% endverbatim %}
+</script>

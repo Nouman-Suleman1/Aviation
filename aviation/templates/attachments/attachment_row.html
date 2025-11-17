@@ -1,0 +1,14 @@
+{% load find_thumb is_image %}
+
+<!--<script type="text/javascript" src="{{ STATIC_URL }}js/vendor/jquery-1.7.min.js"></script>-->
+{% find_thumb attachment 'attachment_file' as thumb %}
+{% find_preview attachment 'attachment_file' as preview %}
+
+<li class="receipt {% preview_img  thumb %}">
+    <a id='attachment'
+      data-attachment-thumb="{{ thumb }}"
+      data-attachment-preview="{{ preview.url }}"
+	    {% is_an_image thumb preview.url %}>
+	  {{ attachment.filename|truncatechars:22 }}
+    </a>
+</li>

@@ -1,0 +1,109 @@
+{% load i18n set_tag row_tags awarnys_tags find_thumb is_image%}
+
+
+<section class="line-items">
+    <header>
+        <h2>{% trans "Line Items" %}</h2>
+    </header>
+
+    {% if lineitems %}
+        <div class="line-items content-wrapper">
+            <table class="line-items">
+                <thead>
+                    <tr>
+                        <td class="description">{% trans 'Item' %}</td>
+                        <td class="category">{% trans 'Category' %}</td>
+                        <td class="quantity">{% trans 'Quantity' %}</td>
+                        <td class="attachments">{% trans 'Attachments' %}</td>
+                        <td class="amount">{% trans 'Charge' %}</td>
+                    </tr>
+                </thead>
+                {% for lineitem in lineitems %}
+                {% ifchanged lineitem.tracked_object %}
+                <tbody>
+                    <tr>
+                    <th class="tracked-item-heading trip" colspan="5">
+                        <div class="th">
+                        {% if not lineitem.tracked_object %}
+                            No Association
+                        {% else %}
+                            {% with tracked_info=lineitem.tracked_object|info %}
+                                <a href="{{ tracked_info.detail_url }}">
+                                    {{ tracked_info }}
+                                </a>
+                            {% endwith %}
+                        {% endif %}
+                        </div>
+                    </th>
+                    </tr>
+                </tbody>
+                {% endifchanged %}
+                <tr>
+                    {% set as render_value %}
+                    {% if errors %}
+                        <span class="invalid">{{ value }}</span>
+                    {% else %}
+                        {{ value }}
+                    {% endif %}
+                    {% endset %}
+                    <td class="description">
+                    {% if not lineitem.charge %}
+                    {% with value=lineitem.description errors=lineitem.errors.description %}
+                        {{ render_value }}
+                    {% endwith %}
+                    {% else %}
+                        <a href="{{ lineitem.charge.source_url }}">{{ lineitem.charge.title }}</a>
+                        {% if lineitem.charge.subtitle %}
+                        <span class="subtitle">{{ lineitem.charge.subtitle }}</span>
+                        {% endif %}
+                    {% endif %}
+                    </td>
+                    <td class="category">
+                    {% with value=lineitem.account.full_title|default:_('&lt;unknown&gt;') errors=lineitem.errors.account %}
+                        {{ render_value }}
+                    {% endwith %}
+                        <span class="error-text"></span>
+                        {% for err in field.errors %}
+                            <span class="error-text">{{ err }}</span>
+                        {% endfor %}
+                    </td>
+                    <td class="quantity">
+                    {% if lineitem.charge_units != None %}
+                        {% with value=lineitem.charge_units|floatformat:"-2" errors=lineitem.errors.charge_units %}{{ render_value }}{% endwith %}
+                    {% endif %}
+                    </td>
+                    <td class="attachments">
+                        <ul>
+                        {% for attachment in lineitem.attachments.all %}                            
+                            {% find_thumb attachment 'attachment_file' as thumb %}
+                            <li class="receipt{% if thumb %} preview{% endif %}">
+                                <a data-attachment-thumb="{% if thumb %}{{ thumb }}{% endif %}" {% if not thumb %}target="_blank"{% endif %}
+                                    {% is_an_image thumb preview.url %}>    
+                                    {{ attachment }}
+                                </a>
+                            </li>   
+                            {% empty %}
+                            <li>&nbsp;</li>
+                        {% endfor %}
+                        </ul>
+                    </td>
+                    <td class="amount">
+                    {% render as value %}${{ lineitem.amount|currency|default:"0.00" }}{% endrender %}
+                    {% with errors=lineitem.errors.amount %}
+                        {{ render_value }}
+                    {% endwith %}
+                        <span class="error-text"></span>
+                        {% for err in field.errors %}
+                            <span class="error-text">{{ err }}</span>
+                        {% endfor %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+    {% else %}
+        <p class="content-wrapper">
+            {% trans "There are no line items for this invoice." %}
+        </p>
+    {% endif %}
+</section>

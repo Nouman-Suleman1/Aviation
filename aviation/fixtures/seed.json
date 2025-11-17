@@ -1,0 +1,649 @@
+[
+  {
+    "model": "track.categorygroup",
+    "pk": 1,
+    "fields": {
+      "name": "Primary"
+    }
+  },
+  {
+    "model": "track.categorygroup",
+    "pk": 2,
+    "fields": {
+      "name": "Hapyn"
+    }
+  },
+  {
+    "model": "track.categorygroup",
+    "pk": 3,
+    "fields": {
+      "name": "Aviation + Property"
+    }
+  },
+  {
+    "model": "track.category",
+    "pk": 1,
+    "fields": {
+      "date_purchased": false,
+      "purchase_price": false,
+      "date_sold": false,
+      "sale_price": false,
+      "location": false,
+      "start_date": false,
+      "end_date": false,
+      "start_location": false,
+      "end_location": false,
+      "distance": false,
+      "engine_hours": false,
+      "description": true,
+      "tail_number": false,
+      "serial_number": false,
+      "pilots": false,
+      "passengers": false,
+      "non_client_passengers": false,
+      "make": false,
+      "model": false,
+      "carrying_capacity": false,
+      "fuel_capacity": false,
+      "rate": false,
+      "fuel_burned": false,
+      "rank": false,
+      "tracked_slug": false,
+      "name": "Trip",
+      "slug": "trip",
+      "top_category": true
+    }
+  },
+  {
+    "model": "track.category",
+    "pk": 2,
+    "fields": {
+      "date_purchased": false,
+      "purchase_price": false,
+      "date_sold": false,
+      "sale_price": false,
+      "location": false,
+      "start_date": true,
+      "end_date": true,
+      "start_location": true,
+      "end_location": true,
+      "distance": true,
+      "engine_hours": true,
+      "description": true,
+      "tail_number": false,
+      "serial_number": false,
+      "pilots": true,
+      "passengers": true,
+      "non_client_passengers": true,
+      "make": false,
+      "model": false,
+      "carrying_capacity": false,
+      "fuel_capacity": false,
+      "rate": true,
+      "fuel_burned": true,
+      "rank": true,
+      "tracked_slug": false,
+      "name": "Leg",
+      "slug": "leg",
+      "top_category": false
+    }
+  },
+  {
+    "model": "track.category",
+    "pk": 3,
+    "fields": {
+      "date_purchased": true,
+      "purchase_price": true,
+      "date_sold": true,
+      "sale_price": true,
+      "location": true,
+      "start_date": false,
+      "end_date": false,
+      "start_location": false,
+      "end_location": false,
+      "distance": true,
+      "engine_hours": true,
+      "description": true,
+      "tail_number": true,
+      "serial_number": true,
+      "pilots": false,
+      "passengers": false,
+      "non_client_passengers": false,
+      "make": true,
+      "model": true,
+      "carrying_capacity": true,
+      "fuel_capacity": true,
+      "rate": true,
+      "fuel_burned": false,
+      "rank": false,
+      "tracked_slug": false,
+      "name": "Aircraft",
+      "slug": "aircraft",
+      "top_category": true
+    }
+  },
+  {
+    "model": "track.category",
+    "pk": 4,
+    "fields": {
+      "date_purchased": false,
+      "purchase_price": false,
+      "date_sold": false,
+      "sale_price": false,
+      "location": false,
+      "start_date": false,
+      "end_date": false,
+      "start_location": false,
+      "end_location": false,
+      "distance": false,
+      "engine_hours": false,
+      "description": true,
+      "tail_number": false,
+      "serial_number": false,
+      "pilots": false,
+      "passengers": false,
+      "non_client_passengers": false,
+      "make": false,
+      "model": false,
+      "carrying_capacity": false,
+      "fuel_capacity": false,
+      "rate": false,
+      "fuel_burned": false,
+      "rank": false,
+      "tracked_slug": false,
+      "name": "Discussion",
+      "slug": "discussion",
+      "top_category": true
+    }
+  },
+  {
+    "model": "track.category",
+    "pk": 7,
+    "fields": {
+      "date_purchased": false,
+      "purchase_price": false,
+      "date_sold": false,
+      "sale_price": false,
+      "location": false,
+      "start_date": false,
+      "end_date": false,
+      "start_location": false,
+      "end_location": false,
+      "distance": false,
+      "engine_hours": false,
+      "description": true,
+      "tail_number": false,
+      "serial_number": false,
+      "pilots": false,
+      "passengers": false,
+      "non_client_passengers": false,
+      "make": false,
+      "model": false,
+      "carrying_capacity": false,
+      "fuel_capacity": false,
+      "rate": false,
+      "fuel_burned": false,
+      "rank": false,
+      "tracked_slug": false,
+      "name": "Lease",
+      "slug": "lease",
+      "top_category": true
+    }
+  },
+  {
+    "model": "track.category",
+    "pk": 8,
+    "fields": {
+      "date_purchased": false,
+      "purchase_price": false,
+      "date_sold": false,
+      "sale_price": false,
+      "location": false,
+      "start_date": false,
+      "end_date": false,
+      "start_location": false,
+      "end_location": false,
+      "distance": false,
+      "engine_hours": false,
+      "description": true,
+      "tail_number": false,
+      "serial_number": false,
+      "pilots": false,
+      "passengers": false,
+      "non_client_passengers": false,
+      "make": false,
+      "model": false,
+      "carrying_capacity": false,
+      "fuel_capacity": false,
+      "rate": false,
+      "fuel_burned": false,
+      "rank": false,
+      "tracked_slug": false,
+      "name": "Commercial Property",
+      "slug": "commercial-property",
+      "top_category": true
+    }
+  },
+  {
+    "model": "track.category",
+    "pk": 9,
+    "fields": {
+      "date_purchased": false,
+      "purchase_price": false,
+      "date_sold": false,
+      "sale_price": false,
+      "location": false,
+      "start_date": false,
+      "end_date": false,
+      "start_location": false,
+      "end_location": false,
+      "distance": false,
+      "engine_hours": false,
+      "description": true,
+      "tail_number": false,
+      "serial_number": false,
+      "pilots": false,
+      "passengers": false,
+      "non_client_passengers": false,
+      "make": false,
+      "model": false,
+      "carrying_capacity": false,
+      "fuel_capacity": false,
+      "rate": false,
+      "fuel_burned": false,
+      "rank": false,
+      "tracked_slug": false,
+      "name": "Condominium",
+      "slug": "condominium",
+      "top_category": true
+    }
+  },
+  {
+    "model": "track.category",
+    "pk": 10,
+    "fields": {
+      "date_purchased": false,
+      "purchase_price": false,
+      "date_sold": false,
+      "sale_price": false,
+      "location": false,
+      "start_date": false,
+      "end_date": false,
+      "start_location": false,
+      "end_location": false,
+      "distance": false,
+      "engine_hours": false,
+      "description": true,
+      "tail_number": false,
+      "serial_number": false,
+      "pilots": false,
+      "passengers": false,
+      "non_client_passengers": false,
+      "make": false,
+      "model": false,
+      "carrying_capacity": false,
+      "fuel_capacity": false,
+      "rate": false,
+      "fuel_burned": false,
+      "rank": false,
+      "tracked_slug": false,
+      "name": "Generic Asset",
+      "slug": "generic-asset",
+      "top_category": true
+    }
+  },
+  {
+    "model": "track.category",
+    "pk": 11,
+    "fields": {
+      "date_purchased": false,
+      "purchase_price": false,
+      "date_sold": false,
+      "sale_price": false,
+      "location": false,
+      "start_date": false,
+      "end_date": false,
+      "start_location": false,
+      "end_location": false,
+      "distance": false,
+      "engine_hours": false,
+      "description": true,
+      "tail_number": false,
+      "serial_number": false,
+      "pilots": false,
+      "passengers": false,
+      "non_client_passengers": false,
+      "make": false,
+      "model": false,
+      "carrying_capacity": false,
+      "fuel_capacity": false,
+      "rate": false,
+      "fuel_burned": false,
+      "rank": false,
+      "tracked_slug": false,
+      "name": "Real Estate",
+      "slug": "real-estate",
+      "top_category": true
+    }
+  },
+  {
+    "model": "track.category",
+    "pk": 12,
+    "fields": {
+      "date_purchased": false,
+      "purchase_price": false,
+      "date_sold": false,
+      "sale_price": false,
+      "location": false,
+      "start_date": false,
+      "end_date": false,
+      "start_location": false,
+      "end_location": false,
+      "distance": false,
+      "engine_hours": false,
+      "description": true,
+      "tail_number": false,
+      "serial_number": false,
+      "pilots": false,
+      "passengers": false,
+      "non_client_passengers": false,
+      "make": false,
+      "model": false,
+      "carrying_capacity": false,
+      "fuel_capacity": false,
+      "rate": false,
+      "fuel_burned": false,
+      "rank": false,
+      "tracked_slug": false,
+      "name": "House",
+      "slug": "house",
+      "top_category": true
+    }
+  },
+  {
+    "model": "track.category",
+    "pk": 13,
+    "fields": {
+      "date_purchased": false,
+      "purchase_price": false,
+      "date_sold": false,
+      "sale_price": false,
+      "location": false,
+      "start_date": false,
+      "end_date": false,
+      "start_location": false,
+      "end_location": false,
+      "distance": false,
+      "engine_hours": false,
+      "description": true,
+      "tail_number": false,
+      "serial_number": false,
+      "pilots": false,
+      "passengers": false,
+      "non_client_passengers": false,
+      "make": false,
+      "model": false,
+      "carrying_capacity": false,
+      "fuel_capacity": false,
+      "rate": false,
+      "fuel_burned": false,
+      "rank": false,
+      "tracked_slug": false,
+      "name": "Rental",
+      "slug": "rental",
+      "top_category": true
+    }
+  },
+  {
+    "model": "track.category",
+    "pk": 14,
+    "fields": {
+      "date_purchased": false,
+      "purchase_price": false,
+      "date_sold": false,
+      "sale_price": false,
+      "location": false,
+      "start_date": false,
+      "end_date": false,
+      "start_location": false,
+      "end_location": false,
+      "distance": false,
+      "engine_hours": false,
+      "description": true,
+      "tail_number": false,
+      "serial_number": false,
+      "pilots": false,
+      "passengers": false,
+      "non_client_passengers": false,
+      "make": false,
+      "model": false,
+      "carrying_capacity": false,
+      "fuel_capacity": false,
+      "rate": false,
+      "fuel_burned": false,
+      "rank": false,
+      "tracked_slug": false,
+      "name": "Organization",
+      "slug": "organization",
+      "top_category": true
+    }
+  },
+  {
+    "model": "track.category",
+    "pk": 15,
+    "fields": {
+      "date_purchased": false,
+      "purchase_price": false,
+      "date_sold": false,
+      "sale_price": false,
+      "location": false,
+      "start_date": false,
+      "end_date": false,
+      "start_location": false,
+      "end_location": false,
+      "distance": false,
+      "engine_hours": false,
+      "description": true,
+      "tail_number": false,
+      "serial_number": false,
+      "pilots": false,
+      "passengers": false,
+      "non_client_passengers": false,
+      "make": false,
+      "model": false,
+      "carrying_capacity": false,
+      "fuel_capacity": false,
+      "rate": false,
+      "fuel_burned": false,
+      "rank": false,
+      "tracked_slug": false,
+      "name": "Happening",
+      "slug": "happening",
+      "top_category": true
+    }
+  },
+  {
+    "model": "track.category",
+    "pk": 16,
+    "fields": {
+      "date_purchased": false,
+      "purchase_price": false,
+      "date_sold": false,
+      "sale_price": false,
+      "location": false,
+      "start_date": false,
+      "end_date": false,
+      "start_location": false,
+      "end_location": false,
+      "distance": false,
+      "engine_hours": false,
+      "description": true,
+      "tail_number": false,
+      "serial_number": false,
+      "pilots": false,
+      "passengers": false,
+      "non_client_passengers": false,
+      "make": false,
+      "model": false,
+      "carrying_capacity": false,
+      "fuel_capacity": false,
+      "rate": false,
+      "fuel_burned": false,
+      "rank": false,
+      "tracked_slug": false,
+      "name": "Overhead",
+      "slug": "overhead",
+      "top_category": true
+    }
+  },
+  {
+    "model": "services.servicelevel",
+    "pk": 1,
+    "fields": {
+      "name": "Corporate",
+      "active": true,
+      "invoicing": 1,
+      "multiple_companies": 1,
+      "vertical_id": 1
+    }
+  },
+  {
+    "model": "services.servicelevel",
+    "pk": 2,
+    "fields": {
+      "name": "Private",
+      "active": true,
+      "invoicing": 1,
+      "multiple_companies": 0,
+      "vertical_id": 1
+    }
+  },
+  {
+    "model": "track.category_assets",
+    "pk": 1,
+    "fields": {
+      "from_category_id": 1,
+      "to_category_id": 3
+    }
+  },
+  {
+    "model": "track.category_assets",
+    "pk": 2,
+    "fields": {
+      "from_category_id": 2,
+      "to_category_id": 3
+    }
+  },
+  {
+    "model": "track.categorygroup_categories",
+    "pk": 1,
+    "fields": {
+      "categorygroup_id": 1,
+      "category_id": 1
+    }
+  },
+  {
+    "model": "track.categorygroup_categories",
+    "pk": 2,
+    "fields": {
+      "categorygroup_id": 1,
+      "category_id": 3
+    }
+  },
+  {
+    "model": "track.categorygroup_categories",
+    "pk": 3,
+    "fields": {
+      "categorygroup_id": 2,
+      "category_id": 4
+    }
+  },
+  {
+    "model": "track.categorygroup_categories",
+    "pk": 6,
+    "fields": {
+      "categorygroup_id": 3,
+      "category_id": 7
+    }
+  },
+  {
+    "model": "track.categorygroup_categories",
+    "pk": 7,
+    "fields": {
+      "categorygroup_id": 3,
+      "category_id": 8
+    }
+  },
+  {
+    "model": "track.categorygroup_categories",
+    "pk": 8,
+    "fields": {
+      "categorygroup_id": 3,
+      "category_id": 9
+    }
+  },
+  {
+    "model": "track.categorygroup_categories",
+    "pk": 9,
+    "fields": {
+      "categorygroup_id": 3,
+      "category_id": 10
+    }
+  },
+  {
+    "model": "track.categorygroup_categories",
+    "pk": 10,
+    "fields": {
+      "categorygroup_id": 3,
+      "category_id": 11
+    }
+  },
+  {
+    "model": "track.categorygroup_categories",
+    "pk": 11,
+    "fields": {
+      "categorygroup_id": 3,
+      "category_id": 12
+    }
+  },
+  {
+    "model": "track.categorygroup_categories",
+    "pk": 12,
+    "fields": {
+      "categorygroup_id": 3,
+      "category_id": 2
+    }
+  },
+  {
+    "model": "track.categorygroup_categories",
+    "pk": 13,
+    "fields": {
+      "categorygroup_id": 3,
+      "category_id": 13
+    }
+  },
+  {
+    "model": "track.categorygroup_categories",
+    "pk": 14,
+    "fields": {
+      "categorygroup_id": 3,
+      "category_id": 3
+    }
+  },
+  {
+    "model": "track.categorygroup_categories",
+    "pk": 15,
+    "fields": {
+      "categorygroup_id": 3,
+      "category_id": 1
+    }
+  },
+  {
+    "model": "track.categorygroup_categories",
+    "pk": 16,
+    "fields": {
+      "categorygroup_id": 2,
+      "category_id": 15
+    }
+  }
+]

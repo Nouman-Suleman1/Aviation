@@ -1,0 +1,88 @@
+{% extends 'manage/base.html' %}
+{% load i18n %}
+
+{% block head_title %}{% trans 'Manage People' %}{% endblock %}
+{% block awarnys_class %}manage people-index{% endblock %}
+
+{% block content %}
+    <section id="people-index" class="view index panel" data-awarnys-class="people-index manage">
+        <header>
+            <nav class="actions manage-actions">
+                <form id="search-filter-form" class="search people">
+                    <select id="people-filter" name="id_is_active" class="chosen-no-search persist-state">
+                        <option value="show_active">{% trans "Show Active" %}</option>
+                        <option value="show_inactive">{% trans "Show Inactive" %}</option>
+                    </select>
+                    <a id="person-add" href="{% url 'client-profile-add' %}" class="new-person button big">{% trans "Add" %}</a>
+                </form>
+            </nav>
+            <h1>{% trans 'Manage People' %}</h1>
+        </header>
+        <div class="content">
+            <section id="current-user" data-section="current-user">
+                <h3 class="headline">{% trans 'My Profile' %}</h3>
+                <div class="content-wrapper">
+                    <ul class="user-accounts">
+                        {% with user=profile %}
+                            {% include "people/includes/profile_row.html" %}
+                        {% endwith %}
+                    </ul>
+                </div>
+            </section>
+            <section id="administrators" data-section="administrators" {% if not admins %}style="display:none"{% endif %}>
+                <h3 class="headline">{% trans 'Administrators' %}</h3>
+                <div class="content-wrapper">
+                    <ul class="user-accounts">
+                        {% for user in admins %}
+                            {% if user != profile %}
+                            {% include "people/includes/profile_row.html" %}
+                            {% endif %}
+                        {% endfor %}
+                    </ul>
+                </div>
+            </section>
+            <section id="pilots" data-section="user" {% if not users %}style="display:none"{% endif %}>
+                <h3 class="headline">{% trans 'Users' %}</h3>
+                <div class="content-wrapper">
+                    <ul class="user-accounts">
+                        {% for user in users %}
+                            {% if user != profile %}
+                            {% include "people/includes/profile_row.html" %}
+                            {% endif %}
+                        {% endfor %}
+                    </ul>
+                </div>
+            </section>
+        </div>
+
+    </section><!-- section.view -->
+{% endblock %}
+
+{% block extra_js %}
+    <iframe id="uploadFileIframe" name="uploadFileIframe"><html><body></body></html></iframe>
+    {% include "javascript/userRow.js.html" %}
+    <script type="text/javascript" src="{{ STATIC_URL }}js/apps/users/User.js"></script>
+    <script type="text/javascript" src="{{ STATIC_URL }}js/apps/users/UserForm.js"></script>
+    <script type="text/javascript" src="{{ STATIC_URL }}js/apps/users/UserModal.js"></script>
+    <script type="text/javascript">
+        $$.user = {
+            page: {},
+            modal: {
+                configs: {
+                    avatarEditUrl: "{% url 'client-profile-avatar-edit' %}",
+                    defaultAvatarUrl: '{{ STATIC_URL }}img/avatar.png'
+                },
+                instance: {}
+            },
+            form: new $$.UserFormAppView({
+                avatarEditUrl: "{% url 'client-profile-avatar-edit' %}",
+                defaultAvatarUrl: '{{ STATIC_URL }}img/avatar.png'
+            })
+        };
+
+        $(document).ready(function(){
+            $$.user.page = new $$.UserAppView();
+            $('.edit.js-edit').show();
+        });
+    </script>
+{% endblock %}

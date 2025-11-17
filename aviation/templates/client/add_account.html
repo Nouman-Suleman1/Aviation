@@ -1,0 +1,64 @@
+{% extends 'base_minimal.html' %}
+{% block awarnys_class %}dashboard{% endblock %}
+{% load i18n compress %}
+{% load service_levels %}
+
+{% block content %}
+<section id="sign-in" class="view">
+    <div class="admin-block">
+        {% include "client/awarnys-aviation-logo.html" %}
+        <h1>{% trans 'Add Account' %}</h1>
+
+        <form method="post" action="." class="js-form">{% csrf_token %}
+
+            <div class="field js-company-name {% if form.name.errors %}error{% endif %}">
+                {{ form.name }}
+                {{ form.name.errors }}
+            </div>
+
+            <div class="field js-slug {% if form.slug.errors %}error{% endif %}">
+                {{ form.slug }}
+                {{ form.slug.errors }}
+            </div>
+
+            <div class="field js-service-field">
+                {{ form.service_level }}
+            </div>
+
+            <div class="field">
+                {{ form.logo.label_tag }}
+                {{ form.logo }}
+            </div>
+
+            <div class="footer">
+                <input type="submit" name="" value="{% trans 'Add Account' %}" class="button">
+            </div>
+        </form>
+        <footer>
+            <nav>
+                <a href="http://awarnys.com">{% trans 'Learn more about Awarnys' %}</a>
+            </nav>
+        </footer>
+    </div>
+</section>
+
+
+{% endblock %}
+
+{% block extra_js %}
+{% get_service_levels as levels %}
+{% include 'javascript/service-levels.js.html' %}
+<script type="text/javascript" src="{{ STATIC_URL }}js/plugins/jquery.cookie.js"></script>
+<script type="text/javascript" src="{{ STATIC_URL }}js/apps/auth/new-account.js"></script>
+<script type="text/javascript">
+    $$.page = {
+        service_levels: {{ levels|safe }},
+        registerUrl: '{% url 'api-register-client' %}'
+    };
+
+    $(document).ready(function(){
+        $$.page.view = new $$.serviceLevels({})
+    });
+</script>
+
+{% endblock %}

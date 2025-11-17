@@ -1,0 +1,122 @@
+{% extends 'manage/base.html' %}
+{% load i18n %}
+{% load get_service_accounts_for_account from service_account %}
+{% load company_accounts %}
+
+{% block head_title %}{% trans 'Manage Companies' %}{% endblock %}
+{% block awarnys_class %}manage company-index{% endblock %}
+
+{% block content %}
+    <section id="company-index" class="view index panel" data-awarnys-class="company-index manage">
+        <header>
+            <nav class="actions">
+                {# if request.awarnys_service_level.multiple_companies_allowed #}
+                <form id="search-filter-form" class="search companies">
+                    <select id="company-filter" name="id_is_active" class="persist-state">
+                        <option value="show_active">{% trans "Show Active" %}</option>
+                        <option value="show_inactive">{% trans "Show Inactive" %}</option>
+                    </select>
+                    <a id="company-add" href="{% url 'companies-add-company' %}" class="new-company button big">{% trans "Add" %}</a>
+                </form>
+                {# endif #}
+            </nav>
+            <h1>{% if request.awarnys_service_level.multiple_companies_allowed %}{% trans 'Manage Companies' %}{% else %}{% trans 'Manage Company' %}{% endif %}</h1>
+        </header>
+        {% if error_message %}
+            <div id="warning-modal">
+                {% include "companies/includes/warning.html" with error_message=error_message header_message="Can not Delete this company" %}
+            </div>
+        {% endif %}
+        {% if not companies %}
+                    <div class="messaging">
+                        <p>You have not yet added any companies.</p>
+                    </div>
+        {% endif %}
+        <div class="table-wrapper">
+            <table id="company-list-table" {% if not companies %}style="display: none;"{% endif %}>
+                <thead>
+                    <tr class="tbody-thead">
+                        <td>Name</td>
+                    {# if request.awarnys_service_level.has_invoicing #}
+                        <td>Payment Info</td>
+                        <td>Billing Info</td>
+                    {# endif #}
+                        <td>Accounts</td>
+                    </tr>
+                </thead>
+                <tbody>
+                {% if companies %}
+                {% for company in companies %}
+                    <tr id="company-nav-{{ company.pk }}" class="{% if not company.active %}inactive{% else %}active{% endif %} js-company" data-href="{% url 'companies-edit-company' company.pk %}">
+                        <td>
+                            <a href="{{ company.get_absolute_url }}">{{ company.name }}</a>
+                            {% if not company.active %}<span class="inactive">Inactive</span>{% endif %}
+                        </td>
+
+                    {# if request.awarnys_service_level.has_invoicing #}
+                        <td>
+                            <p>
+                            {% for billing in company.billing.all %}
+                                {{ billing.remittance_email }}<br />
+                                {{ billing.remittance_address }}<br />
+                            {% endfor %}
+                            </p>
+                        </td>
+                        <td>
+                            <p>
+                            {% for billing in company.billing.all %}
+                                {{ billing.name }}<br />
+                                {{ billing.billing_email }}<br />
+                                {{ billing.billing_address }}<br />
+                            {% endfor %}
+                            </p>
+                        </td>
+                    {# endif #}
+                        <td>
+                            <p>
+                                <ul>
+                                {% get_displayable_accounts_for_company company as company_accounts %}
+                                {% for account in company_accounts %}
+                                    <li {% if not account.active %}class="inactive"{% endif %}>{{ account }} {% if not account.active %}(Inactive){% endif %}
+                                    {# if request.awarnys_service_level.has_invoicing #}
+                                        {% get_service_accounts_for_account account as service_accounts %}
+                                        {% if service_accounts %}
+                                            ({% for svc in service_accounts %}{{svc.financial_account_number}}{% if not forloop.last %}, {% endif %}{% endfor %})
+                                        {% endif %}
+                                    {# endif #}
+                                    </li>
+                                {% endfor %}
+                                </ul>
+                            </p>
+                        </td>
+                    </tr>
+                {% endfor %}
+                {% endif %}
+                </tbody>
+            </table>
+        </div>
+
+    </section><!-- section.view -->
+{% endblock %}
+
+{% block extra_js %}
+    <script type="text/javascript" src="{{ STATIC_URL }}js/apps/Company.js"></script>
+    {% include "javascript/companyRow.js.html" %}
+    {% include "javascript/accountForm.js.html" %}
+    <script type="text/javascript">
+        $$.companies = {
+            page: {},
+            modal: {
+                configs: {},
+                instance: {}
+            }
+        };
+
+        $(document).ready(function(){
+            $$.companies.page = new $$.CompanyAppView();
+        });
+    </script>
+{% if can_admin %}
+
+{% endif %}
+{% endblock %}

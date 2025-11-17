@@ -1,0 +1,38 @@
+#id_location { display: none; }
+#trips-index-table{
+	.start-date {
+		width:$c16*3;
+	}
+	.title {
+		width:$c16*10;
+	}
+	.aircraft {
+		width:$c16*4;
+		text-align:right;
+	}
+	.icon {
+		padding-left:11px;
+		span {
+			display:none;
+		}
+
+		&:before {
+			color:$red;
+		}
+	}
+	.collab-icon {
+		span {
+			display:none;
+		}
+		&:before {
+			color:$grey-l3;
+			@include font-size(21, 18);
+		}
+	}
+}
+
+#trip-index {
+    .table-wrapper {
+        position: relative;
+    }
+}

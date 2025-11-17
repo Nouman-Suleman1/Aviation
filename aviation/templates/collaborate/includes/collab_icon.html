@@ -1,0 +1,17 @@
+{% load i18n collaborate cache %}
+
+{% cache 86400 expense_is_collaborator object.pk profile.pk %}
+{% if collaborators_list %}
+    {% if object.collaborate_owner_id != profile.pk and profile.pk in collaborators_list %}
+    <span class="icon collaborate" data-icon="&#128101;" title="{% trans "You are an invited collaborator" %}">
+        <span class="label">{% trans "Collaborator" %}</span>
+    </span>
+    {% endif %}
+{% else %}
+    {% if object.collaborate_owner_id != profile.pk and profile|is_collaborator:object %}
+    <span class="icon collaborate" data-icon="&#128101;" title="{% trans "You are an invited collaborator" %}">
+    	<span class="label">{% trans "Collaborator" %}</span>
+    </span>
+    {% endif %}
+{% endif %}
+{% endcache %}

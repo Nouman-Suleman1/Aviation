@@ -1,0 +1,48 @@
+{% extends 'manage/base.html' %}
+{% block awarnys_class %}manage lessee-index{% endblock %}
+{% load i18n awarnys_tags %}
+
+{% block head_title %}{% trans 'Manage Lessees' %}{% endblock %}
+
+{% block content %}
+    <section id="lessee-list"  class="view index panel">
+      <header>
+        <nav class="actions">
+            <a id="lessee-add" href="{% url 'lessee-new' %}" class="js-new-lessee button big">{% trans "Add" %}</a>
+        </nav>
+        <h1>{% trans 'Manage Lessees' %}</h1>
+      </header>
+      <div class="table-wrapper">
+        <table>
+          <thead>
+              <tr class="tbody-thead">
+                  <td>Lessee</td>
+                  <td>Contact Info</td>
+              </tr>
+          </thead>
+          <tbody>
+            {% for lessee in object_list %}
+              <tr class="lessee-row js-pk-{{ lessee.pk }}" data-href="{% url 'lessee-edit' lessee.pk %}">
+                <td><p><a>{{ lessee }}</a></p></td>
+                <td>
+                  <p>
+                  {{ lessee.billing_email }}<br />
+                  {{ lessee.billing_address }}
+                  </p>
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </section>
+{% endblock %}
+
+
+{% block extra_js %}
+    {% include "javascript/lessee-row.js.html" %}
+    <script type="text/javascript" src="{{ STATIC_URL }}js/apps/Lessee.js"></script>
+    <script type="text/javascript">
+        new $$.LesseeAppView();
+    </script>
+{% endblock %}

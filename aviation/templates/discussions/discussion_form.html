@@ -1,0 +1,36 @@
+{% load i18n discussions %}
+
+<form id="comments-new-dialog" action="{% get_discussion_url form.instance.attached_to %}" method="post" accept-charset="utf-8" class="discussion-form clearfix">
+    {% csrf_token %}
+    <header>
+        <h1>{% trans "Add a comment" %}</h1>
+    </header>
+    <div class="content">
+        <div class="fieldset-comments-new fieldset">
+            {{ form.parent_id }}
+            <div class="field">
+                {{ form.comment.label_tag }}
+                <textarea id="{{ form.comment.auto_id }}"
+                    name="{{ form.comment.name }}" style="display:none"></textarea>
+                <textarea id="discussion-comment"
+                    placeholder="Enter a comment…"
+                    data-collapsible-target="comments-submit">{{ form.comment.value|default:"" }}</textarea>
+            </div>
+            <div id="comments-todo-field" class="field">
+                <label>
+                    <input id="todo-checkbox" type="checkbox">
+                    {% trans "Make this a to-do" %}
+                </label>
+                {% include "forms/input.html" with field=form.date_due extra_class="date" %}
+            </div>
+        </div>
+    </div>
+    <div class="footer">
+        <a class="cancel" href="#">{% trans 'Cancel' %}</a>
+        <button type="submit" class="button" id="comments-submit">
+            {% trans "Add comment" %}
+        </button>
+    </div>
+
+    <input type="hidden" name="context" class="comment-context" />
+</form>

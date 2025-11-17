@@ -1,0 +1,67 @@
+{% extends base_template %}
+
+{% block head_title %}Tour | {% endblock %}
+{% block body_class %} class="tour"{% endblock %}
+
+{% block content %}
+<section class="hero orange">
+    <div class="wrapper">
+        <article class="hero-blurb">
+            <h1>Discover Aviation&reg; by Awarnys&reg;</h1>
+            <p>Manage your aviation expense tracking, reporting, and invoicing in one secure and easy-to-use online service.</p>
+            <a href="{% url 'marketing-signup' %}" class="button">Sign up now for free!</a>
+        </article>
+    </div>
+</section>
+
+<section class="content">
+    <div class="wrapper">
+
+        <article class="block with-icon expenses">
+            <h2>Take Control Of Expenses</h2>
+            <p>Understand who’s spending what on fuel, hotels, maintenance, and more.</p>
+        </article>
+
+        <article class="block with-icon reporting">
+            <h2>Automate Trip Reporting</h2>
+            <p>Snap photos of receipts and enter expenses on the fly as reports assemble themselves.</p>
+        </article>
+
+        <article class="block with-icon trips">
+            <h2>Build Trips</h2>
+            <p>Create and share trip itineraries. Add legs, pilots, passengers, and more. Attach photos and documents along the way.</p>
+        </article>
+
+        <article class="block with-icon history">
+            <h2>Track History Over Time</h2>
+            <p>Create a running history of aircraft, trips, and expenses. Capture comprehensive data to make informed decisions.</p>
+        </article>
+
+        <article class="block with-icon audits">
+            <h2>Protect Yourself From IRS Audits</h2>
+            <p>Rest easy knowing records are complete and up-to-date with supporting docs and conversations all in one place.</p>
+        </article>
+
+        <article class="block with-icon organize">
+            <h2>Organize Everything</h2>
+            <p>Dial down noise to focus on what matters most. Assign to-dos, schedule deadlines, and make comments directly on trips and expenses.</p>
+        </article>
+
+        <article class="block with-icon accuracy">
+            <h2>Increase Accuracy &amp; Transparency</h2>
+            <p>See the big picture or drill down to the smallest details. Reduce errors with automated data.</p>
+        </article>
+
+        <article class="block with-icon invoice">
+            <h2>Invoice Immediately</h2>
+            <p>Invoice as soon as the wheels hit the ground on the last leg of your trip. Eliminate backlogs and business drags.</p>
+        </article>
+
+        <article class="block with-icon teams">
+            <h2>Sync Individuals &amp; Teams</h2>
+            <p>Foster a culture of ambient accountability to increase efficiency and profitability.</p>
+        </article>
+
+    </div>
+</section>
+{% endblock %}

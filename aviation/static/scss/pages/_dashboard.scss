@@ -1,0 +1,196 @@
+#dashboard {
+    min-height: 240px;
+
+    .nav {
+        float: left;
+        overflow:hidden;
+        width: $c16*3;
+
+        .nav-item {
+            font-family: 'ProximaNova';
+            @include font-size(14, 22);
+
+            a {
+                padding: 19px;
+                display: inline-block;
+                color: $blue;
+                text-transform: uppercase;
+            }
+
+            .nav-item-count {
+                float: right;
+                display: inline-block;
+                padding: 19px;
+            }
+        }
+
+        .nav-item:hover,
+        .nav-item.active {
+            cursor: pointer;
+            opacity: 0.7;
+            background-color: #e7e5e1;
+        }
+    }
+
+    .panes {
+        float: right;
+        min-height: 300px;
+        width: 81.1%;
+        box-shadow: -1px 0 5px 1px #eee;
+        border-left: 1px solid #eee;
+
+        table {
+            td {
+                padding: 8px 10px;
+                    &.receipt,
+                    &.no-receipt {
+                        padding-top: 0;
+                        width:2%;
+
+                        .label {
+                            display:none;
+                        }
+                    }
+            }
+            colgroup {
+                width: 100%;
+            }
+        }
+
+        .comments {
+            padding-bottom: 0;
+            
+            .comments-list {
+                margin-bottom: 0;
+            }
+
+        }
+
+        .pane {
+            .table-wrapper {
+                padding-top: 10px;
+            }
+
+            table: {
+                border-bottom: 0;
+            }
+
+            .instance {
+                background-color: rgb(242, 242, 242);
+                cursor: pointer;
+            }
+
+            .inactive {
+                opacity: 0.7;
+
+                .comment {
+                    cursor: default;
+                }
+            }
+
+            .invoice {
+                cursor: pointer;
+            }
+
+            table tbody tr:last-child td {
+                border: 0;
+            }
+        }
+    }
+
+    header {
+        overflow: visible;
+
+        h2 a {
+            color: $grey-l2;
+        }
+        .button {
+            position: absolute;
+            top: 10px;
+            right: 20px;
+        }
+        form {
+            width: 39%;
+            position: absolute;
+            top: 0;
+            right: 100px;
+            margin: 16px 0 0;
+            label {
+                margin-right: 5px;
+                display: block;
+                float: left;
+                margin-top: 4px;
+            }
+            button {
+                font-size: 11px;
+            }
+            select {
+                width: 50%;
+            }
+            .chosen-container {
+                padding-bottom: 4px;
+                padding-left: 7px;
+
+                .chosen-drop {
+                    width: 95.5%;
+                    top: 25px;
+                    margin-left: 7px;
+                }
+            }
+        }
+    }
+
+    .clearfix {
+        clear: both;
+    }
+
+    /* individual pane styles */
+
+    .invoices {
+
+    }
+
+    .bills {
+
+    }
+
+    .trips {
+
+    }
+
+    .review {
+
+        .js-nothing-to-see {
+            margin-top: 2em;
+        }
+        
+        h3 {
+            font-size: 16px;
+            margin-bottom: .5em;
+            font-family: "ProximaNova";
+
+            span {
+                color: $grey-l3;
+                font-size: 13px;
+            }
+        }
+
+        header form {
+            right: 35px;
+        }
+
+        table {
+
+            .action-icon {
+                float: left;
+                height: 15px;
+
+                .pictogram {
+                    position: relative;
+                    top: -19px;
+                    left: 3px;
+                }
+            }
+        }
+    }
+}

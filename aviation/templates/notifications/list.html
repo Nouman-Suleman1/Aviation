@@ -1,0 +1,27 @@
+{% extends "base_2cols.html" %}
+{% load i18n %}
+
+{% block content %}
+<h1>{% trans "Notifications" %}</h1>
+
+{% if notification_messages.unread %}
+<form action="" method="post">{% csrf_token %}
+	<p><button type="submit">{% trans "Mark all read" %}</button></p>
+</form>
+{% endif %}
+
+{% for message in notification_messages %}
+<p>
+	{% if not message.read %}<strong>{% endif %}
+	{% if message.url %}<a href="{{ message.get_absolute_url }}">{% endif %}
+	{{ message.text }}
+	{% if message.url %}</a>{% endif %}
+	{% if not message.url and not message.read %}
+		<small>(<a href="{{ message.get_absolute_url }}">{% trans "Mark as read " %}</a>)</small>
+	{% endif %}
+	{% if not message.read %}</strong>{% endif %}
+</p>
+{% empty %}
+<p><em>{% trans "You have no notification messages." %}</em></p>
+{% endfor %}
+{% endblock content %}

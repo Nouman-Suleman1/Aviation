@@ -1,0 +1,32 @@
+{% load i18n %}
+{% if user.active or can_admin %}
+<li id="user-{{ user.pk }}" class="user-account{% if not user.active %} inactive{% else %} active{% endif %}">
+    <div class="user-info {% if user == profile %}current-user{% endif %}">
+        {% include 'includes/avatar_48.html' with avatar=user.public.avatar %}
+        <div class="user-account-info">
+            <h3>{{ user.public.name }}</h3>
+            {% if user.public.email and user.id not in profile_claims and user != profile %}
+                <a href="mailto:{{ user.public.email }}" class="button small">Email</a>
+            {% endif %}
+            {% if user.id in profile_claims %}
+                <a href="{% url 'client-profile-edit' pk=user.pk %}" class="button small js-edit">{% trans "Resend Invite" %}</a>
+            {% endif %}
+            {% if user == profile %}
+                <a href="{% url 'client-self-profile-edit' %}" data-icon="&#9998;" class="edit js-edit" style='display: none;'>
+                </a>
+            {% elif can_admin %}
+                <a href="{% url 'client-profile-edit' pk=user.pk %}" data-icon="&#9998;" class="edit js-edit" style='display: none;'></a>
+            {% else %}
+                <a href="" data-id="{{ user.id }}" data-icon="&#128196;" class="edit js-read-only"></a>
+            {% endif %}
+            {% if not user.active %}
+                <span class="inactive badge">{% trans "Inactive" %}</span>
+            {% endif %}
+        </div>
+    </div>
+
+    {% if not can_admin %}
+        {% include 'people/includes/profile_read_only.html' %}
+    {% endif %}
+</li>
+{% endif %}

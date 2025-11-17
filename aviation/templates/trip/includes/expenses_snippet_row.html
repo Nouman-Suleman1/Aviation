@@ -1,0 +1,29 @@
+{% load i18n %}
+
+<tr class="flagged list-item" data-match="yes" data-url="{{ expense_info.detail_url }}">
+    <td class="date">
+        <a href="{{ expense_info.detail_url }}">
+            {% if lineitem.date %}
+                {{ lineitem.date|date:"SHORT_DATE_FORMAT" }}
+            {% else %}
+                {{ lineitem.transaction.date_transacted|date:"SHORT_DATE_FORMAT" }}
+            {% endif %}
+        </a>
+    </td>
+    <td class="payee-description">
+        <a href="{{ expense_info.detail_url }}">
+	    <span class="payee">{{ expense_info.payee }}</span>
+	    <span class="description">
+	        {{ lineitem }}
+	    </span>
+        {% with object=expense_info.obj %}
+            {% include "collaborate/includes/collab_icon.html" %}
+        {% endwith %}
+        </a>
+    </td>
+    <td class="status {{ expense_info.status }}">
+        <a href="{{ expense_info.detail_url }}"><span>{{ lineitem.account|capfirst }}</span></a>
+    </td>
+    {% include "expenses/includes/amount_td.html" with amount=lineitem.amount pk=expense.pk expense=expense_info.obj %}
+    {% include "expenses/includes/receipt_td.html" with expense=expense_info.obj %}
+</tr>

@@ -1,0 +1,10 @@
+{% comment  %} Reverted to old easy_thumbnails. Many comments. commit 4836f86083dc92afb015ba216d03f1c73342749d {% endcomment %}
+{% load find_thumb  %}
+{% load image_exists %}
+{% load settings_value %}
+{#{% load easy_thumbnail %}#}
+{% if avatar %}
+    <img src="{% thumbnail_image_exists full_thumb_url avatar %}" width="48" height="48" />
+{% else %}
+	<img src="{{ STATIC_URL }}img/avatar.png" width="48" height="48" />
+{% endif %}

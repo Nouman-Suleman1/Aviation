@@ -1,0 +1,9 @@
+<div class="{{ extra_class }} field {% if field.errors %}error{% endif %}">
+    {% if label %}
+        <label for="{{ field.auto_id }}">{{ label }}</label>
+    {% else %}
+        {{ field.label_tag }}
+    {% endif %}
+    {{ field }}
+	<span class="{{ unit|default:"unit" }}">{{ unit_label }}</span>
+</div>

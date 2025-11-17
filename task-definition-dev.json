@@ -1,0 +1,51 @@
+{
+  "family": "web-dev",
+  "networkMode": "awsvpc",
+  "cpu": "1024",
+  "memory": "2048",
+  "requiresCompatibilities": ["FARGATE"],
+  "executionRoleArn": "arn:aws:iam::440680873012:role/ecsTaskExecutionRole",
+  "taskRoleArn": "arn:aws:iam::440680873012:role/RoleForECSTask-stage-cluster",
+  "containerDefinitions": [
+    {
+	  "portMappings": [
+		{ "containerPort": 80, "hostPort": 80, "protocol": "tcp" }
+      ],
+      "environment": [
+        { "name": "DEBUG", "value": "True" },
+        { "name": "DB_ENGINE", "value": "django.db.backends.postgresql" },
+        { "name": "EMAIL_BACKEND", "value": "django.core.mail.backends.smtp.EmailBackend" },
+        { "name": "EMAIL_PORT", "value": "587" },
+        { "name": "EMAIL_USE_TLS", "value": "True" },
+        { "name": "DOMAIN", "value": "aviation-dev.awarnys.com" },
+        { "name": "DJANGO_SETTINGS_MODULE", "value": "aviation.settings.staging" },
+        { "name": "AUTO_LOGOUT_DELAY", "value": "3600" },
+        { "name": "SET_CONTAINER_TIMEZONE", "value": "true" },
+        { "name": "CONTAINER_TIMEZONE", "value": "America/Denver" }
+      ],
+      "secrets": [
+        { "name": "DB_HOST", "valueFrom": "arn:aws:secretsmanager:us-east-1:440680873012:secret:aviation/dev-cO7zIM:DB_HOST::" },
+        { "name": "DB_USER", "valueFrom": "arn:aws:secretsmanager:us-east-1:440680873012:secret:aviation/dev-cO7zIM:DB_USER::" },
+        { "name": "DB_PASS", "valueFrom": "arn:aws:secretsmanager:us-east-1:440680873012:secret:aviation/dev-cO7zIM:DB_PASS::" },
+        { "name": "DB_NAME", "valueFrom": "arn:aws:secretsmanager:us-east-1:440680873012:secret:aviation/dev-cO7zIM:DB_NAME::" },
+        { "name": "EMAIL_HOST", "valueFrom": "arn:aws:secretsmanager:us-east-1:440680873012:secret:aviation/dev-cO7zIM:EMAIL_HOST::" },
+        { "name": "EMAIL_HOST_USER", "valueFrom": "arn:aws:secretsmanager:us-east-1:440680873012:secret:aviation/dev-cO7zIM:EMAIL_HOST_USER::" },
+        { "name": "EMAIL_HOST_PASSWORD", "valueFrom": "arn:aws:secretsmanager:us-east-1:440680873012:secret:aviation/dev-cO7zIM:EMAIL_HOST_PASSWORD::" },
+        { "name": "AWS_ACCESS_KEY_ID", "valueFrom": "arn:aws:secretsmanager:us-east-1:440680873012:secret:aviation/prod-BjjrVd:AWS_ACCESS_KEY_ID::" },
+		{ "name": "AWS_SECRET_ACCESS_KEY", "valueFrom": "arn:aws:secretsmanager:us-east-1:440680873012:secret:aviation/prod-BjjrVd:AWS_SECRET_ACCESS_KEY::" }
+      ],
+      "name": "web-dev",
+      "image": "will-be-replaced-by-build-script",
+      "logConfiguration": {
+        "logDriver": "awslogs",
+        "options": {
+          "awslogs-group": "/ecs/web-dev",
+          "awslogs-region": "us-east-1",
+          "awslogs-stream-prefix": "ecs"
+        }
+      },
+      "entryPoint": ["/usr/apps/awarnys/staging-entrypoint.sh"],
+      "essential": true
+    }
+  ]
+}

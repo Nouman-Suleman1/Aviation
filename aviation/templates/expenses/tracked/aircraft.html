@@ -1,0 +1,31 @@
+{% extends "expenses/tracked/base_tracked.html" %}
+{% load i18n awarnys_tags %}
+
+{% block modal_header %}
+    <div class="aircraft">
+        {{ block.super }}
+    </div>
+{% endblock %}
+
+{% block modal_content %}
+<section class="tracked">
+    <h2>{% trans "Aircraft" %}</h2>
+    <section class="current">
+        {% if tracked_object_list %}
+            <ul class="tracked-list aircraft">
+                {% for object in tracked_object_list %}
+                <li>
+                    <a id="aircraft-{{ object.pk }}" class="tracked-select" data-id="{{ object.pk }}"
+                        data-title="{{ object|info }}"
+                        data-category="{{ object.category.slug }}">
+                            {{ object|info }}
+                    </a>
+                </li>
+            {% endfor %}
+            </ul>
+        {% else %}
+            <p class="empty">{% trans "There are no aircrafts yet." %}</p>
+        {% endif %}
+    </section>
+</section>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'manage/base.html' %}
+{% block awarnys_class %}manage lessee{% endblock %}
+{% load i18n %}
+
+{% block content %}
+	<section class="view">
+		<form action="" method="POST">
+      {% csrf_token %}
+			<header>
+				<h1>
+					{% trans "Delete External Lessee" %}
+				</h1>
+			</header>
+			<div class="content field-wrapper primary-secondary-content">
+				<div class="primary-content">
+					<p>{% blocktrans %}Are you sure you want to delete {{ object }}?{% endblocktrans %}</p>
+					<input type="submit" value="{% trans 'Delete' %}" class="primary button">
+				</div>
+			</div>
+		</form>
+	</section>
+{% endblock %}

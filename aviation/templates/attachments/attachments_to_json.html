@@ -1,0 +1,10 @@
+{% load find_thumb %}
+
+attachments: [{% for attachment in form.instance.attachments.all %}
+{% find_thumb attachment 'attachment_file' as thumb %}
+{file: {
+    path: '{{ attachment.attachment_file.name }}',
+    pk: '{{ attachment.pk }}',
+    thumb: '{{ thumb }}'
+    }}{% if not forloop.last %},{% endif %}
+{% endfor %}]

@@ -1,0 +1,45 @@
+{% load i18n %}
+{% load row_tags awarnys_tags set_tag %}
+
+{% set as render_totals %}
+    <td class="count" colspan="2">
+        {% render as expense_count %}
+            {{ lineitem_count }}
+        {% endrender %}
+        {% blocktrans count count=lineitem_count %}
+            {{ expense_count }} expense
+        {% plural %}
+            {{ expense_count }} expenses
+        {% endblocktrans %}
+    </td>
+    <td class="amount" colspan="3">
+        Total ${{ lineitem_total|currency|default:"0.00" }}
+    </td>
+{% endset %}
+
+<div class="table-wrapper">
+    {% if lineitem_list %}
+        <table id="expenses-table" class="expenses trip-expenses-table" data-count="{{ lineitem_count }}">
+            <thead>
+                <tr class="thead-count">
+                {{ render_totals }}
+                </tr>
+                <tr class="tbody-thead">
+                    <td class="date">{% trans 'Date' %}</td>
+                    <td class="payee-description">{% trans 'Payee' %} / {% trans 'Description' %}</td>
+                    <td class="status">{% trans 'Category' %}</td>
+                    <td class="amount">{% trans 'Amount' %}</td>
+                    <td class="receipt"><span class="icon" data-icon="&#128206;" aria-hidden="true"></span><span class="label">{% trans 'Receipt' %}</span></td>
+                </tr>
+            </thead>
+            <tbody>
+            {% for lineitem in lineitem_list %}
+                {% include "trip/includes/expenses_snippet_row.html" with expense_info=lineitem.transaction.transaction_expense.get|info %}
+            {% endfor %}
+            </tbody>
+            <tfoot class="tfoot-count">
+            {{ render_totals }}
+            </tfoot>
+        </table>
+    {% endif %}
+</div>

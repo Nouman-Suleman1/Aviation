@@ -1,0 +1,24 @@
+{% load i18n %}
+
+<div id="memorized-list">
+    {% block modal_header %}
+    <header>
+        <h1>{% trans 'Memorized Expense' %}</h1>
+    </header>
+    {% endblock %}
+    <div class="content">
+    <table id="memorized-table">
+        <thead>
+            <tr>
+                <th class="memorized-th">Name</th>
+                <th class="memorized-th">Payee</th>
+            </tr>
+        </thead>
+    <tbody>
+        {% for memorized in memorized_list %}
+            {% include "expenses/includes/list/memorized_expense_row.html" %}
+        {% endfor %}
+    </tbody>
+    </table>
+    </div>
+</div>

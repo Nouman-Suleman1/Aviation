@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block extra_css %}
+    <style type="text/css">
+    .person.inactive { opacity: 0.6; }
+    .person.inactive .badge { position: absolute; right: 10px; bottom: 5px; }
+    </style>
+{% endblock %}
+
+{% block head_title %}{{ block.super }}{% endblock %}
+
+{% block logScript %}
+<script src="https://cdn.logr-ingest.com/LogRocket.min.js" crossorigin="anonymous"></script>
+<script>window.LogRocket && window.LogRocket.init('ndy2wl/awarnys');</script>
+{% endblock %}
+
+{% block main %}
+<div class="view-panel">
+    {% block content %}
+        <section id="dashboard" class="view">
+            <header>
+                <h1>{% trans "Dashboard" %}</h1>
+            </header><!-- div.page-heading -->
+        </section><!-- section#dashboard -->
+    {% endblock %}
+</div><!-- div.primary-content -->
+
+<div class="nav-panel">
+    {% block nav %}
+        <div id="primary-nav">
+            {% if messages %}
+            <ul class="messages">
+                {% for message in messages %}
+                    <li{% if message.tags %} class="{{ message.tags }}"{% endif %}>{{ message }}</li>
+                {% endfor %}
+            </ul>
+            {% endif %}
+            {% include "includes/primary_nav.html" %}
+        </div><!-- div#primary-nav -->
+    {% endblock %}
+</div><!-- div#secondary-content -->
+{% endblock main %}

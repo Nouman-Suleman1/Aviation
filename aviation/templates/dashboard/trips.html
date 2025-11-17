@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block awarnys_class %}dashboard{% endblock %}
+{% load i18n awarnys_tags discussions json %}
+{% load row_tags find_thumb compress %}
+{% block nav %}
+    {% load nav %}
+    {% nav "client.overview" %}
+    {{ block.super }}
+{% endblock %}
+
+{% block head_title %}{% trans 'Dashboard' %}{% endblock %}
+
+{% block logScript %}
+<script src="https://cdn.logr-ingest.com/LogRocket.min.js" crossorigin="anonymous"></script>
+<script>window.LogRocket && window.LogRocket.init('ndy2wl/awarnys');</script>
+{% endblock %}
+
+{% block main %}
+<section class="view panel" id="dashboard">
+
+	{% include "dashboard/includes/nav.html" %}
+
+    <!-- $$$ DASHBOARD CONTENT PANES $$$ -->
+    <div id="dash-panes" class="panes">
+
+        <!-- $$$ TRIPS $$$ -->
+        <section id="dashboard-trips" class="pane trips">
+            <header>
+                <h2 class="headline"><a href="{% url 'trip-list' %}">{% trans "Trips" %}</a></h2>
+                <a href="{% url 'trip-add' %}" class="button">{% trans "Add" %}</a>
+                {% include 'dashboard/includes/user_form.html' %}
+            </header>
+
+			<div class="table-wrapper">
+                <table id="dashboard-trips-table">
+                    <thead style="{% if not trips %}display: none;{% endif %}">
+                        <tr class="tbody-thead">
+                            <td>Trip title</td>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+				        {% for trip in trips %}
+                            {% with obj_info=trip|info %}
+                            <tr class="instance detail-link{% if trip.always_show %} js-nodelete{% endif %}" data-href="{{ obj_info.detail_url }}">
+                            {% endwith %}
+                                <td><h4>{{ trip|info }}</h4></td>
+                            </tr>
+
+                            {% if trip.directed_discussions|length > 0 %}
+                            <tr class="comments">
+								<td>
+									<div class="comments-list">
+										{% for comment in trip.directed_discussions %}
+											{% include "discussions/includes/comment.html" %}
+										{% endfor %}
+									</div>
+								</td>
+    						</tr>
+                            {% endif %}
+                        {% empty %}
+                            <tr class="js-no-comments no-comments"><td colspan="5"><p>No items to review.</p></td></tr>
+        				{% endfor %}
+                    </tbody>
+                </table>
+			</div>
+        </section>
+    </div>
+    <div class="clearfix"></div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+    {{ block.super }}
+
+    <script type="text/javascript" src="{{ STATIC_URL }}js/apps/dashboard/dashboard.js"></script>
+    {% if viewing_as == request.user_profile %}
+        {% compress js %}
+        <script type="text/javascript" src="{{ STATIC_URL }}js/apps/dashboard/dashboardAuth.js"></script>
+        <script type="text/javascript" src="{{ STATIC_URL }}js/components/Comment.js"></script>
+        {% endcompress %}
+        <script type="text/javascript">
+            var bootstrap = []; //THIS IS WHERE BACK END JSON DUMP WOULD GO i.e. {# jsonize comment_list #};
+
+            {% load client_tags %}
+            {% get_profiles client as profile_list %}
+            $$.userProfiles = {% jsonize profile_list %};
+
+            //establish base object on each page to check for existence with if('dashboard' in $$) and to store info and functionality
+            $$.dashboard = {};
+
+            $$.dashboard.view = new $$.dashboardAuthClass({
+                panel: 'trips'
+            });
+
+            $$.page = {
+                type: 'dashboard',
+                comments: new $$.Comments(bootstrap),
+                commentsEl: ($('.comments').length > 0) ? $('.comments') : '.comments'
+            };
+
+            $$.page.comments.view = new $$.CommentsListView({
+                collection: $$.page.comments,
+                el: $$.page.commentsEl
+            });
+        </script>
+    {% else %}
+        {% compress js %}
+        <script type="text/javascript" src="{{ STATIC_URL }}js/apps/dashboard/dashboardNoAuth.js"></script>
+        <script type="text/javascript">
+            //establish base object on each page to check for existence with if('dashboard' in $$) and to store info and functionality
+            $$.dashboard = {};
+            $$.dashboard.view = new $$.dashboardNoAuthClass({
+                panel: 'trips'
+            });
+        </script>
+        {% endcompress %}
+    {% endif %}
+{% endblock %}

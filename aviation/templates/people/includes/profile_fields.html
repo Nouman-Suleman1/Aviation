@@ -1,0 +1,18 @@
+{% load i18n %}
+
+    <div class="avatar-management js-avatar{% if clientprofile.public.avatar == '' %} empty{% endif %}">
+        <input type="file" id="id_identity-avatar" />
+        <div class="photo">
+            <div class="spinner"></div>
+            <div class="js-photo-overlay photo-overlay" data-url="{% url 'client-profile-avatar-edit' pk=clientprofile.pk %}">Click to add photo</div>
+            {% include 'includes/avatar_48.html' with avatar=clientprofile.public.avatar %}
+        </div>
+    </div>
+
+    <div class="field-wrapper basic-info">
+        {{ form.errors }}
+
+        {% include "forms/input.html" with field=form.first_name %}
+        {% include "forms/input.html" with field=form.last_name %}
+        {% include "forms/input.html" with field=form.email %}
+    </div>

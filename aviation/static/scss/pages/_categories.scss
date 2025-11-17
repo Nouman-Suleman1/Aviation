@@ -1,0 +1,173 @@
+.category-actions {
+	width:$c8*1;
+	text-align:right;
+}
+
+.category-type,
+.category-tracked-item-types {
+	width:$c8*1;
+	text-align:left;
+}
+
+#categories-form {
+	.field {
+		margin: 0 auto;
+		width: 85%;
+	}
+    .select.field select {
+        width:100%;
+        margin: 0 0 5px 0;
+    }
+    .input label, .select label {
+        display: none;
+    }
+    .input input{
+    	width: 100%;
+    }
+    .checkbox label {
+        padding: 0;
+    }
+    .account-type {
+    	margin-bottom: 15px;
+    	clear: both;
+
+    	> label {
+    		width: 34%;
+    		margin-left: 0;
+    		margin-right: 0;
+    		padding-left: 0;
+    	}
+	    label {
+	    	display: block;
+	    	width: 32%;
+	    	text-align: left;
+	    }
+
+	    input {
+	    	width: auto;
+	    	margin-right: 5px;
+	    }
+    }
+    #existing-categories {
+        margin-left: $c8;
+    }
+    .footer {
+    	.delete {
+    		font-size: 12px;
+    		margin-right: 150px;
+    	}
+    	.button {
+    	margin-right: 0;
+    	}
+    }
+}
+
+	#accounts-new-form,
+	#categories-form {
+		.checkbox.field, .select.field {
+			margin-bottom:11px;
+
+			input {
+				margin-right: 5px;
+			}
+		}
+		.options {	
+			.field > label {
+				width:100%;
+				float:none;
+				padding:0;
+			}
+			label {
+				float:none;
+			}
+		}
+
+		.first-row.active-field {
+			.category-name {
+				float: left;
+				margin-left: 8%;
+				width: 65%;
+			}
+			.active {
+				float: right;
+				width: 25%;
+			}
+		}
+	}
+#categories-index-blank {
+	p{
+		@include wrap;
+	}
+	.button {
+		margin-left:11px;
+	}
+}
+.categories-index {
+    th div.count {
+        text-align: right;
+        font-weight: normal;
+    }
+	table tbody td {
+		vertical-align:middle;
+	}
+}
+
+
+.content-wrapper {
+	padding: 0 20px;
+	.list-wrapper {
+		width: 92%;
+		margin: 5px auto;
+
+		ul {
+			list-style: none;
+			border: $subtle;
+
+			li {
+				&:hover {
+					background: rgba(0, 0, 0, 0.02);
+				}
+
+				&:last-child a {
+					border-bottom: 0;
+				}
+
+				a {
+					color: $grey-l2;
+					padding: 10px;
+					border-bottom: $subtle;
+					line-height: 1.5em;
+					display: block;
+
+					&:hover {
+						color: $grey-l1;
+					}
+				}
+			}
+
+			.sub-category {
+				background: transparent url(../img/icons/indent.png) no-repeat;
+				padding-left:26px;
+				&:hover {
+					background: rgba(0, 0, 0, 0.02) url(../img/icons/indent.png) no-repeat;
+				}
+				&.depth-1 {
+					background-position: 15px center;
+					padding-left:29px;
+				}
+				&.depth-2 {
+					background-position: 25px center;
+					padding-left:40px;
+				}
+				&.depth-3 {
+					background-position:39px center;
+					padding-left:54px;
+				}
+				&.depth-4 {
+					background-position:53px center;
+					padding-left:68px;
+				}
+			}
+		}
+	}
+}

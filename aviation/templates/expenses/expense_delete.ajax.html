@@ -1,0 +1,32 @@
+{% load i18n awarnys_tags %}
+
+<form action="{{ current_url }}" method="post" class="ajax-submit expense-delete">
+    {% csrf_token %}
+    <header>
+        <h1>{% trans 'Delete expense' %}</h1>
+    </header>
+    <div class="content">
+        <p>
+            {% trans 'Are you sure you want to delete this expense? There is no undo.' %}
+        </p>
+    </div>
+    <div class="footer">
+        {% with info=object|info %}
+            <a class="cancel" href="{{ info.detail_url }}">{% trans 'Cancel' %}</a>
+        {% endwith %}
+        <input type="submit" class="button blue" value="{% trans 'Yes, delete this expense.' %}" name="">
+        <input type="hidden" name="next" id="next" value="" />
+    </div>
+</form>
+
+<script type="text/javascript">
+    var old_url = document.referrer;
+    var pos = old_url.indexOf('expenses');
+    if(pos == -1){
+        $('#next').val(old_url);
+    }else{
+        var sub_old_url = old_url.substr(0, pos+8)
+        $('#next').val(sub_old_url);
+    }
+    
+</script>

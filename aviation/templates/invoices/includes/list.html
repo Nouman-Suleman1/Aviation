@@ -1,0 +1,46 @@
+{% load i18n %}
+{% load row_tags awarnys_tags set_tag paginav %}
+
+    <header>
+        <h1>
+            {% trans 'Invoices' %}
+        </h1>
+        <div class="actions field search-query">
+            <a href="{% url 'invoice-add' %}" class="button">{% trans "Add" %}</a>
+        </div>
+    </header>
+    {% if invoices %}
+    <div class="table-wrapper{% if is_paginated %} paginated{% endif %}">
+        <div class="filter-loader"></div>
+        {% if page_obj.has_previous %}
+            {% paginav page_obj %}
+        {% endif %}
+        <div class="list-title">
+            {% blocktrans count count=invoice_count %}
+                {{ count }} invoice
+                {% plural %}
+                {{ count }} invoices
+            {% endblocktrans %}
+        
+            {% if total %}
+                {% blocktrans with amount=total|currency|default:"0.00" %}Total ${{ amount }}{% endblocktrans %}
+                {% if unpaid %}
+                    {% blocktrans with amount=unpaid|currency %} (${{ amount }} unpaid){% endblocktrans %}
+                {% endif %}    
+            {% endif %}
+        </div>
+        
+        {% for invoice in invoices %}
+            {% include "invoices/includes/invoice_row.html" with invoice=invoice %}
+        {% endfor %}
+        
+        {% paginav page_obj %}
+    </div>
+    {% else %}
+        <div class="table-wrapper">
+            <div class="filter-loader"></div>
+            <h3>{% trans "Your search returned no results." %}</h3>
+            <p>{% blocktrans with url="." %}Either change your search criteria or <a class="js-clear" href="#">view all invoices</a>.{% endblocktrans %}</p>
+            <br>
+        </div>
+    {% endif %}

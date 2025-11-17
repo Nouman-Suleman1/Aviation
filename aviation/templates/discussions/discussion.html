@@ -1,0 +1,23 @@
+{% load i18n discussions %}
+
+<section class="comments simple-collapsible" data-type="comments">
+    <header>
+        <h2>
+            {% get_discussions object as comments_list %}
+            {% blocktrans with items=comments_list|length %}
+                Comments &amp; To-dos (<span class="js-discussion-count">{{ items }}</span>)
+            {% endblocktrans %}
+            <a id="button-add-comment" href="{% get_discussion_url object %}" class="button js-add-comment-button" data-collapsible="off">{% trans "Add" %}</a>
+        </h2>
+        <a class="collapsible-trigger">[Expand]</a>
+    </header>
+    <div class="content-wrapper collapsible-container">
+        <div class="comments-list">
+            {% for comment, tree_info in comments_list %}
+                {% include "discussions/includes/comment.html" %}
+            {% empty %}
+                <p class="no-comments">No Comments &amp; To-dos</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>

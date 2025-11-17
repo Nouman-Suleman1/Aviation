@@ -1,0 +1,6 @@
+{% load i18n %}
+
+{% blocktrans with user=profile object=object %}
+This is a friendly reminder to review {{ object }} submitted by {{ user }}.
+To complete the review, sign in to Awarnys and look over the expense.
+{% endblocktrans %}

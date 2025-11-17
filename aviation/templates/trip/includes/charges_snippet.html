@@ -1,0 +1,116 @@
+{% load i18n set_tag row_tags awarnys_tags find_thumb %}
+
+
+{% if lineitem_list %}
+
+{% set as render_totals %}
+    <td class="count" colspan="2">
+        {% render as charges_count %}
+            {{ lineitem_count }}
+        {% endrender %}
+        {% blocktrans count count=lineitem_count %}
+            {{ charges_count }} charge
+        {% plural %}
+            {{ charges_count }} charges
+        {% endblocktrans %}
+    </td>
+    <td class="amount" colspan="3">
+        Total ${{ lineitem_total|currency|default:"0.00" }}
+    </td>
+{% endset %}
+
+<div class="table-wrapper">
+    <table id="charges-table" class="line-items charges trip-charges-table" data-count="{{ lineitem_count }}">
+        <thead>
+            <tr class="thead-count">
+                {{ render_totals }}
+            </tr>
+            <tr>
+                <td class="description">{% trans 'Item' %}</td>
+                <td class="category">{% trans 'Category' %}</td>
+                <td class="quantity">{% trans 'Quantity' %}</td>
+                {% comment %}<td class="attachments">{% trans 'Attachments' %}</td>{% endcomment %}
+                <td class="amount">{% trans 'Charge' %}</td>
+            </tr>
+        </thead>
+        <tbody>
+        {% for lineitem in lineitem_list %}
+        {% ifchanged lineitem.tracked_object %}
+            <tr>
+            <th class="tracked-item-heading trip" colspan="5">
+                <div class="th">
+                {% if not lineitem.tracked_object %}
+                    No Association
+                {% else %}
+                    {% with tracked_info=lineitem.tracked_object|info %}
+                            {{ tracked_info }}
+                    {% endwith %}
+                {% endif %}
+                </div>
+            </th>
+            </tr>
+        {% endifchanged %}
+        <tr>
+            {% set as render_value %}
+            {% if errors %}
+                <span class="invalid">{{ value }}</span>
+            {% else %}
+                {{ value }}
+            {% endif %}
+            {% endset %}
+            <td class="description">
+            {% with invoice_info=lineitem.transaction.transaction_invoice.get|info %}
+                <a href="{{ invoice_info.detail_url }}">
+            {% endwith %}
+            {% if not lineitem.charge %}
+            {% with value=lineitem.description errors=lineitem.errors.description %}
+                {{ render_value }}
+            {% endwith %}
+            {% else %}
+                {{ lineitem.charge.title }}
+                {% if lineitem.charge.subtitle %}
+                <span class="subtitle">{{ lineitem.charge.subtitle }}</span>
+                {% endif %}
+            {% endif %}
+            </a>
+            </td>
+            <td class="category">
+            {% with value=lineitem.account.full_title|default:_('&lt;unknown&gt;') errors=lineitem.errors.account %}
+                {{ render_value }}
+            {% endwith %}
+            </td>
+            <td class="quantity">
+            {% if lineitem.charge_units != None %}
+                {% with value=lineitem.charge_units|floatformat:"-2" errors=lineitem.errors.charge_units %}{{ render_value }}{% endwith %}
+            {% endif %}
+            </td>
+            {% comment %}<td class="attachments">
+                <ul>
+                {% for attachment in lineitem.attachments.all %}
+                    {% find_thumb attachment 'attachment_file' as thumb %}
+                    <li class="receipt{% if thumb %} preview{% endif %}">
+                        <a href="{{ attachment.attachment_file.url }}"
+                           data-attachment-thumb="{% if thumb %}{{ thumb }}{% endif %}" {% if not thumb %}target="_blank"{% endif %}>
+                            {{ attachment }}
+                        </a>
+                    </li>
+                    {% empty %}
+                    <li>&nbsp;</li>
+                {% endfor %}
+                </ul>
+            </td>{% endcomment %}
+            <td class="amount">
+            {% render as value %}${{ lineitem.amount|currency }}{% endrender %}
+            {% with errors=lineitem.errors.amount %}
+                {{ render_value }}
+            {% endwith %}
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+        <tfoot class="tfoot-count">
+            {{ render_totals }}
+        </tfoot>
+    </table>
+</div>
+{% endif %}

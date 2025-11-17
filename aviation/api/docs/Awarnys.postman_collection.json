@@ -1,0 +1,535 @@
+{
+	"info": {
+		"name": "Awarnys",
+		"_postman_id": "00d523d7-8ab3-44bf-f9f7-5803b404dabe",
+		"description": "",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "JWT Auth",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "3cac02b9-2891-41c6-a849-185247de0ff2",
+						"type": "text/javascript",
+						"exec": [
+							"var jsonData = JSON.parse(responseBody);",
+							"postman.setEnvironmentVariable(\"token\", jsonData.token);"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"username\": \"{{username}}\",\n\t\"password\": \"{{password}}\"\n}"
+				},
+				"url": {
+					"raw": "{{host}}/client/{{client}}/api/v2/api-token-auth/",
+					"host": [
+						"{{host}}"
+					],
+					"path": [
+						"client",
+						"{{client}}",
+						"api",
+						"v2",
+						"api-token-auth",
+						""
+					]
+				},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "JWT Refresh",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "3cac02b9-2891-41c6-a849-185247de0ff2",
+						"type": "text/javascript",
+						"exec": [
+							"var jsonData = JSON.parse(responseBody);",
+							"postman.setEnvironmentVariable(\"token\", jsonData.token);"
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"token\": \"{{token}}\"\n}"
+				},
+				"url": {
+					"raw": "{{host}}/client/{{client}}/api/v2/api-token-refresh/",
+					"host": [
+						"{{host}}"
+					],
+					"path": [
+						"client",
+						"{{client}}",
+						"api",
+						"v2",
+						"api-token-refresh",
+						""
+					]
+				},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "Expenses",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "4e27219d-7baf-4def-8046-8057481b8296",
+						"type": "text/javascript",
+						"exec": [
+							""
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "JWT {{token}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"token\": \"{{token}}\"\n}"
+				},
+				"url": {
+					"raw": "{{host}}/client/{{client}}/api/v1.2/expenses/",
+					"host": [
+						"{{host}}"
+					],
+					"path": [
+						"client",
+						"{{client}}",
+						"api",
+						"v1.2",
+						"expenses",
+						""
+					]
+				},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "Identity Profile",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "4e27219d-7baf-4def-8046-8057481b8296",
+						"type": "text/javascript",
+						"exec": [
+							""
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "JWT {{token}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"token\": \"{{token}}\"\n}"
+				},
+				"url": {
+					"raw": "{{host}}/client/{{client}}/api/v2/identity/profiles/",
+					"host": [
+						"{{host}}"
+					],
+					"path": [
+						"client",
+						"{{client}}",
+						"api",
+						"v2",
+						"identity",
+						"profiles",
+						""
+					]
+				},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "Expenses [Unpaid]",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "4e27219d-7baf-4def-8046-8057481b8296",
+						"type": "text/javascript",
+						"exec": [
+							""
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "JWT {{token}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"account_unpaid\": 5185,\n\t\"amount\": 101.00,\n\t\"paid\": 1,\n\t\"client\": {{client}},\n\t\"created_by\": 221,\n\t\"date_created\": \"2018-12-10\",\n\t\"due_date\": null,\n\t\"date_paid\": \"2018-12-12\",\n\t\"expensed_by\": 221,\n\t\"payee\": \"test payee 6\",\n\t\"transaction\": {\n\t\t\"amount\": 101.00,\n\t\t\"date_transacted\": null,\n\t\t\"lineitems\": [\n\t\t\t{\n\t\t\t\t\"account\": null,\n\t\t\t\t\"amount\": 101.00,\n\t\t\t\t\"date\": \"2018-12-11\",\n\t\t\t\t\"description\": \"ryan placeholder unpaid\"\n\t\t\t}\t\n\t\t]\n\t}\n}"
+				},
+				"url": {
+					"raw": "{{host}}/client/{{client}}/api/v1.2/expenses/",
+					"host": [
+						"{{host}}"
+					],
+					"path": [
+						"client",
+						"{{client}}",
+						"api",
+						"v1.2",
+						"expenses",
+						""
+					]
+				},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "Expenses [Paid]",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "4e27219d-7baf-4def-8046-8057481b8296",
+						"type": "text/javascript",
+						"exec": [
+							""
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "JWT {{token}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"account\": 5185,\n\t\"amount\": 101.00,\n\t\"paid\": 1,\n\t\"client\": {{client}},\n\t\"created_by\": 221,\n\t\"date_created\": \"2018-12-10\",\n\t\"due_date\": null,\n\t\"date_paid\": \"2018-12-12\",\n\t\"expensed_by\": 221,\n\t\"payee\": \"test payee 6\",\n\t\"transaction\": {\n\t\t\"amount\": 101.00,\n\t\t\"date_transacted\": null,\n\t\t\"lineitems\": [\n\t\t\t{\n\t\t\t\t\"account\": 5221,\n\t\t\t\t\"amount\": 101.00,\n\t\t\t\t\"date\": \"2018-12-11\",\n\t\t\t\t\"description\": \"ryan placeholder paid\"\n\t\t\t}\t\n\t\t]\n\t}\n}"
+				},
+				"url": {
+					"raw": "{{host}}/client/{{client}}/api/v1.2/expenses/",
+					"host": [
+						"{{host}}"
+					],
+					"path": [
+						"client",
+						"{{client}}",
+						"api",
+						"v1.2",
+						"expenses",
+						""
+					]
+				},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "Lineitems",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "4e27219d-7baf-4def-8046-8057481b8296",
+						"type": "text/javascript",
+						"exec": [
+							""
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "JWT {{token}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"token\": \"{{token}}\"\n}"
+				},
+				"url": {
+					"raw": "{{host}}/client/{{client}}/api/v1.2/lineitems/",
+					"host": [
+						"{{host}}"
+					],
+					"path": [
+						"client",
+						"{{client}}",
+						"api",
+						"v1.2",
+						"lineitems",
+						""
+					]
+				},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "Trips",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "4e27219d-7baf-4def-8046-8057481b8296",
+						"type": "text/javascript",
+						"exec": [
+							""
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "JWT {{token}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"token\": \"{{token}}\"\n}"
+				},
+				"url": {
+					"raw": "{{host}}/client/{{client}}/api/v1.1/trips/",
+					"host": [
+						"{{host}}"
+					],
+					"path": [
+						"client",
+						"{{client}}",
+						"api",
+						"v1.1",
+						"trips",
+						""
+					]
+				},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "Accounts - Payments",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "4e27219d-7baf-4def-8046-8057481b8296",
+						"type": "text/javascript",
+						"exec": [
+							""
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "JWT {{token}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"token\": \"{{token}}\"\n}"
+				},
+				"url": {
+					"raw": "{{host}}/client/{{client}}/api/v1.2/accounts/payment-method/",
+					"host": [
+						"{{host}}"
+					],
+					"path": [
+						"client",
+						"{{client}}",
+						"api",
+						"v1.2",
+						"accounts",
+						"payment-method",
+						""
+					]
+				},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "Accounts - Accounts Payable",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "4e27219d-7baf-4def-8046-8057481b8296",
+						"type": "text/javascript",
+						"exec": [
+							""
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "JWT {{token}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"token\": \"{{token}}\"\n}"
+				},
+				"url": {
+					"raw": "{{host}}/client/{{client}}/api/v1.2/accounts/payable/",
+					"host": [
+						"{{host}}"
+					],
+					"path": [
+						"client",
+						"{{client}}",
+						"api",
+						"v1.2",
+						"accounts",
+						"payable",
+						""
+					]
+				},
+				"description": ""
+			},
+			"response": []
+		},
+		{
+			"name": "Payee",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"id": "4e27219d-7baf-4def-8046-8057481b8296",
+						"type": "text/javascript",
+						"exec": [
+							""
+						]
+					}
+				}
+			],
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					},
+					{
+						"key": "Authorization",
+						"value": "JWT {{token}}"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n\t\"token\": \"{{token}}\"\n}"
+				},
+				"url": {
+					"raw": "{{host}}/client/{{client}}/api/v2/payee/",
+					"host": [
+						"{{host}}"
+					],
+					"path": [
+						"client",
+						"{{client}}",
+						"api",
+						"v2",
+						"payee",
+						""
+					]
+				},
+				"description": ""
+			},
+			"response": []
+		}
+	]
+}

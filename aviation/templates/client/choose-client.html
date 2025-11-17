@@ -1,0 +1,25 @@
+{% extends 'base_minimal.html' %}
+{% load i18n compress %}
+
+{% block content %}
+  <section id="sign-in" class="view">
+    <div class="admin-block">
+      {% include "client/awarnys-aviation-logo.html" %}
+      {% if request.awarnys_client_list %}
+        <h1>{% trans "Select an account" %}</h1>
+
+        <ul class="client-list">
+          {% for item in request.awarnys_client_list.client_list %}
+            <li><a href="{{ item.get_absolute_url }}">{{ item }}</a></li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+
+      <div class="bottom-button">
+        <p class="extra-action">
+          <a class="button" href="{% url 'identity-logout' %}">{% trans "Log Out" %}</a>
+        </p>
+      </div>
+    </div>
+  </section>
+{% endblock %}

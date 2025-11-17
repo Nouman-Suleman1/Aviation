@@ -1,0 +1,155 @@
+.nav-panel {
+  @include border-radius;
+  h2 {
+    @extend h3;
+    display:inline;
+    font-style:italic;
+    float:left;
+    margin-bottom:9px;
+    padding-left:11px;
+  }
+  .button {
+    margin-top:4px;
+    float:right;
+    margin-right:11px;
+  }
+  .main {
+    margin-bottom:44px;
+    background:rgba(0,0,0,0.04);
+
+    a {
+      padding-top:18px;
+      padding-bottom:15px;
+    }
+  }
+
+  #manage-nav-gateway,
+  > .companies,
+  #current-user-nav {
+    padding:22px 0px 0 0;
+  }
+  header {
+    position: relative;
+
+    h2 a {
+      &:link,
+      &:visited {
+        color:$grey;
+      }
+      &:hover,
+      &:active {
+        color:$orange;
+      }
+    }
+  }
+  ul,
+  #current-user-nav {
+    clear:both;
+    margin-bottom:11px;
+    
+    a {
+      position:relative;
+      display:block;
+      padding:6px 22px 5px 11px;
+      color:$grey;
+
+      &:hover {
+        background-color:rgba(0,0,0,0.02);
+        color:$grey-d3;
+
+      }
+      &:active {
+        background-color:rgba(0,0,0,0.06);
+        color:$grey-d3;
+        @include box-shadow(0 1px 10px rgba(0,0,0,0.06) inset, 0 -1px 1px rgba(0,0,0,0.05) inset);
+      }
+    }
+  }
+  .activity {
+    a {
+      @include font-size(16, 22);
+      font-style:italic;
+      font-weight:$bold;
+      color:$blue;
+
+      &:hover {
+        color:$grey;
+        .icon {
+          color:$grey;
+        }
+      }
+      &:active {
+        color:$grey*0.98;
+        background:rgba(0,0,0,0.05);
+      }
+
+      .icon:before {
+        color:$grey;
+        @include font-size(18,0);
+        margin-right:5px;
+        bottom:-1px;
+      }
+    } 
+  }
+  #manage-nav-gateway{
+    display: block;
+  }
+  #current-user-nav{
+    display: block; 
+  }
+  .current-user{
+    position: relative;
+  }
+  .companies {
+
+    .company-inactive {
+      a {
+        color:$grey-l3;
+      }
+      
+    }
+  }
+}
+
+.trips-index .nav-panel .trips,
+.categories-index .nav-panel .categories,
+.aircraft-index .nav-panel .aircraft,
+.people-index .nav-panel .people,
+.company-index .nav-panel .companies,
+.lessee-index .nav-panel .lessees,
+.payee-index .nav-panel .payees,
+.nav-panel .selected,
+.nav-panel .active {
+  a {
+    background-color:rgba(0,0,0,0.06);
+    border-top-color:$grey-l5;
+  }
+}
+
+
+#awarnys {
+    &.dashboard a.inbox,
+    &.dashboard a.inbox:hover,
+    &.trip a.trips,
+    &.trip a.trips:hover,
+    &.aircraft a.aircraft,
+    &.aircraft a.aircraft:hover,
+    &.expenses a.expenses,
+    &.expenses a.expenses:hover,
+    &.invoices a.invoices,
+    &.invoices a.invoices:hover {
+        color: $orange!important;
+        background-position-y: -101px!important;
+    }
+}
+
+#aviation.manage #top-nav .manage,
+#aviation.manage.current-user #top-nav .user-profile,
+#aviation.help #top-nav .help {
+    color: $orange;
+    border-bottom: 1px solid $orange;
+}
+#aviation.manage.current-user #top-nav .manage {
+    color: inherit;
+    border-bottom: none;
+}

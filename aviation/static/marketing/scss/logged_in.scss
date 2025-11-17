@@ -1,0 +1,12 @@
+.zero { list-style: none; margin-left: 0; padding: 0; }
+
+.content.alt h2 { margin-bottom: 0; }
+.content.alt p { margin-bottom: 1em; }
+.content.alt ol,
+.content.alt ul { margin-left: 1.4em; margin-bottom: 1em; }
+.content.alt ol li { margin-bottom: 1em; }
+.content.alt ul li { margin-bottom: 0.25em; }
+
+.wrapper.alt { overflow: visible; }
+.content.alt .img-list { margin-top: -1em; margin-left: 0; margin-right: -6em; }
+.content.alt .img-list li { display: inline-block; }

@@ -1,0 +1,6 @@
+{% load i18n %}
+{% load row_tags %}
+
+{% include "companies/includes/account_row.html" with accounts=assets label=_("Asset") account_type="A" %}
+{% include "companies/includes/account_row.html" with accounts=liabilities label=_("Liability") account_type="L" %}
+{% include "companies/includes/account_row.html" with accounts=equities label=_("Equity") account_type="Q" %}

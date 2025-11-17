@@ -1,0 +1,36 @@
+version: "3"
+services:
+  awarnys-aviation:
+    build:
+      context: .
+      dockerfile: ./env/Dockerfile
+    image: aviation:local
+    volumes:
+      - ./aviation:/usr/apps/awarnys/aviation/
+    networks:
+      awarnys-net:
+        aliases:
+          - aviation
+    env_file:
+      - ./env/local/local.env
+    ports:
+      - "8080:8080"
+    logging:
+      options:
+        max-size: "20m"
+    links:
+      - postgres
+  postgres:
+    image: postgres:16.3
+    volumes:
+      - ./db:/docker-entrypoint-initdb.d/
+    ports:
+      - "5432:5432"
+    networks:
+      awarnys-net:
+        aliases:
+          - postgres
+    env_file:
+      - ./env/local/local.env
+networks:
+  awarnys-net:

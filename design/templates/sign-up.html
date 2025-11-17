@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<head>
+    <meta charset="utf-8">
+    <title>Sign up | Aviation Awarnys</title>
+    <meta name="robots" content="" />
+    <meta name="author" content="" />
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    
+    <link rel="shortcut icon" type="image/png" href="/_assets/favicon-temp.png?" />
+    
+{#    <script type="text/javascript" src="//use.typekit.net/mqg2qjj.js"></script>#}
+{#    <script type="text/javascript">try{Typekit.load();}catch(e){}</script>#}
+    
+    <link rel="stylesheet" href="/_assets/css/master.min.css" media="screen, handheld" />
+    <link rel="stylesheet" href="/_assets/css/mid.min.css" media="screen and (min-width: 48em)" />
+    <link rel="stylesheet" href="/_assets/css/enhanced.min.css" media="screen and (min-width: 58em)" />
+    <link rel="stylesheet" href="/_assets/css/print.min.css" media="print" />
+    <!--[if (lt IE 9) & (!IEMobile)]>
+        <script src="http://html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+        <script src="/_assets/js/libs/respond.min.js"></script>
+    <![endif]-->
+    
+    <script src="/_assets/js/libs/modernizr.2.6.2.min.js"></script>
+	<script src="/_assets/js/libs/picturefill/external/matchmedia.js"></script>
+	<script src="/_assets/js/libs/picturefill/picturefill.min.js"></script>
+</head>
+
+<body class="signup">
+
+    <header>
+        <div class="wrapper">
+            <a href="/" class="logo">
+                <span data-picture data-alt="Aviation Awarnys (logo)">
+                    <span data-src="/_assets/img/awarnys-aviation-logo-horiz.svg"></span>
+                    <span class="stacked" data-src="/_assets/img/awarnys-aviation-logo-stacked.svg" data-media="screen and (min-width: 48em)"></span>
+                    <!--[if (lt IE 9) & (!IEMobile)]><span data-src="/_assets/img/awarnys-aviation-logo.png"></span><![endif]-->
+                    <noscript><img src="/_assets/img/awarnys-aviation-logo-stacked.svg" alt="Aviation Awarnys (logo)"></noscript>
+                </span>
+            </a>
+            
+            <nav>
+                <ul class="zero">
+                    <li><a href="/tour/">Take a tour</a></li>
+                    <li><a href="/sign-up/" class="current">Sign up</a></li>
+                    <li><a href="/sign-in/">Sign in</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <section class="hero grey">
+        <div class="wrapper">
+            <article class="hero-blurb">
+                <h1>Sign up &amp; get going</h1>
+                <p>Aviation Awarnys is currently in beta and free to use.<br/> Your feedback and suggestions will help shape future releases. Sign up now and enjoy exclusive perks.</p>
+                
+                <form action="" method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                    <fieldset class="cols two">
+                        <p class="field error">
+                            <label for="first_name">First name:</label>
+                            <input type="text" id="first_name" name="first_name" />
+                            <span class="msg">Field is required.</span>
+                        </p>
+                        <p class="field">
+                            <label for="last_name">Last name:</label>
+                            <input type="text" id="last_name" name="last_name" />
+                        </p>
+                    </fieldset>
+                    
+                    <p class="field">
+                        <label for="email">Email address:</label>
+                        <input type="email" id="email" name="email" />
+                    </p>
+                    
+                    <fieldset class="cols two">
+                        <p class="field">
+                            <label for="password">Choose a password:</label>
+                            <input type="password" id="password" name="password" />
+                        </p>
+                        <p class="field">
+                            <label for="password_confirm">Confirm your password:</label>
+                            <input type="password" id="password_confirm" name="password_confirm" />
+                            <span>Enter the same password for verification.</span>
+                        </p>
+                    </fieldset>
+                    
+                    <fieldset class="cols two">
+                        <p class="field error">
+                            <label for="company">Company or Group Name:</label>
+                            <input type="text" id="company" name="company" />
+                        </p>
+                        <p class="field">
+                            <label for="shortname">Short name (to be included in your URL):</label>
+                            <input type="text" id="shortname" name="shortname" />
+                            <span>Example: https://aviation.awarnys.com/short-name</span>
+                        </p>
+                    </fieldset>
+                    
+                    <p class="note">By clicking, I agree to the <a href="/terms-of-service/">Terms of Service</a> and <a href="/privacy-policy/">Privacy Policy</a>.
+                    
+                    <p class="button-group">
+                        <button type="submit" class="button blue">Create my account</button>
+                    </p>
+                
+                </form>
+            </article>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="wrapper">
+            <p>
+                <a href="/terms-of-service/">Terms of Service</a> | 
+                <a href="/privacy-policy/">Privacy Policy</a> | 
+                <a href="/security/">Security</a> | 
+                <a href="/contact/">Contact Us</a>
+            </p>
+            <p>Awarnys LLC | PO Box 163, Crested Butte, CO 81244 | (970) 349-9444</p>
+            <p class="copyright">&copy; 2013 Awarnys LLC All Rights Reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

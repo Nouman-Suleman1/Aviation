@@ -1,0 +1,8 @@
+{% load i18n %}
+<h3>
+    {% blocktrans count items=count %}
+        History ({{ items }} Item)
+    {% plural %}
+        History ({{ items }} Items)
+    {% endblocktrans %}
+</h3>

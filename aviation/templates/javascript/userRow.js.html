@@ -1,0 +1,24 @@
+<script id="template-user-row" type="text/x-jquery-tmpl">
+    {% verbatim %}
+    <div class="user-info">
+        <% if (avatar) { %>
+            <img src="<%= avatar %>" width="48" height="48">
+        <% } else { %>
+            <img src="{% endverbatim %}{{ STATIC_URL }}img/avatar.png{% verbatim %}" width="48" height="48">
+        <% } %>
+        <div class="user-account-info">
+            <h3><%= name %></h3>
+            <% if (email) { %>
+                <a href="mailto:<%= email %>" class="button small">email</a>
+            <% } %>
+            <a href="<%= edit_url %>" data-icon="&#9998;" class="edit js-edit"></a>
+            <% if (unconfirmed) { %>
+               <h4> <a href="<%= edit_url %>" class="unconfirmed badge">Unconfirmed</a></h4>
+            <% } %>
+            <% if (!active){ %>
+                <span title="<%= name %>'s account was made inactive." class="inactive badge">Inactive</span>
+            <% } %>
+        </div>
+    </div>
+    {% endverbatim %}
+</script>

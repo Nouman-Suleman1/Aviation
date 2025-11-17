@@ -1,0 +1,24 @@
+[
+    {
+        "fields": {
+            "active": true,
+            "invoicing": 1,
+            "multiple_companies": 1,
+            "name": "Corporate",
+            "vertical": "Primary"
+        },
+        "model": "services.servicelevel",
+        "pk": 1
+    },
+    {
+        "fields": {
+            "active": true,
+            "invoicing": 0,
+            "multiple_companies": 0,
+            "name": "Private",
+            "vertical": "Primary"
+        },
+        "model": "services.servicelevel",
+        "pk": 2
+    }
+]

@@ -1,0 +1,27 @@
+{% load activity_tags awarnys_tags i18n %}
+
+<section class="history simple-collapsible" data-refresh_url="{% activity_refresh_url object %}" data-type="history">
+    <header>
+        <h2>
+            {% blocktrans with items=history|length %}
+                History ({{ items }})
+            {% endblocktrans %}
+        </h2>
+        <a class="collapsible-trigger">[Expand]</a>
+    </header>
+    <div class="content-wrapper collapsible-container clearfix">
+        {% if history %}
+            <table class="activity" data-latest="{{ history.0.pk }}">
+                <tbody>
+                    {% for action in history %}
+                        <div>
+                            {% display_activity_stream action %}
+                        </div>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <p>There is no activity yet.</p>
+        {% endif %}
+    </div>
+</section>

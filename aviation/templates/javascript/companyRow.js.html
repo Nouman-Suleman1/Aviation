@@ -1,0 +1,45 @@
+{% comment %}
+    THESE ARE NOW UNDERSCORE/LODASH TEMPLATES, SEE http://underscorejs.org/#template FOR SYNTAX.
+{% endcomment %}
+
+<script id="template-company-row" type="text/html">
+{% verbatim %}
+<tr id="company-nav-<%= pk %>" class="js-company <% if(!active) { %>inactive <% } else { %>active<% } %>" data-href="<%= edit_url %>">
+    <td>
+        <a href="#"><%= name %></a>
+    </td>
+    <td>
+        <p>
+            <% $.each(billing, function(i,info) { %>
+                <%= info.remittance_email %><br />
+                <%= info.remittance_address %><br />
+            <% }); %>
+        </p>
+    </td>
+    <td>
+        <p>
+        <% $.each(billing, function(i,info) { %>
+            <%= info.billing_name %><br />
+            <%= info.billing_email %><br />
+            <%= info.billing_address %><br />
+        <% }); %>
+        </p>
+    </td>
+    <td>
+        <p>
+            <ul>
+            <% $.each(accounts, function(i,acct) { %>
+                <li><%= acct.title %>
+                <% if (typeof acct.service_accounts != 'undefined' && acct.service_accounts.length) { %>
+                    (<% $.each(acct.service_accounts, function(idx, num){ %>
+                        <%= num %> <% if (idx+1 !== acct.service_accounts.length){ %>,<% } %>
+                    <% }); %>)
+                <% } %>
+                </li>
+            <% }); %>
+            </ul>
+        </p>
+    </td>
+</tr>
+{% endverbatim %}
+</script>

@@ -1,0 +1,256 @@
+{% extends "base_2cols.html" %}
+{% load i18n json compress %}
+{% load expenses_tags %}
+
+{% comment %}
+When you make changes to this template, please also check if
+updates are required in templates/expenses/paid_bill_form.html.
+{% endcomment %}
+
+{% block head_title %}{% trans 'Editing Expense Details' %}{% endblock %}
+{% block awarnys_class %}expenses expense-new{% endblock %}
+
+{% block extra_css %}
+    <style type="text/css">
+        #id_amount { display: none; }
+    </style>
+{% endblock %}
+
+{% block content %}
+    <section id="expenses-new" class="new view panel tracked-object">
+        <form id="expenses-new-form" action="" method="post" enctype="multipart/form-data" accept-charset="utf-8" class="expense-new line-item-form edit-form">
+        <header>
+            <h1>{% if not form.instance.id %}{% trans 'New Expense' %}{% else %}{% trans 'Edit Expense' %}{% endif %}</h1>
+            <nav class="actions">
+                {% if profile.is_admin %}
+                    {% if not form.instance.id %}
+                    <a {% if expense|find_any_memorized:profile %} href="{% url 'memorized-list' %}" {% endif %} class="secondary {% if expense|find_any_memorized:profile %} use-memorized {% else %} disabled {% endif %}">Use Memorized</a>
+                    {% endif %}
+                    {% if not form.instance.select_from_memorized %}
+                    <button id="memorized-expense-form-submit" type="submit" class="primary button">Memorize</button>
+                    {% endif %}
+                {% endif %}
+                {% if not form.instance.is_submitted %}
+                <button id="expense-form-draft-submit" type="submit" class="js-submit primary button">{% trans 'Save as Draft' %}</button>
+                {% endif %}
+                <button id="expense-form-submit" type="submit" class="primary button">{% if form.instance.is_submitted %}{% trans 'Post' %}{% else %}{% trans 'Save' %}{% endif %}</button>
+            </nav>
+        </header>
+        {% csrf_token %}
+        {{ lineitem_formset.management_form }}
+
+        {{ form.external_id }}
+
+        <div class="content-primary">
+
+            <div id="expense-meta">
+                <fieldset id="date-payee">
+                    {% include "forms/input.html" with field=form.payee extra_class="payee" label=_("Payee *") %}
+                </fieldset>
+
+                <fieldset id="amount-location">
+                    {% include "forms/currency.html" with field=form.amount extra_class="expense-amount auto" placeholder="Amount" label=_("Total *") %}
+                </fieldset>
+
+                <fieldset id="expensed-invoicee">
+                    {% if form.expensed_by %}
+                        {% include "forms/input.html" with field=form.expensed_by extra_class="expensed-by" label=_("Expensed by *") %}
+                    {% endif %}
+                </fieldset>
+
+                <fieldset id="personal-reimbursement">
+                    {% include "forms/checkbox.html" with field=form.reimburse extra_class="reimburse" label=_("Personal Reimbursement") %}
+                </fieldset>
+
+                {# hidden checkbox for memorized flag #}
+                <fieldset id="memorized">
+                        {% include "forms/checkbox.html" with field=form.memorized extra_class="memorized" label=_("Memorized") %}
+                </fieldset>
+
+                {# hidden form field set by jquery. value comes from memorized-name modal #}
+                <fieldset id="memorized-name">
+                    {% include "forms/input.html" with field=form.memorized_name extra_class="name" label=_("Name") %}
+                </fieldset>
+            </div>
+
+            <div id="payment-information">
+                <!-- This select field requires multiple pages without javascript -->
+                {% include "forms/input.html" with field=form.paid extra_class="payment" label=_("Status") %}
+                <fieldset id="paid">
+                    <legend><span>{% trans 'Paid Payment Information' %}</span></legend>
+                    {{ form.account.field.initial.title }}
+                    {% include "forms/input.html" with field=form.account extra_class="account-payable" label=_("Paid with *") %}
+                    {% include "forms/input.html" with field=form.check_number extra_class="check-number" label=_("Check number *") %}
+                    {% include "forms/input.html" with field=form.date_paid extra_class="payment-date date" label=_("Date paid *")   %}
+                </fieldset>
+
+                <fieldset id="unpaid">
+                    <legend><span>{% trans 'Unpaid Payment Information' %}</span></legend>
+                    {% if form.account_unpaid %}
+                    <div class="account-payable field">
+                        <label>{% trans 'Company Paying *' %}</label>
+                        {{ form.account_unpaid }}
+                        <div class="error expenses-error-message"></div>
+                    </div>
+                    {% endif %}
+                    <div class="date field">
+                        <label>{% trans 'Due date *' %}</label>
+                        {{ form.date_due }}
+                        <div class="error expenses-error-message"></div>
+                    </div>
+                    <p class="tip">{% trans 'Unpaid expenses appear on your dashboard during the month they are due.' %}</p>
+                </fieldset>
+            </div>
+
+            <fieldset id="attachments" class="expense new">
+                <div class="attachment field">
+                    <label for="{{ form.attachments.auto_id }}">{% trans "Receipts" %}</label>
+                    {{ form.attachments }}
+                    <a class="add">ADD</a>
+                    {% include "forms/checkbox.html" with field=form.no_receipt extra_class="no-receipts" label=_("No Receipts") %}
+                </div>
+                <ul id="attachments-list"></ul>
+            </fieldset>
+        </div>
+
+        {# lineitem_formset #}
+        {# lineitem_formset.errors #}
+        {# lineitem_formset #}
+
+        <!-- hidden inputs for posting to Django are attached here upon saving -->
+        <div class="js-hidden-inputs"></div>
+    </form>
+
+    <!-- this form is ONLY used client side. all inputs are rendered at time of saving as hidden inputs for django. -->
+    <form class="lineitem-live-data">
+        <section class="line-items">
+            <header>
+                <h2>{% trans 'Line Items' %}</h2>
+                <span class="total">
+                    <strong>{% trans 'TOTAL' %} </strong>
+                    <span class="total-amount"></span>
+                </span>
+            </header>
+            <div class="line-items table-wrapper">
+                <a id="new-lineitem-button" class="button button-add" href="#">
+                    {% trans 'New Line Item' %}
+                </a>
+                <table class="line-items">
+
+
+                    <!-- lineitems insert themselves here, can't have nested tbody's -->
+
+                    <tfoot>
+                        <tr>
+                            <td colspan="2">&nbsp;</td>
+                            <td colspan="5" class="amount-td">
+                                <strong class="total-amount-label">TOTAL</strong>
+                                <span class="total-amount">0.00</span>
+                            </td>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </section>
+        <p class="required expense-required">* Required Field</p>
+    </form>
+</section>
+<footer>
+    <nav class="actions">
+        {% if not form.instance.select_from_memorized and profile.is_admin %}
+            <button id="memorized-expense-form-submit-bottom" type="submit" class="memorized-js-submit primary button">Memorize</button>
+        {% endif %}
+        {% if not form.instance.is_submitted %}
+            <button id="expense-form-draft-submit-bottom" type="submit" class="js-submit primary button">{% trans 'Save as Draft' %}</button>
+        {% endif %}
+        <button id="expense-form-submit-bottom" type="submit" class="js-submit primary button">{% if form.instance.is_submitted %}{% trans 'Post' %}{% else %}{% trans 'Save' %}{% endif %}</button>
+    </nav>
+</footer>
+
+{# Modals #}
+<div id="name-memorized-modal">
+    {% include "expenses/includes/name_memorized_expense_modal.html" %}
+</div>
+
+<div id="rename-memorized-modal">
+    {% include "expenses/includes/rename_memorized_expense_modal.html" %}
+</div>
+
+<div id="duplicate-memorized-modal">
+    {% include "expenses/includes/memorized_expense_modal_warning.html"%}
+</div>
+
+<div id="memorized-delete-modal">
+    {% include "expenses/includes/memorized-delete-modal.html" %}
+</div>
+
+<div id="overwrite-warning-modal">
+    {% include "expenses/includes/overwrite-warning-modal.html" %}
+</div>
+
+<div id="memorize-success-modal">
+    {% include "expenses/includes/memorized-success-modal.html" %}
+</div>
+
+<div id="leave-warning-modal">
+    {% include "expenses/includes/discard_continue_changes_modal.html" %}
+</div>
+
+{% endblock %}
+
+
+{% block extra_js %}
+    {% include "javascript/attachment.js.html" %}
+    {% compress js %}
+    <script type="text/javascript" src="{{ STATIC_URL }}js/components/Attachment.js"></script>
+    <script type="text/javascript" src="{{ STATIC_URL }}js/components/LineItem.js"></script>
+    <script type="text/javascript" src="{{ STATIC_URL }}js/components/Association.js"></script>
+    <script type="text/javascript" src="{{ STATIC_URL }}js/components/LineItemForm.js"></script>
+    <script type="text/javascript" src="{{ STATIC_URL }}js/apps/expenses/ExpenseLineItem.js"></script>
+    <script type="text/javascript" src="{{ STATIC_URL }}js/apps/expenses/ExpenseForm.js"></script>
+    {% endcompress %}
+    {% include "javascript/lineitem.js.html" %}
+    <script type="text/javascript">
+        $$.page = {
+            type: 'edit',
+            category: 'expenses'
+        };
+        $$.allowedCategories = {% jsonize allowed_categories %};
+        $$.allowedCompanies = {% jsonize company_list %};
+        $$.invoicees = {% jsonize invoicees %};
+        $$.bankAccountPkList = {{ bank_account_pk_list|default:"[]" }};
+        $$.associationsModalUrl = "{% url 'expense-trip-list' %}";
+
+        $$.memorizeExpenseUrl = "{% url 'expense-memorize' %}";
+        $$.memorizedModalUrl = "{% url 'memorized-list' %}";
+        $$.renameMemorizedUrl = "{% url 'rename-memorized' %}";
+        $$.deleteMemorizedUrl = "{% url 'delete-memorized' %}";
+
+        $(document).ready(function(){
+            $$.lineItems = new $$.LineItemCollection({{ lineitems|safe }});
+
+            //need to initialize existing lineitems as such.
+            $$.lineItems.each(function(itm, idx){
+                itm.set({ existing: true });
+            });
+
+            $$.existingLineItems = new Backbone.Collection({% jsonize lineitems %});
+            $$.expense = new $$.ExpenseFormAppView({
+                initialData: {% jsonize form.instance %},
+                isSubmitted: {% jsonize form.instance.is_submitted %},
+                isPosted: {% jsonize form.instance.is_posted %},
+                isLocked: {% jsonize is_locked %},
+                fromMemorized: {% jsonize form.instance.select_from_memorized %}
+            });
+
+            $$.upload = new $$.UploadAppView({
+                el: $('#attachments'),
+                fileInputContainerEl: $('#attachments .attachment.field'),
+                fileInputEl: $('#id_attachments'),
+                listEl: $('#attachments-list'),
+                {% include "attachments/attachments_to_json.html" %}
+            });
+        });
+
+    </script>
+{% endblock %}

@@ -1,0 +1,101 @@
+{% load i18n %}
+<div id="edit-person-dialog">
+    <form id="people-edit-form" enctype="multipart/form-data" class="billing-edit" action="{% url 'client-self-profile-edit' %}" method="post">
+        {% csrf_token %}
+        <header>
+            <h1>{% trans 'Update My Profile' %}</h1>
+        </header>
+        <div class="content">
+            <div class="error-message" style="display: none;"></div>
+            <div class="primary-secondary-content">
+                <div class="primary-content">
+                    <div class="profile">
+                        <h3>Basic Info</h3>
+
+                        {% if not profile.is_admin and profile.executive_reviewer and request.awarnys_service_level.has_invoicing %}
+                            <span class="er-badge">EXECUTIVE REVIEWER</span>
+                        {% endif %}
+
+                        {% include "people/includes/profile_fields.html" %}
+                    </div>
+                    {% if profile.is_admin %}
+                    <div class="field-wrapper">
+                        <div class="field checkbox {% if form.active.errors %}error{% endif %}">
+                            <label for="{{ form.receive_system_comments.auto_id }}" title="{% trans "Receive System Comments." %}">
+                                {{ form.receive_system_comments }} {{ form.receive_system_comments.label }}
+                            </label>
+                            <label for="{{ form.executive_reviewer.auto_id }}" title="{% trans "Executive Reviewer." %}">
+                                {{ form.executive_reviewer }} {{ form.executive_reviewer.label }}
+                            </label>
+                        </div>
+                    </div>
+                    {% endif %}
+                    {% if request.awarnys_service_level.has_invoicing %}
+                        {% include "people/includes/billinginfo.html" %}
+                    {% endif %}
+                </div>
+                <div class="secondary-content">
+                    <div class="field-wrapper">
+                        <div class="checkbox field">
+                            <label for="change-password">
+                                <input type="checkbox"
+                                       {% if password_form.errors %}checked="checked"{% endif %}
+                                       data-target="new-password"
+                                       name="change-password"
+                                       value="1"
+                                       id="change-password"
+                                       class="collapsible-trigger collapsible-trigger-collapsed">
+                                {% trans "Change login information" %}
+                            </label>
+                        </div>
+                        <div id="new-password" class="fieldset" style="display:none;">
+                            {% include "forms/input.html" with field=user_email_form.email extra_class="email" %}
+                            {{ password_form.errors }}
+                            <div class="password-fields">
+                                {% include "forms/input.html" with field=password_form.old_password extra_class="password" %}
+                                {% include "forms/input.html" with field=password_form.new_password1 extra_class="password" %}
+                                {% include "forms/input.html" with field=password_form.new_password2 extra_class="confirm password" %}
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+            </div>
+        </div><!-- div.content -->
+    </div>
+        <div class="footer">
+            <a class="cancel">{% trans 'Cancel' %}</a>
+            <input type="submit" class="button" value="{% trans "Update" %}">
+        </div><!-- div.footer -->
+    </form>
+</div>
+
+{% block extra_js %}
+<script type="text/javascript">
+    $(document).ready(function(){
+        if ($('#change-password').prop('checked') === true){
+            $('#id_password-old_password').prop('required', true);
+            $('#id_password-new_password1').prop('required', true);
+            $('#id_password-new_password2').prop('required', true);
+            $('#id_user-email').prop('required', true);
+        }else{
+            $('#id_password-old_password').prop('required', false);
+            $('#id_password-new_password1').prop('required', false);
+            $('#id_password-new_password2').prop('required', false);
+            $('#id_user-email').prop('required', false);
+        }
+        $('#change-password').change(function(e){
+            if ($(this).prop('checked') === true){
+                $('#id_password-old_password').prop('required', true);
+                $('#id_password-new_password1').prop('required', true);
+                $('#id_password-new_password2').prop('required', true);
+                $('#id_user-email').prop('required', true);
+            }else{
+                $('#id_password-old_password').prop('required', false);
+                $('#id_password-new_password1').prop('required', false);
+                $('#id_password-new_password2').prop('required', false);
+                $('#id_user-email').prop('required', false);
+            }
+        });
+    });
+</script>
+{% endblock %}

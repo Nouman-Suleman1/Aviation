@@ -1,0 +1,22 @@
+{% load i18n %}
+
+<form id="recipient-dialog" action="{{ current_url }}" method="POST">{% csrf_token %}
+    <fieldset>
+        <header>
+            <h1>{% trans "New recipient" %}</h1>
+        </header>
+        <div class="content">
+            {% include "forms/input.html" with field=form.name %}
+            <div class="radio field">
+                {{ form.is_company }}
+            </div>
+            {% include "forms/input.html" with field=form.billing_email %}
+            {% include "forms/input.html" with field=form.billing_address %}
+
+        </div>
+        <div class="footer">
+            <a class="cancel" href="#">{% trans 'Cancel' %}</a>
+            <input type="submit" class="button" value="{% trans 'Save' %}">
+        </div>
+    </fieldset>
+</form>

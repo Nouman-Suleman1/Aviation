@@ -1,0 +1,234 @@
+.user-accounts {
+	position:relative;
+	padding-top:11px;
+	list-style:none;
+	width:95%;
+	margin-left: 5%;
+	min-width:90px;
+	clear:both;
+	@include border-radius;
+	@include clearfix;
+}
+
+.person,
+.user-account {
+	position:relative;
+	overflow:hidden;
+	float:left;
+	width:$c4*4;
+	margin:0 22px 0 0;
+	min-height:72px;
+	background:$light-texture;
+	@include clearfix;
+	@include wrap;
+	@include border-radius;
+	padding:0;
+	min-width:160px;
+
+	img {
+		float: left;
+	}
+	.user-account-info {
+		float: right;
+		width: 80%;
+
+		h3 {
+			float: left;
+			margin-top: 0 !important; /* sorry. */
+		}
+		.button, 
+		.badge {
+			float: left;
+			clear: left;
+		}
+	}
+    h3 {
+        font-size: 17px;
+    }
+	figure {
+		position:absolute;
+		top:11px;
+		left:11px;
+		width:48px;
+		height:48px;
+		margin-top:-1px;
+		img {
+			width:100%;
+			height:100%;
+		}
+	}
+	a{
+		display:block;
+		overflow:hidden;
+		text-overflow: ellipsis;
+        font-size: 90%;
+	}
+
+}
+
+.person {
+	width:220px;
+	border:$subtle;
+	h3 {
+		position:absolute;
+		top:11px;
+		left:72px;
+		@include font-size(16, 22);
+	}
+	&.person-new {
+		padding:22px 11px 0 11px;
+		margin-bottom:0;
+		min-height:0;
+		label {
+			display:none!important;
+		}
+		select {
+			margin:0;
+		}
+	}
+}
+
+section.people {
+	.person-new,
+	.action-remove,
+	.note,
+	.actions
+	 {
+		display:none;
+	}
+    .person.inactive .badge {
+        position: absolute;
+        bottom: 12px;
+        left: 70px;
+    }
+
+	&.editable {
+
+		.person {
+			background:$white;
+
+			.action-remove {
+				position:absolute;
+				top:0px;
+				right:-3px;
+				opacity:0;
+				color:$grey;
+				text-align:right;
+				line-height:1;
+				padding:0;
+				&:hover,
+				&:active {
+					color:$red;
+				}
+
+				.label {
+					display:none;
+				}
+			}
+			&:hover {
+				.action-remove {
+					opacity:1;
+				}
+			}
+		}
+
+		.note {
+			position:relative;
+			clear:both;
+			@include wrap;
+			padding:11px;
+			background:$light-yellow;
+			margin-left:11px;
+			margin-right:11px;
+			margin-bottom:22px;
+
+			h3 {
+				display:none;
+			}
+			ul {
+				list-style:none;
+				display:inline;
+			}
+
+			li {
+				display: inline;
+				font-family:serif;
+			}
+			p {
+				display:inline;
+				font-family:$serif;
+			}
+		}
+		
+
+		.person-new,
+		.action-remove,
+		.button-add,
+		.actions {
+			display:block;
+		}
+		header .button {
+			display:none;
+		}
+		
+	}
+	.actions {
+		clear:both;
+		@include wrap;
+
+		* {
+			display: inline-block;
+			margin-right:0.6em;
+
+		}
+		span,
+		a {
+			margin-top:.3em;
+			@include font-size(11.315, 22);
+		}
+	}
+
+}
+.avatar,
+.user-accounts img,
+.photo img {
+	margin-top:1px;
+	@include border-radius(3px);
+	background:$bg;
+	@include box-shadow(0px -1px 0px rgba(0,0,0,0.2),0px 2px 0px rgba(255,255,255,0.5));
+}
+#non-collaborators-invite { position: absolute; right: 0; top: 25px; background: none; border: none; }
+#non-collaborators-invite select { width: 100%; }
+
+#people-new-form {
+	.primary-content {
+		width: 85%;
+		margin: 0 auto;
+
+		.field input {
+			width: 100%;
+			margin-bottom: 0;
+		}
+
+		.field-wrapper .field:nth-child(1),
+    	.field-wrapper .field:nth-child(2) {
+        	width: 49%;
+        	clear: both;
+        	display: inline-block;
+        }
+
+        .field-wrapper .field:nth-child(2) {
+        	margin-left: 1%;
+        }
+	}
+
+	.checkbox {
+		width: 70%;
+		margin: 0 auto;
+	}
+}
+
+#people-new-form .footer .button,
+#people-edit-form .footer .button {
+	margin-right: 0;
+}

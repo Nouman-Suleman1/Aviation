@@ -1,0 +1,11 @@
+{% load i18n %}
+
+{% if resent %}
+    {% blocktrans with name=name sent=profile_claim.sent|date:"SHORT_DATE_FORMAT" %}
+    Your invitation was resent to {{ name }} on <strong>{{ sent }}</strong>.
+    {% endblocktrans %}
+{% else %}
+    {% blocktrans with name=name sent=profile_claim.sent|date:"SHORT_DATE_FORMAT" %}
+        An invitation was sent to {{ name }} on <strong>{{ sent }}</strong>, but they've yet to confirm their account.
+    {% endblocktrans %}
+{% endif %}

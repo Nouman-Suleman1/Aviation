@@ -1,0 +1,39 @@
+<!-- $$$ DASHBOARD NAV $$$ -->
+<div id="dash-nav" class="nav">
+    <ul>
+        <a href="{% url 'dashboard-expenses' %}">
+            <li class="nav-item {% if panel == 'expenses' %} active{% endif %}" data-url="{% url 'dashboard-expenses' %}">
+                <div class="nav-title">Expenses</div> 
+                <span id="dash-nav-expense-count" class="nav-item-count">{{ expense_count }}</span>
+            </li>
+        </a>
+        <a href="{% url 'dashboard-bills' %}">
+            <li class="nav-item {% if panel == 'bills' %} active{% endif %}" data-url="{% url 'dashboard-bills' %}">
+                <div class="nav-title">Bills</div>
+                <span id="dash-nav-bills-count" class="nav-item-count">{{ bill_count }}</span>
+            </li>
+        </a>
+        {% if request.awarnys_service_level.has_invoicing %}
+        <a href="{% url 'dashboard-invoices' %}">
+            <li class="nav-item {% if panel == 'invoices' %} active{% endif %}" data-url="{% url 'dashboard-invoices' %}">
+                <div class="nav-title">Invoices</div>
+                <span id="dash-nav-invoices-count" class="nav-item-count">{{ invoices_count }}</span>
+            </li>
+        </a>
+        {% endif %}
+        <a href="{% url 'dashboard-trips' %}">
+            <li class="nav-item {% if panel == 'trips' %} active{% endif %}" data-url="{% url 'dashboard-trips' %}">
+                <div class="nav-title">Trips</div>
+                <span id="dash-nav-trips-count" class="nav-item-count">{{ trip_count }}</span>
+            </li>
+        </a>
+        {% if viewing_as and viewing_as.executive_reviewer or request.user_profile.executive_reviewer and not viewing_as %}
+        <a href="{% url 'dashboard-review' %}">
+            <li class="nav-item {% if panel == 'review' %} active{% endif %}" data-url="{% url 'dashboard-review' %}">
+                <div class="nav-title">Review</div>
+                <span id="dash-nav-trips-count" class="nav-item-count">{{ unapproved_count }}</span>
+            </li>
+        </a>
+        {% endif %}
+    </ul>
+</div>

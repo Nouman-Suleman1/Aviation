@@ -1,0 +1,186 @@
+.comments {
+	position:relative;
+	padding-bottom:22px;
+	form {
+		//@include wrap;
+		label {
+			display:none;
+		}
+		textarea {
+			min-height:176px;
+		}
+		.button {
+			margin-right:$c8;
+			float:right;
+		}
+	}
+    .comments-list-count {
+        text-transform: uppercase;
+        font-weight: bold;
+        padding-bottom: 5px!important;
+    }
+}
+.comments-list, .comments-action {
+	position: relative;
+    text-align: left;
+}
+.comments-list {
+    margin-bottom: 20px;
+}
+
+.comment {
+	position:relative;
+	@include border-radius;
+    border-bottom: $solid;
+
+    &.comment-reply {
+        margin-left: 40px;
+    }
+	cite {
+        float: left;
+        width: $c8*2.3;
+		font-style:normal;
+
+        img {
+            float: left;
+            border: $solid;
+            padding: 3px;
+            margin-right: 10px;
+        }
+		a {
+            display: block;
+            padding-top: 5px;
+			@include font-size(16, 22);
+		}
+		time {
+            display: block;
+			@include font-size(12, 22);
+			color:$grey-l2;
+			font-style:italic;
+		}
+	}
+
+	.comment-comment {
+        min-height: 55px;
+        margin-left: $c8*2.6;
+        margin-right: $c8;
+        padding: 5px 0 0 0;
+		font-family:$serif;
+	}
+    .reply {
+        float: right;
+        margin-top: 7px;
+
+        .todo {
+            @include font-size(12, 22);
+            margin-right: 10px;
+            margin-left: 20px;
+            font-style: italic;
+        }
+        .actions:before,
+        .add-comment:before {
+            @include font-size(32, 22);
+        }
+
+        .actions {
+            z-index: 999;
+            cursor:pointer;
+            padding-left: 10px;
+            padding-top: 5px;
+
+            .actions-wrapper {
+                display: none;
+                position: absolute;
+                top: 0px;
+                right: 30px;
+                width: 180px;
+                background: $white;
+                border: 1px solid #CCC;
+            }
+            a {
+                outline:0;
+                display: block;
+                padding: 0px 10px 4px 10px;
+                @include font-size(13, 22);
+                &:hover {
+                    background-color: $blue;
+                    color: $white;
+                }
+                &:first-child {
+                    border-bottom: 1px solid #CCC;
+                }
+                width: auto;
+            }
+
+            &:before {
+                color: $blue;
+            }
+        }
+    }
+}
+
+span.pictogram {
+    font-family: "entypo";
+    font-size: 3em;
+    line-height: 1em;
+    float: left;
+    height: 20px;
+    width: 20px;
+    color: #5c5955;
+}
+
+.comment span.pictogram {
+    line-height: .4em;
+}
+
+.no-comments {
+    display:none;
+}
+
+@media screen and (min-width: 70em) {
+	.comments {
+        text-align: center;
+        header, form, .comments-list, .comments-list-count {
+            text-align: left;
+        }
+        .actions {
+            margin-top: -13px;
+        }
+		form {
+			textarea {
+				margin-left:0;
+				width:100%;
+			}
+			.button {
+				margin-right:0;
+			}
+		}
+	}
+}
+
+
+#comments-new-dialog {
+    label {
+        display: none;
+        width: auto;
+    }
+    textarea {
+        width: 100%;
+        margin: 0;
+        height: 130px;
+        margin-bottom: 15px;
+    }
+
+    #comments-todo-field {
+        display: none;
+        > label {
+            display: inline-block;
+        }
+    }
+}
+
+.ui-dialog form.discussion-form {
+    .footer .button {
+        margin-right: 0;
+    }
+}

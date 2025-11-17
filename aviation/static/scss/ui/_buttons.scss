@@ -1,0 +1,256 @@
+// Default Button Styles
+input[type=submit]{
+	-webkit-appearance: none;
+}
+
+button,
+.button,
+input[type='submit'] {
+	background-color:$blue;
+	border:1px solid $dark-blue;
+	text-shadow:0 -1px 1px rgba(0,0,0,0.3);
+	color:$bg;
+	display:inline-block;
+	padding:12px 24px 10px 24px;
+    text-transform: uppercase;
+	font-family:$sans;
+	cursor:pointer;
+	font-weight:$regular;
+	font-weight:$bold;
+	-webkit-font-smoothing:antialiased;
+	@include box-shadow(0 1px 0px rgba(255,255,255,0.5)inset , 0 1px 1px rgba(0,0,0,0.4));
+	@include font-size(13, 13);
+	@include border-radius;
+	&:hover {
+		color:$bg;
+	}
+	&:active {
+		background-color:$dark-blue;
+		color:$blue;
+		@include box-shadow(0 1px 0px rgba(0,0,0,0.3) inset, 0 1px 1px rgba(255,255,255,1));
+	}
+	&:focus{
+    outline:none;
+	}
+
+	// Mini Buttons
+	&.mini {
+		@include font-size(11.315, 11);
+		//text-transform:uppercase;
+		-webkit-font-smoothing:antialiased;
+		font-weight:$bold;
+	  	letter-spacing:0.05em;
+		padding:2px 4px 0 4px;
+		@include box-shadow(0 1px 0px rgba(255,255,255,0.15) inset, 0 1px 0px rgba(0,0,0,0.25));
+		&:active {
+			@include box-shadow(0 1px 0px rgba(0,0,0,0.1) inset, 0 1px 0px rgba(255,255,255,1));
+		}
+	}
+	// Big Buttons
+	&.big {
+		@include font-size(14,14);
+		padding:8px 16px 6px 16px;
+		font-weight:$bold;
+		text-shadow:0 -1px 1px rgba(0,0,0,0.7);
+		-webkit-font-smoothing:antialiased;
+	}
+	&.small {
+		@include font-size(11,11);
+        padding: 8px 12px 6px 12px;
+    }
+	// Red Buttons
+	&.red {
+		background-color:$red;
+		border:1px solid $dark-red;
+		&:active {
+			background-color:$dark-red;
+		}
+	}
+
+	// Orange Buttons
+	&.orange {
+		background:$orange;
+		border:1px solid $dark-orange;
+		text-shadow:0 -1px 1px rgba(0,0,0,0.2);
+		&:active {
+			background-color:$dark-orange;
+		}
+	}
+
+	// Maroon Buttons
+	&.maroon {
+		background:$maroon;
+		border:1px solid $dark-maroon;
+		&:active {
+			background-color:$dark-maroon;
+		}
+	}
+
+	// Yellow Buttons
+	&.yellow {
+		background:$yellow;
+		color:$grey-d1;
+		text-shadow:0 1px 1px rgba(255,255,255,0.3);
+		border:1px solid $dark-yellow;
+		&:active {
+			background-color:$dark-yellow;
+			color:$grey-d3;
+		}
+	}
+
+	//Green Buttons
+	&.green {
+		background-color:$green;
+		border:1px solid $dark-green;
+		&:active {
+			background-color:$dark-green;
+		}
+	}
+	//Gray Buttons
+	&.gray {
+		background-color:$grey-l3;
+		border:1px solid $grey-l1;
+		&:active {
+			background-color:$grey-l1;
+		}
+	}
+	//Blue Buttons
+	&.blue {
+		background-color:$blue;
+		border:1px solid $dark-blue;
+		&:active {
+			background-color:$dark-blue;
+		}
+	}
+
+	// Black Buttons
+	&.black {
+		background:$grey-d1;
+		text-shadow:0 -1px 1px #000;
+		border:1px solid $grey-d4;
+		@include box-shadow(0 1px 0px rgba(255,255,255,0.15) inset, 0 1px 1px rgba(0,0,0,0.1));
+
+		&:hover {
+			color:$grey-l5;
+		}
+		&:active {
+			background:$grey-d2;
+			color:$grey-l4;
+			@include box-shadow(0 1px 0px rgba(0,0,0,0.15) inset, 0 1px 1px rgba(255,255,255,0.1));
+		}
+	}
+
+	//Disabled
+	&.disabled {
+		background-color:$grey-l4;
+		border: 1px solid $grey-l4;
+		@include box-shadow(0 0 0 0);
+		text-shadow:none;
+		cursor:default !important;
+		text-decoration: none;
+		color:$bg;
+	}
+}
+
+//Button Group
+.button-group{
+	.button {
+		margin-left:0;
+		margin-right:0;
+		display:block;
+		float:left;
+		border-right:1px solid rgba(0,0,0,0.5);
+		border-left:1px solid rgba(255,255,255,0.3);
+		@include border-radius(0);
+
+		&:active {
+			border-right:1px solid rgba(0,0,0,0.1);
+			border-left:1px solid rgba(0,0,0,0.1);
+			@include box-shadow(1px 1px 1px rgba(0,0,0,0.3) inset, 0 1px 1px rgba(255,255,255,1));
+		}
+	}
+}
+.button-group {
+	.button:first-child {
+			@include border-top-left-radius(3px);
+			@include border-bottom-left-radius(3px);
+			border-left:1px solid $grey-d4;
+	}
+		.button:last-child {
+			@include border-top-right-radius(3px);
+			@include border-bottom-right-radius(3px);
+			border-right:1px solid $grey-d4;
+	}
+}
+
+//Slide-in buttons
+.slide-button {
+	position:absolute;
+	top:0;
+	right:11px;
+	@include font-size(11.315, 12);
+	background:$grey-l3;
+	color:$white;
+	padding:3px 5px 2px 5px;
+	@include border-bottom-right-radius;
+	@include border-bottom-left-radius;
+
+	&:hover {
+		color:$bg;
+		background:$grey-l2;
+	}
+}
+
+//Circle buttons
+.button.circle-button{
+	@include border-radius(100px);
+	text-shadow:0 0 0 0;
+	box-shadow:0 0 0 0;
+	border:0;
+	padding:0;
+	width:21px;
+	height:21px;
+	text-align:center;
+	opacity:0.8;
+
+	&:hover {
+		opacity:1;
+	}
+
+	span {
+		text-shadow:0 0 0 0;
+		display:block;
+		padding:4px 0 0 4px;
+	}
+	[data-icon]:before {
+		text-align:center;
+		@include font-size(12,12);
+	}
+	label {
+		display:none;
+	}
+}
+
+.button-add, .button-hide {
+    border: $solid;
+    border-color: $grey-l3;
+    background: $grey-l4;
+    border-top: none;
+    color: #555;
+    text-shadow: none;
+    @include box-shadow(0 0 0 rgba(0,0,0,0)inset , 0 0 0 rgba(0,0,0,0));
+    @include border-radius(0);
+
+    &:active {
+        background-color:$grey-l3;
+        color:$white;
+    }
+}
+
+.button-add {
+    padding-left: 40px;
+    background: $grey-l4 image-url("icons/add.png") no-repeat 10px 9px;
+}
+.button-add:hover {
+    color: #777;
+}

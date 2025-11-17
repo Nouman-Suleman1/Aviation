@@ -1,0 +1,52 @@
+{% load i18n %}
+
+{% block content %}
+<form id="companies-edit-form" class="billing-edit" action="{{ company.get_edit_url }}" method="POST" class="group-errors" data-has-invoicing="{{ request.awarnys_service_level.has_invoicing }}">
+    {% csrf_token %}
+    <header>
+        <h1>
+            {% blocktrans with company=company.name %}
+                Edit {{ company }}
+            {% endblocktrans %}
+        </h1>
+    </header>
+    <div class="content">
+        <div class="error-message" style="display: none;"></div>
+        <div class="field-wrapper">
+            <div class="first-row active-field">
+                {% include "forms/input.html" with field=form.name extra_class="company-name" %}
+                {% include "forms/checkbox.html" with field=form.delete extra_class="delete hide" %}
+                {% if request.awarnys_service_level.multiple_companies_allowed %}
+                {% include "forms/checkbox.html" with field=form.active label=_("Active") extra_class="active" %}
+                {% else %}
+                <input type="hidden" name="active" id="id_active" value="{{ form.active.value }}" />
+                {% endif %}
+
+            </div>
+        </div>
+        {# if request.awarnys_service_level.has_invoicing #}
+            {% include "companies/includes/billing_info.html" %}
+        {# endif #}
+        <div id="company-accounts">
+            {% include "companies/includes/account_formset.html" %}
+        </div>
+    </div>
+    <div class="footer">
+        {% if form.delete %}
+        {% if not request.awarnys_service_level.multiple_companies_allowed %}
+            {% include "forms/checkbox.html" with field=form.delete extra_class="delete" label=_("Delete") %}
+        {% endif %}
+        {% endif %}
+        <a class="cancel">{% trans 'Cancel' %}</a>
+        <a class='button red red_hover' id='delete-company-intent'> {% trans 'Delete' %}</a>
+        <input type="submit" value="{% trans "Update" %}" class="button"  id='edit-company-submit'>
+        <div id='delete-company-confirm' class="hide delete-confirm-dialog">
+               <h4>Are you sure that you want to delete {{ company.name }}?</h4>
+                <span>
+                    <a class='button red red_hover' id='delete-company-yes'> {% trans 'Yes' %}</a>
+                    <a class='button green' id='delete-company-no'> {% trans 'No' %}</a>
+                </span>
+        </div>
+    </div>
+</form>
+{% endblock %}

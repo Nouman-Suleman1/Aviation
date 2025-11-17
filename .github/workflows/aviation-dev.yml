@@ -1,0 +1,128 @@
+name: Deploy Dev to Amazon ECS
+
+on:
+  push:
+    branches:
+      - dev
+
+concurrency:
+  group: aviation-dev
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  deploy:
+    name: Deploy
+    runs-on: ubuntu-latest
+    env:
+      ECR_REGISTRY: 440680873012.dkr.ecr.us-east-1.amazonaws.com
+      ECR_REPOSITORY: web-dev
+      CONTAINER_NAME: web-dev
+      SERVICE_NAME: web-dev
+      CLUSTER_NAME: stage-cluster
+      SLACK_WEBHOOK_ALERTS: ${{ secrets.SLACK_WEBHOOK_ALERTS }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v2
+
+      - name: Slack Notify
+        uses: 8398a7/action-slack@v3
+        with:
+          status: custom
+          fields: workflow, commit, repo, ref, author
+          custom_payload: |
+            {
+              attachments: [{
+                text: `${process.env.AS_WORKFLOW}\n deployment starting for ${process.env.AS_REPO}@${process.env.AS_REF} : ${process.env.AS_COMMIT} by ${process.env.AS_AUTHOR}`,
+             }]
+            }
+        env:
+          SLACK_WEBHOOK_URL: "${{ env.SLACK_WEBHOOK_ALERTS }}"
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v1
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: us-east-1
+
+      - name: Login to Amazon ECR
+        id: login-ecr
+        uses: aws-actions/amazon-ecr-login@v1
+
+      - name: Build, tag, and push image to Amazon ECR
+        id: build-image
+        env:
+          ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
+          IMAGE_TAG: ${{ github.sha }}
+        run: |
+          docker build -t $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG .
+          docker push $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG
+          echo "::set-output name=image::$ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG"
+      - name: Fill in the new image ID in the Amazon ECS task definition
+        id: task-def
+        uses: aws-actions/amazon-ecs-render-task-definition@v1
+        with:
+          task-definition: task-definition-dev.json
+          container-name: web-dev
+          image: ${{ steps.build-image.outputs.image }}
+
+      - name: Deploy Amazon ECS task definition
+        uses: aws-actions/amazon-ecs-deploy-task-definition@v1
+        with:
+          task-definition: ${{ steps.task-def.outputs.task-definition }}
+          service: "${{ env.SERVICE_NAME }}"
+          cluster: "${{ env.CLUSTER_NAME }}"
+          wait-for-service-stability: true
+
+      - name: Slack Notify
+        uses: 8398a7/action-slack@v3
+        if: failure()
+        with:
+          status: custom
+          fields: workflow, repo, ref
+          custom_payload: |
+            {
+              attachments: [{
+                color: '${{ job.status }}' === 'failure' ? 'danger' : 'warning',
+                text: `${process.env.AS_WORKFLOW}\n deployment of ${process.env.AS_REPO}@${process.env.AS_REF} failed`,
+             }]
+            }
+        env:
+          SLACK_WEBHOOK_URL: "${{ env.SLACK_WEBHOOK_ALERTS }}"
+
+      - name: Slack Notify
+        uses: 8398a7/action-slack@v3
+        if: cancelled()
+        with:
+          status: custom
+          fields: workflow, repo, ref
+          custom_payload: |
+            {
+              attachments: [{
+                color: '${{ job.status }}' === 'cancelled' ? 'warning' : 'warning',
+                text: `${process.env.AS_WORKFLOW}\n deployment of ${process.env.AS_REPO}@${process.env.AS_REF} cancelled`,
+             }]
+            }
+        env:
+          SLACK_WEBHOOK_URL: "${{ env.SLACK_WEBHOOK_ALERTS }}"
+
+      - name: Slack Notify
+        uses: 8398a7/action-slack@v3
+        if: success()
+        with:
+          status: custom
+          fields: workflow, repo, ref, took
+          custom_payload: |
+            {
+              attachments: [{
+                color: '${{ job.status }}' === 'success' ? 'good' : 'good',
+                text: `${process.env.AS_WORKFLOW}\n deployment complete of ${process.env.AS_REPO}@${process.env.AS_REF}`,
+             }]
+            }
+        env:
+          SLACK_WEBHOOK_URL: "${{ env.SLACK_WEBHOOK_ALERTS }}"

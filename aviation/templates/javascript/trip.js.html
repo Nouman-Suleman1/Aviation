@@ -1,0 +1,197 @@
+{% load i18n %}
+
+<script id="legTemplate" type="text/x-jquery-tmpl">
+{% verbatim %}
+    <input type="hidden" name="children-${cOrder}-id" value="${id}">
+    <h1 class="legend"><span class="label">Leg </span><span class="count">${tIndex}</span></h1>
+    <input type="hidden" class="rank" name="children-${cOrder}-rank" value="${rank}">
+    <div class="actions">
+        <span class="item">${tIndex}.</span>
+        <div class="move-actions">
+            {{if tIndex!=1}}
+            <a class="move-leg-up" title="Move this leg up"><span class="icon" data-icon="&#59231;" aria-hidden="true"></span><label>Move leg up</label></a>
+            {{/if}}
+            {{if tIndex!=legCount}}
+            <a class="move-leg-down" title="Move this leg down"><span class="icon" data-icon="&#59228;" aria-hidden="true"></span><label>Move leg down</label></span></a>
+            {{/if}}
+        </div>
+    </div>
+    <div class="content">
+        <div class="from-to-lease">
+            <fieldset>
+                <span class="required">Start Location *</span>
+                <legend><h4>From</h4></legend>
+                <div class="location field">
+                    <label for="">Start location</label>
+                    <input title="${start_location_tooltip}" type="text" class="start_location" placeholder="From" value="${start_location_name}">
+                    <input type="hidden" name="children-${cOrder}-start_location" value="${start_location_id}" id="hidden-start-location">
+                    <div class="error trip-error-message"></div>
+                </div>
+                <span class="required">Start Date *</span>
+                <div class="date field">
+                    <label for="">Start date</label>
+                    <input type="text" placeholder="Date" class="start_date" value="${start_date}" name="children-${cOrder}-start_date">
+                    <div class="error trip-error-message"></div>
+                </div>
+
+            </fieldset>
+            <fieldset>
+                <span class="required">End Location *</span>
+                <legend><h4>To</h4></legend>
+                <div class="location field">
+                    <label for="">End location</label>
+                    <input title="${end_location_tooltip}" type="text" class="end_location" placeholder="To" value="${end_location_name}">
+                    <input type="hidden" name="children-${cOrder}-end_location" value="${end_location_id}" id="hidden-end-location">
+                    <div class="error trip-error-message"></div>
+                </div>
+                <span class="required">End Date *</span>
+                <div class="date field">
+                    <label for="">End date</label>
+                    <input type="text" placeholder="Date" class="end_date" value="${end_date}" name="children-${cOrder}-end_date">
+                    <div class="error trip-error-message"></div>
+                </div>
+            </fieldset>
+            <fieldset>
+                <legend><h4>&nbsp;</h4></legend>
+                <div class="select field">
+                {{if is_locked}}
+                    <label for="children-${cOrder}-aircraft">{% endverbatim %}{% trans 'Aircraft' %}{% verbatim %}</label>
+                    {{each(index, obj) aircrafts}}
+                        {{if obj.id === asset_used}}<span class="value">${obj.name}</span>{{/if}}
+                    {{/each}}
+                {{else}}
+                    <div class="required">Aircraft *</div>
+                    <select name="children-${cOrder}-asset_used" class="asset_used">
+                        <option value="">Aircraft</option>
+                        {{each(index, obj) aircrafts}}
+                            <option value="${obj.id}" {{if obj.id === asset_used}}selected="selected"{{/if}}>${obj.name}</option>
+                        {{/each}}
+                    </select>
+                    <div class="error trip-error-message"></div>
+                {{/if}}
+                </div>
+                {{if userIsAdmin}}
+                    {{if has_invoicing}}
+                        {{if is_locked}}
+                            <div class="select field field-invoicee">
+                                <label for="children-${cOrder}-invoicee">{% endverbatim %}{% trans 'Invoicee' %}{% verbatim %}</label>
+                                {{each(groupIndex, group) invoicees}}
+                                    {{each(index, obj) group.items}}
+                                        {{if invoicee==obj.id}}<span class="value">${obj.name}</span>{{/if}}
+                                    {{/each}}
+                                {{/each}}
+                            </div>
+                        {{else}}
+                        <div class="select field field-invoicee">
+                            <label for="children-${cOrder}-invoicee">{% endverbatim %}{% trans 'Invoicee' %}{% verbatim %}</label>
+                            {{if needs_lease}}<span class="required">Leased By *</span>{{/if}}
+                                <select name="children-${cOrder}-invoicee" class="invoicee">
+                                    <option value="">{% endverbatim %}{% trans 'Leased By' %}{% verbatim %}</option>
+                                    {{each(groupIndex, group) invoicees}}
+                                        <optgroup label="${group.name}">
+                                        {{each(index, obj) group.items}}
+                                            <option value="${obj.id}" {{if invoicee==obj.id}}selected="selected"{{/if}}>${obj.name}</option>
+                                        {{/each}}
+                                        </optgroup>
+                                    {{/each}}
+                                </select>
+                            </div>
+                        {{/if}}
+                        <div class="field field-rate">
+                            <div class="rate-required required">Lease Rate *</div>
+                            <label for="id_children-${cOrder}-rate">Lease Rate</label>
+                            {{if is_locked}}
+                                <span class="value">${rate}/hr</span>
+                            {{else}}
+                                <input id="id_children-${cOrder}-rate" type="text" placeholder="" class="rate" name="children-${cOrder}-rate" value="${rate}" />&nbsp;
+                                <abbr title="hours" class="unit">$/hour</abbr>
+                            {{/if}}
+                            <div class="error trip-error-message"></div>
+                        </div>
+                    {{/if}}
+                {{/if}}
+            </fieldset>
+        </div>
+
+        <div class="passengers-pilots-rates">
+            <div class="passengers text-input field">
+                <span><h4>Passengers</h4></span>
+                <input type="text" class="passenger-autocomplete" placeholder="Passenger Name" value="">
+                <textarea name="children-${cOrder}-non_client_passengers" class="non_client_passengers" style="display:none">${nonClientPassengers}</textarea>
+                <div class="passengers-list"></div>
+                {{if passengers}}
+                <select name="children-${cOrder}-passengers" multiple="multiple" style="display:none">
+                    {{each(index, obj) passengers}}
+                        <option value="${obj.id}" selected="selected">${obj.name}</option>
+                    {{/each}}
+                </select>
+                {{/if}}
+            </div>
+
+            <div class="pilots text-input field">
+                <span><h4>Pilots</h4></span>
+                <input type="text" class="pilot-autocomplete" placeholder="Pilot Name" value="">
+                <div class="pilots-list"></div>
+                {{if pilots}}
+                <select name="children-${cOrder}-pilots" multiple="multiple" style="display:none">
+                    {{each(index, obj) pilots}}
+                        <option value="${obj.id}" selected="selected">${obj.name}</option>
+                    {{/each}}
+                </select>
+                {{/if}}
+            </div>
+        </div>
+
+        <section class="fieldset fieldset-flight-details locked">
+            <h4>Flight Details</h4>
+            {{if is_locked}}
+                <div class="field field-flight-time">
+                    <h5>Engine hours</h5>
+                    <span class="value">${engine_hours}</span>&nbsp;<abbr title="hours" class="unit">hrs</abbr>
+                    <input id="id_children-${cOrder}-engine_hours" type="hidden" placeholder="0" class="engine_hours" name="children-${cOrder}-engine_hours" value="${engine_hours}">&nbsp;
+                </div>
+            {{else}}
+            <div class="field field-flight-time">
+                <label for="id_children-${cOrder}-engine_hours">Engine hours</label>
+                <input id="id_children-${cOrder}-engine_hours" type="text" placeholder="0" class="engine_hours" name="children-${cOrder}-engine_hours" value="${engine_hours}">&nbsp;
+                <abbr title="hours" class="unit">hrs</abbr>
+            </div>
+            {{/if}}
+            <div class="field field-fuel-burn">
+                <label for="id_children-${cOrder}-fuel_burned">Fuel burn</label>
+                <input id="id_children-${cOrder}-fuel_burned" type="text" placeholder="0" class="fuel_burned" name="children-${cOrder}-fuel_burned" value="${fuel_burned}">&nbsp;
+                <abbr title="gallons" class="unit">gals</abbr>
+            </div>
+            <div class="field field-distance">
+                <label for="id_children-${cOrder}-distance">Distance travelled</label>
+                <input id="id_children-${cOrder}-distance" type="text" placeholder="0" class="distance" name="children-${cOrder}-distance" value="${distance}">&nbsp;
+                <abbr title="nautical miles" class="unit">nm</abbr>
+            </div>
+        </section>
+
+        <div class="remove-row">
+            <a class="delete-leg" title="Delete this leg"><span class="icon" data-icon="&#8854;" aria-hidden="true"></span><label>Remove Leg</label></a>
+        </div>
+        <div>
+            <p class="required">* Required Field</p>
+        </div>
+    </div>
+{% endverbatim %}
+</script>
+<script id="deletedlegTemplate" type="text/x-jquery-tmpl">
+{% verbatim %}
+    <input type="hidden" name="children-${cOrder}-id" value="${id}">
+    <input type="hidden" name="children-${cOrder}-start_location" value="${start_location_id}">
+    <input type="hidden" name="children-${cOrder}-start_date" value="${start_date}">
+    <input type="hidden" name="children-${cOrder}-end_location" value="${end_location_id}">
+    <input type="hidden" name="children-${cOrder}-end_date" value="${end_date}">
+    <input type="hidden" name="children-${cOrder}-asset_used" value="${asset_used}">
+    <input type="hidden" name="children-${cOrder}-DELETE" value="true">
+{% endverbatim %}
+</script>
+
+<script id="peopleTemplate" type="text/x-jquery-tmpl">
+{% verbatim %}
+    ${name}  <a href="#" class="delete"><span class="icon" data-icon="&#10006;" aria-hidden="true"></span><label>Delete</label></a>
+{% endverbatim %}
+</script>

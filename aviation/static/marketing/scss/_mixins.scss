@@ -1,0 +1,69 @@
+@mixin font-size($font-size: 16) {
+  $rem: ($font-size / 10);
+  font-size: $font-size * 1px;
+  font-size: "#{$rem}rem";
+}
+
+/* Border radius */
+@mixin rounded($radius: 5px) {
+  -webkit-border-radius : $radius;
+  -moz-border-radius : $radius;
+  border-radius : $radius;
+  -webkit-background-clip: padding-box;
+  -moz-background-clip: padding-box;
+  background-clip: padding-box;
+}
+
+@mixin border-radius($topright: 0, $bottomright: 0, $bottomleft: 0, $topleft: 0) {
+  -webkit-border-top-right-radius : $topright;
+  -webkit-border-bottom-right-radius : $bottomright;
+  -webkit-border-bottom-left-radius : $bottomleft;
+  -webkit-border-top-left-radius : $topleft;
+  -moz-border-radius-topright : $topright;
+  -moz-border-radius-bottomright : $bottomright;
+  -moz-border-radius-bottomleft : $bottomleft;
+  -moz-border-radius-topleft : $topleft;
+  border-top-right-radius : $topright;
+  border-bottom-right-radius : $bottomright;
+  border-bottom-left-radius : $bottomleft;
+  border-top-left-radius : $topleft;
+}
+
+/* Drop shadow */
+@mixin drop-shadow($x-axis: 0, $y-axis: 1px, $blur: 2px, $r: 0, $g: 0, $b: 0, $alpha: 0.1) {
+  -webkit-box-shadow: $x-axis $y-axis $blur rgba($r, $g, $b, $alpha);
+  -moz-box-shadow: $x-axis $y-axis $blur rgba($r, $g, $b, $alpha);
+  box-shadow: $x-axis $y-axis $blur rgba($r, $g, $b, $alpha);
+}
+
+@mixin inset-shadow($x-axis: 0, $y-axis: 3px, $blur: 5px, $alpha: 0.2) {
+  -webkit-box-shadow: inset $x-axis $y-axis $blur rgba(0, 0, 0, $alpha);
+  -moz-box-shadow: inset $x-axis $y-axis $blur rgba(0, 0, 0, $alpha);
+  box-shadow: inset $x-axis $y-axis $blur rgba(0, 0, 0, $alpha);
+}
+
+/* Transition */
+@mixin transition($prop: "color", $duration: 0.2s) {
+  transition-property: $prop;
+  -webkit-transition-property: $prop;
+  -moz-transition-property: $prop;
+  -o-transition-property: $prop;
+  -ms-transition-property: $prop;
+  transition-duration: $duration;
+  -webkit-transition-duration: $duration;
+  -moz-transition-duration: $duration;
+  -o-transition-duration: $duration;
+  -ms-transition-duration: $duration;
+  transition-timing-function: ease-in-out;
+  -webkit-transition-timing-function: ease-in-out;
+  -moz-transition-timing-function: ease-in-out;
+  -o-transition-timing-function: ease-in-out;
+  -ms-transition-timing-function: ease-in-out;
+}
+
+/* box model */
+@mixin box-sizing() {
+	-webkit-box-sizing: border-box; /* Safari/Chrome, other WebKit */
+	-moz-box-sizing: border-box;    /* Firefox, other Gecko */
+	box-sizing: border-box;         /* Opera/IE 8+ */
+}

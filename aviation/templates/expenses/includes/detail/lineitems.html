@@ -1,0 +1,129 @@
+{% load i18n set_tag row_tags awarnys_tags %}
+
+
+<section class="line-items">
+    <header>
+        <h2>{% trans "Line Items" %}</h2>
+    </header>
+
+    {% if lineitems %}
+    <div class="line-items content-wrapper">
+        <table class="line-items">
+            <thead>
+                <tr class="thead-count">
+                    <td class="count">
+                        Detail
+                    </td>
+                    {% set as head_foot %}
+                    <td class="amount" colspan="4">
+                        Total ${{ expense_info.lineitem_total|currency|default:"0.00" }}
+                    </td>
+                    {% endset %}
+                    {{ head_foot }}
+                </tr>
+                <tr class="tbody-thead">
+                    <td class="category">{% trans 'Category' %}</td>
+                    <td class="description">{% trans 'Description' %}</td>
+                    <td class="quantity">{% trans 'QTY.' %}</td>
+                    <td class="amount">{% trans 'Amount' %}</td>
+                </tr>
+            </thead>
+            {% for lineitem in lineitems %}
+                {% ifchanged lineitem.tracked_object %}
+                <tbody>
+                    <tr>
+                    <th class="tracked-item-heading trip" colspan="5">
+                        <div class="th">
+                        {% if not lineitem.tracked_object %}
+                            No Association
+                        {% else %}
+                            {% with tracked_info=lineitem.tracked_object|info %}
+                                {% if lineitem.tracked_object.category_id == 1 %}
+                                <a href="{{ tracked_info.detail_url }}">
+                                    {{ lineitem.tracked_object.code }}
+                                </a>
+                                {%  else %}
+                                <a href="{{ tracked_info.detail_url }}">
+                                    {{ tracked_info }}
+                                </a>
+                                {% endif %}
+                            {% endwith %}
+                        {% endif %}
+                        </div>
+                    </th>
+                    </tr>
+                </tbody>
+                {% endifchanged %}
+                <tbody class="lineitem-rows">
+                    <tr>
+                        {% set as render_value %}
+                        {% if errors %}
+                            <span class="invalid">{{ value }}</span>
+                        {% else %}
+                            {{ value }}
+                        {% endif %}
+                        {% endset %}
+                        <td class="category">
+                        {% with value=lineitem.account.full_title|default:_('&lt;unknown&gt;') errors=lineitem.errors.account %}
+                            <span class="line-item-type">{{ render_value }}</span>
+                        {% endwith %}
+                        </td>
+                        <td class="description">
+                        {% with value=lineitem.description errors=lineitem.errors.description %}
+                            <span class="line-item-descrip">{{ render_value }}</span>
+                        {% endwith %}
+                        </td>
+                        <td class="quantity">
+                        {% if lineitem.charge_units != None %}
+                            {% with value=lineitem.charge_units|floatformat errors=lineitem.errors.charge_units %}{{ render_value }}{% endwith %}
+                        {% endif %}
+                        </td>
+                        <td class="amount">
+                        {% render as value %}${{ lineitem.amount|currency|default:"0" }}{% endrender %}
+                        {% with errors=lineitem.errors.amount %}
+                            {{ render_value }}
+                        {% endwith %}
+                        </td>
+                    </tr>
+                    <tr>
+                        <td class="date">
+                            {% if lineitem.date %}
+                                <span class="line-item-date">{{ lineitem.date|date:"SHORT_DATE_FORMAT" }}</span>
+                            {% else %}
+                                <span class="line-item-date">{{ lineitem.transaction.date_transacted|date:"SHORT_DATE_FORMAT" }}</span>
+                            {% endif %}
+                        </td>
+                        <td class="location">
+                            {% if lineitem.location != None %}<span class="line-item-location" title="{{ lineitem.location.tooltip }}">{{ lineitem.location }}</span>{% endif %}
+                        </td>
+                        <td class="invoicee" colspan="2">
+                            {% if lineitem.invoicee != None and request.user_profile.is_admin %}
+                                <span class="line-item-invoicee">{{ lineitem.invoicee }}</span>
+                            {% endif %}
+                            {% with expense_charge=lineitem.invoice_charge.get %}
+                            {% if expense_charge %}
+                                {% with invoice=expense_charge.charge.transaction.transaction_invoice.get %}
+                                {# Some old invoice transactions are not connected to invoices, requiring the following conditional. #}
+                                {% if invoice %}
+                                <b><a href="{% url 'invoice-detail' invoice.number %}">{% trans "Invoiced" %}</a></b>
+                                {% endif %}
+                                {% endwith %}
+                            {% endif %}
+                            {% endwith %}
+                        </td>
+                    </tr>
+                </tbody>
+            {% endfor %}
+            <tfoot>
+                <tr class="tfoot-count">
+                    {{ head_foot }}
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+    {% else %}
+        <p class="content-wrapper">
+            {% trans "There are no line items for this expense." %}
+        </p>
+    {% endif %}
+</section>

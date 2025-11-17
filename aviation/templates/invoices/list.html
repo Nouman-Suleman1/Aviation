@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load i18n awarnys_tags paginav set_tag row_tags compress %}
+
+{% block head_title %}{% trans 'Invoice List' %}{% endblock %}
+{% block awarnys_class %}invoices{% endblock %}
+
+{% block main %}
+<div class="filter-panel">
+    {% include "invoices/includes/search_form.html" %}
+</div>
+<section id="invoices-index" class="tracked-item index panel view index-panel list-app" data-awarnys-class="invoices">
+    {% include "invoices/includes/list.html" %}
+</section>
+
+{% endblock %}
+
+{% block logScript %}
+<script src="https://cdn.logr-ingest.com/LogRocket.min.js" crossorigin="anonymous"></script>
+<script>window.LogRocket && window.LogRocket.init('ndy2wl/awarnys');</script>
+{% endblock %}
+
+
+{% block extra_js %}
+{% compress js %}
+    <script type="text/javascript" src="{{ STATIC_URL }}js/components/ListFilterView.js"></script>
+    <script type="text/javascript" src="{{ STATIC_URL }}js/components/ListView.js"></script>
+    <script type="text/javascript">
+    	$$.page = {
+            type: 'list',
+            category: 'invoices'
+        };
+
+        $(document).ready(function(){
+            $$.filter = new $$.ListFilterAppView();
+            $$.list = new $$.ListView();
+        });
+    </script>
+{% endcompress %}
+{% endblock %}

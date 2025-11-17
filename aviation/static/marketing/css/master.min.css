@@ -1,0 +1,801 @@
+/*! normalize.css 2011-11-04T15:38 UTC - http://github.com/necolas/normalize.css */
+/* =============================================================================
+   HTML5 display definitions
+   ========================================================================== */
+/*
+ * Corrects block display not defined in IE6/7/8/9 & FF3
+ */
+article,
+aside,
+details,
+figcaption,
+figure,
+footer,
+header,
+hgroup,
+nav,
+section {
+  display: block; }
+
+/*
+ * Corrects inline-block display not defined in IE6/7/8/9 & FF3
+ */
+audio,
+canvas,
+video {
+  display: inline-block;
+  *display: inline;
+  *zoom: 1; }
+
+/*
+ * Prevents modern browsers from displaying 'audio' without controls
+ */
+audio:not([controls]) {
+  display: none; }
+
+/*
+ * Addresses styling for 'hidden' attribute not present in IE7/8/9, FF3, S4
+ * Known issue: no IE6 support
+ */
+[hidden] {
+  display: none; }
+
+/* =============================================================================
+   Base
+   ========================================================================== */
+/*
+ * 1. Corrects text resizing oddly in IE6/7 when body font-size is set using em units
+ *    http://clagnut.com/blog/348/#c790
+ * 2. Keeps page centred in all browsers regardless of content height
+ * 3. Prevents iOS text size adjust after orientation change, without disabling user zoom
+ *    www.456bereastreet.com/archive/201012/controlling_text_size_in_safari_for_ios_without_disabling_user_zoom/
+ */
+html {
+  font-size: 100%;
+  /* 1 */
+  overflow-y: scroll;
+  /* 2 */
+  -webkit-text-size-adjust: 100%;
+  /* 3 */
+  -ms-text-size-adjust: 100%;
+  /* 3 */ }
+
+/*
+ * Addresses margins handled incorrectly in IE6/7
+ */
+body {
+  margin: 0; }
+
+/* 
+ * Addresses font-family inconsistency between 'textarea' and other form elements.
+ */
+body,
+button,
+input,
+select,
+textarea {
+  font-family: sans-serif; }
+
+/* =============================================================================
+   Links
+   ========================================================================== */
+/*
+ * Addresses outline displayed oddly in Chrome
+ */
+a:focus {
+  outline: thin dotted; }
+
+/*
+ * Improves readability when focused and also mouse hovered in all browsers
+ * people.opera.com/patrickl/experiments/keyboard/test
+ */
+a:hover,
+a:active {
+  outline: 0; }
+
+/* =============================================================================
+   Typography
+   ========================================================================== */
+/*
+ * Neutralise smaller font-size in 'section' and 'article' in FF4+, Chrome, S5
+ */
+h1 {
+  font-size: 2em; }
+
+/*
+ * Addresses styling not present in IE7/8/9, S5, Chrome
+ */
+abbr[title] {
+  border-bottom: 1px dotted; }
+
+/*
+ * Addresses style set to 'bolder' in FF3+, S4/5, Chrome
+*/
+b,
+strong {
+  font-weight: bold; }
+
+blockquote {
+  margin: 1em 40px; }
+
+/*
+ * Addresses styling not present in S5, Chrome
+ */
+dfn {
+  font-style: italic; }
+
+/*
+ * Addresses styling not present in IE6/7/8/9
+ */
+mark {
+  background: #ff0;
+  color: #000; }
+
+/*
+ * Corrects font family set oddly in IE6, S4/5, Chrome
+ * en.wikipedia.org/wiki/User:Davidgothberg/Test59
+ */
+pre,
+code,
+kbd,
+samp {
+  font-family: monospace, serif;
+  _font-family: 'courier new', monospace;
+  font-size: 1em; }
+
+/*
+ * Improves readability of pre-formatted text in all browsers
+ */
+pre {
+  white-space: pre;
+  white-space: pre-wrap;
+  word-wrap: break-word; }
+
+/*
+ * 1. Addresses CSS quotes not supported in IE6/7
+ * 2. Addresses quote property not supported in S4
+ */
+/* 1 */
+q {
+  quotes: none; }
+
+/* 2 */
+q:before,
+q:after {
+  content: '';
+  content: none; }
+
+small {
+  font-size: 75%; }
+
+/*
+ * Prevents sub and sup affecting line-height in all browsers
+ * gist.github.com/413930
+ */
+sub,
+sup {
+  font-size: 75%;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline; }
+
+sup {
+  top: -0.5em; }
+
+sub {
+  bottom: -0.25em; }
+
+/* =============================================================================
+   Lists
+   ========================================================================== */
+ul,
+ol {
+  margin-left: 0;
+  padding: 0 0 0 24px; }
+
+dd {
+  margin: 0 0 0 24px; }
+
+nav ul,
+nav ol {
+  list-style: none;
+  list-style-image: none;
+  margin: 0;
+  padding: 0; }
+
+/* =============================================================================
+   Embedded content
+   ========================================================================== */
+/*
+ * 1. Removes border when inside 'a' element in IE6/7/8/9, FF3
+ * 2. Improves image quality when scaled in IE7
+ *    code.flickr.com/blog/2008/11/12/on-ui-quality-the-little-things-client-side-image-resizing/
+ */
+img {
+  border: 0;
+  /* 1 */
+  -ms-interpolation-mode: bicubic;
+  /* 2 */ }
+
+/*
+ * Corrects overflow displayed oddly in IE9 
+ */
+svg:not(:root) {
+  overflow: hidden; }
+
+/* =============================================================================
+   Figures
+   ========================================================================== */
+/*
+ * Addresses margin not present in IE6/7/8/9, S5, O11
+ */
+figure {
+  margin: 0; }
+
+/* =============================================================================
+   Forms
+   ========================================================================== */
+/*
+ * Corrects margin displayed oddly in IE6/7
+ */
+form {
+  margin: 0; }
+
+/*
+ * Define consistent border, margin, and padding
+ */
+fieldset {
+  border: 1px solid #c0c0c0;
+  margin: 0 2px;
+  padding: 0.35em 0.625em 0.75em; }
+
+/*
+ * 1. Corrects color not being inherited in IE6/7/8/9
+ * 2. Corrects alignment displayed oddly in IE6/7
+ */
+legend {
+  border: 0;
+  /* 1 */
+  *margin-left: -7px;
+  /* 2 */ }
+
+/*
+ * 1. Corrects font size not being inherited in all browsers
+ * 2. Addresses margins set differently in IE6/7, FF3+, S5, Chrome
+ * 3. Improves appearance and consistency in all browsers
+ */
+button,
+input,
+select,
+textarea {
+  font-size: 100%;
+  /* 1 */
+  margin: 0;
+  /* 2 */
+  vertical-align: baseline;
+  /* 3 */
+  *vertical-align: middle;
+  /* 3 */ }
+
+/*
+ * Addresses FF3/4 setting line-height on 'input' using !important in the UA stylesheet
+ */
+button,
+input {
+  line-height: normal;
+  /* 1 */ }
+
+/*
+ * 1. Improves usability and consistency of cursor style between image-type 'input' and others
+ * 2. Corrects inability to style clickable 'input' types in iOS
+ * 3. Removes inner spacing in IE7 without affecting normal text inputs
+ *    Known issue: inner spacing remains in IE6
+ */
+button,
+input[type="button"],
+input[type="reset"],
+input[type="submit"] {
+  cursor: pointer;
+  /* 1 */
+  -webkit-appearance: button;
+  /* 2 */
+  -moz-appearance: button;
+  *overflow: visible;
+  /* 3 */ }
+
+/*
+ * 1. Addresses box sizing set to content-box in IE8/9
+ * 2. Removes excess padding in IE8/9
+ */
+input[type="checkbox"],
+input[type="radio"] {
+  box-sizing: border-box;
+  /* 1 */
+  padding: 0;
+  /* 2 */ }
+
+/*
+ * 1. Addresses appearance set to searchfield in S5, Chrome
+ * 2. Addresses box-sizing set to border-box in S5, Chrome (include -moz to future-proof)
+ */
+input[type="search"] {
+  -webkit-appearance: textfield;
+  /* 1 */
+  -moz-appearance: textfield;
+  -moz-box-sizing: content-box;
+  -webkit-box-sizing: content-box;
+  /* 2 */
+  box-sizing: content-box; }
+
+/*
+ * Removes inner padding that is displayed in S5, Chrome on OS X
+ */
+input[type="search"]::-webkit-search-decoration {
+  -webkit-appearance: none;
+  -moz-appearance: none; }
+
+/*
+ * Removes inner padding and border in FF3+
+ * www.sitepen.com/blog/2008/05/14/the-devils-in-the-details-fixing-dojos-toolbar-buttons/
+ */
+button::-moz-focus-inner,
+input::-moz-focus-inner {
+  border: 0;
+  padding: 0; }
+
+/*
+ * 1. Removes default vertical scrollbar in IE6/7/8/9
+ * 2. Improves readability and alignment in all browsers
+ */
+textarea {
+  overflow: auto;
+  /* 1 */
+  vertical-align: top;
+  /* 2 */ }
+
+/* =============================================================================
+   Tables
+   ========================================================================== */
+/* 
+ * Remove most spacing between table cells
+ */
+table {
+  border-collapse: collapse;
+  border-spacing: 0; }
+
+/* =============================================================================
+   Reset
+   ========================================================================== */
+html, body {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0; }
+
+/* remove extra margins from webkit */
+* {
+  -webkit-margin-before: 0;
+  -webkit-margin-after: 0; }
+
+/* Typography */
+.sans-serif {
+  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; }
+
+.serif {
+  font-family: Georgia, Times, "Times New Roman", serif; }
+
+/* Colors */
+/* Layout */
+/* Spacings */
+/* Border radius */
+/* Drop shadow */
+/* Transition */
+/* box model */
+/* --------------------------------------------------------------------------
+	=layout
+--------------------------------------------------------------------------- */
+body {
+  color: #6e6f71;
+  font-size: 14px;
+  font-size: "1.4rem";
+  font-family: "proxima-nova-condensed", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  line-height: 1.4em; }
+
+.wrapper {
+  max-width: 92%;
+  margin: 0 auto; }
+
+.content {
+  margin-top: 2.25em;
+  margin-bottom: 2.25em; }
+
+/* ---------------------------------------------------------------------------
+	=links
+--------------------------------------------------------------------------- */
+a:link {
+  color: #404041;
+  text-decoration: none; }
+
+a:visited {
+  color: #404041;
+  text-decoration: none; }
+
+a:focus,
+a:active,
+a:hover {
+  color: #6e6f71;
+  text-decoration: underline; }
+
+a.block {
+  display: block;
+  width: 100%;
+  height: 100%; }
+
+/* ---------------------------------------------------------------------------
+	=typography
+--------------------------------------------------------------------------- */
+h1, h2, h3, h4, h5, h6 {
+  line-height: 1;
+  margin: 0; }
+
+h1 {
+  color: white;
+  font-size: 180%;
+  margin-bottom: 0.25em;
+  text-transform: uppercase; }
+
+h1.alt {
+  color: #ed7726;
+  font-size: 171.43%;
+  margin-bottom: 0.5em; }
+
+h1.plain {
+  color: #404041; }
+
+h2 {
+  font-size: 100%;
+  color: #d74b27; }
+
+h1, h2 {
+  font-family: "proxima-nova", "Helvetica Neue", Helvetica, Arial, sans-serif; }
+
+.home h2 {
+  text-transform: uppercase; }
+
+p, ul, ol, dl, blockquote, table,
+.zero.alt {
+  margin-bottom: 1em;
+  margin-top: 0; }
+
+/* ---------------------------------------------------------------------------
+	=lists
+--------------------------------------------------------------------------- */
+.zero,
+nav ul {
+  list-style: none;
+  margin-left: 0;
+  padding: 0; }
+
+/* ---------------------------------------------------------------------------
+	=nav
+--------------------------------------------------------------------------- */
+.logo img {
+  width: 281px;
+  height: 64px; }
+
+body > header {
+  padding: 1.25em 0;
+  overflow: hidden; }
+
+body > header .wrapper {
+  text-align: center; }
+
+body > header nav {
+  margin-top: 1em; }
+
+body > header li {
+  display: inline; }
+
+body > header li + li {
+  margin-left: 0.7em; }
+
+body > header li a {
+  border: 0.2em solid #efefef;
+  font-family: "proxima-nova", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 0.938em;
+  font-weight: bold;
+  padding: 0.35em 0.75em;
+  text-transform: uppercase;
+  -webkit-border-radius: 3em;
+  -moz-border-radius: 3em;
+  border-radius: 3em;
+  -webkit-background-clip: padding-box;
+  -moz-background-clip: padding-box;
+  background-clip: padding-box; }
+
+body > header li a:hover,
+body > header li a:focus,
+body > header li a:active,
+body > header li a.current {
+  background-color: #efefef;
+  color: #404041;
+  text-decoration: none; }
+
+/* ---------------------------------------------------------------------------
+	=hero
+--------------------------------------------------------------------------- */
+.hero {
+  overflow: hidden; }
+
+.hero-blurb {
+  color: #404041;
+  font-family: "proxima-nova-condensed", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 178.57%;
+  line-height: 1.2em;
+  padding: 1em 0;
+  text-align: center; }
+
+.hero-blurb > p {
+  margin-bottom: 0.25em; }
+
+.hero.orange {
+  background: #ed7726 url("img/_background-gradient-orange.png") repeat-x top center; }
+
+.hero.blue {
+  background: #45c8ff url("img/_background-gradient-blue.png") repeat-x top center; }
+
+.home .hero {
+  background: url("../img/hero_home_small.jpg") no-repeat center center;
+  -webkit-background-size: 100% auto;
+  -moz-background-size: 100% auto;
+  -o-background-size: 100% auto;
+  background-size: 100% auto; }
+
+.home .hero-blurb {
+  color: white;
+  font-size: 180%; }
+
+.home .hero-blurb .button {
+  font-size: 0.475em; }
+
+.tour .hero-blurb {
+  background: url("../img/tour-ios.png") no-repeat center bottom;
+  -webkit-background-size: 311px 240px;
+  -moz-background-size: 311px 240px;
+  -o-background-size: 311px 240px;
+  background-size: 311px 240px;
+  padding-bottom: 178px; }
+
+.tour .hero-blurb > p {
+  margin-bottom: 1.680em; }
+
+/* ---------------------------------------------------------------------------
+	=content
+--------------------------------------------------------------------------- */
+.content.alt {
+  background-color: #ecece9;
+  font-size: 100%;
+  line-height: 1.25em;
+  margin-top: 0;
+  margin-bottom: 0;
+  padding: 2em 0; }
+
+.content.alt .wrapper {
+  width: 70%; }
+
+.content.alt h1,
+.content.alt h2,
+.content.alt .lead {
+  color: #404041; }
+
+.content.alt h1 {
+  font-size: 225%; }
+
+.content.alt h2 {
+  font-size: 125%; }
+
+.content.alt .lead {
+  font-size: 125%;
+  line-height: 1.2em;
+  margin-bottom: 2em; }
+
+.block {
+  -webkit-box-sizing: border-box;
+  /* Safari/Chrome, other WebKit */
+  -moz-box-sizing: border-box;
+  /* Firefox, other Gecko */
+  box-sizing: border-box;
+  /* Opera/IE 8+ */
+  font-size: 142.85%;
+  line-height: 1.4em;
+  margin: 0 auto;
+  width: 80%; }
+
+.block + .block {
+  margin-top: 3em; }
+
+.block.with-icon h2 {
+  background: url("../img/icons.svg") no-repeat 0 0;
+  -webkit-background-size: 67px auto;
+  -moz-background-size: 67px auto;
+  -o-background-size: 67px auto;
+  background-size: 67px auto;
+  height: 3.350em;
+  margin-bottom: 0;
+  margin-left: -1em;
+  padding-left: 3.75em;
+  padding-top: 4%;
+  -webkit-box-sizing: border-box;
+  /* Safari/Chrome, other WebKit */
+  -moz-box-sizing: border-box;
+  /* Firefox, other Gecko */
+  box-sizing: border-box;
+  /* Opera/IE 8+ */ }
+
+.no-svg .block.with-icon h2 {
+  background: url("../img/icons.png") no-repeat 0 0; }
+
+.block.with-icon.reporting h2 {
+  background-position: 0 -67px; }
+
+.block.with-icon.trips h2 {
+  background-position: 0 -134px; }
+
+.block.with-icon.history h2 {
+  background-position: 0 -201px; }
+
+.block.with-icon.audits h2 {
+  background-position: 0 -268px; }
+
+.block.with-icon.organize h2 {
+  background-position: 0 -335px; }
+
+.block.with-icon.accuracy h2 {
+  background-position: 0 -402px; }
+
+.block.with-icon.invoice h2 {
+  background-position: 0 -469px; }
+
+.block.with-icon.teams h2 {
+  background-position: 0 -536px; }
+
+.home .block {
+  text-align: center; }
+
+.img-list li {
+  margin-bottom: 0;
+  text-align: center; }
+
+.img-list img {
+  width: 96%; }
+
+/* ---------------------------------------------------------------------------
+	=form
+--------------------------------------------------------------------------- */
+form {
+  font-family: "proxima-nova", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 56%;
+  margin: 2em auto 0;
+  padding: 0 0.25em;
+  max-width: 800px; }
+
+fieldset {
+  border: none;
+  margin: 0;
+  padding: 0; }
+
+form .button {
+  font-size: 114.285%; }
+
+.field {
+  margin-bottom: 1.3em;
+  text-align: left; }
+
+.field label,
+.field span {
+  display: block;
+  line-height: 1.4em; }
+
+.field label {
+  font-weight: 600;
+  margin-bottom: 0.4em; }
+
+.field input,
+.field textarea {
+  border: none;
+  font-family: "proxima-nova", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 120%;
+  margin-bottom: 0.25em;
+  padding: 0.5em;
+  width: 100%;
+  -webkit-border-radius: 0.5em;
+  -moz-border-radius: 0.5em;
+  border-radius: 0.5em;
+  -webkit-background-clip: padding-box;
+  -moz-background-clip: padding-box;
+  background-clip: padding-box;
+  -webkit-box-sizing: border-box;
+  /* Safari/Chrome, other WebKit */
+  -moz-box-sizing: border-box;
+  /* Firefox, other Gecko */
+  box-sizing: border-box;
+  /* Opera/IE 8+ */ }
+
+.field textarea {
+  min-height: 10em; }
+
+.field span {
+  font-size: 85%;
+  font-style: italic; }
+
+.note {
+  color: white;
+  font-size: 108%;
+  line-height: 1.2em; }
+
+.note a {
+  color: white;
+  text-decoration: underline; }
+
+.note a:hover,
+.note a:active,
+.note a:focus {
+  color: #404041; }
+
+.field.error, #cc-error.error {
+  color: #dd0000; }
+
+.field.error input,
+.field.error textarea {
+  background-color: #ffdddd;
+  border: 1px solid #dd0000; }
+
+/* ---------------------------------------------------------------------------
+	=footer
+--------------------------------------------------------------------------- */
+body > footer {
+  background-color: #d9d9d0;
+  color: #404041;
+  font-family: "proxima-nova", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 85%;
+  padding: 1em 0;
+  text-align: center; }
+
+body > footer p {
+  margin: 0; }
+
+.copyright {
+  font-size: 85.7%; }
+
+/* ---------------------------------------------------------------------------
+	=misc
+--------------------------------------------------------------------------- */
+.button {
+  background-color: #ed7726;
+  border: 0.2em solid white;
+  color: white !important;
+  font-family: "proxima-nova", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: 0.640em;
+  font-weight: bold;
+  padding: 0.35em 0.85em;
+  text-transform: uppercase;
+  -webkit-border-radius: 3em;
+  -moz-border-radius: 3em;
+  border-radius: 3em;
+  -webkit-background-clip: padding-box;
+  -moz-background-clip: padding-box;
+  background-clip: padding-box; }
+
+.button:hover,
+.button:focus,
+.button:active {
+  background-color: #d74b27;
+  text-decoration: none; }
+
+.button.blue {
+  background-color: #1175bc; }
+
+.button.blue:hover,
+.button.blue:focus,
+.button.blue:active {
+  background-color: #24a8e0; }

@@ -1,0 +1,28 @@
+{% load i18n awarnys_tags %}
+
+{% if payees %}
+<tr data-show-form="showForm"></tr>
+{% endif %}
+
+{% for payee in payees %}
+    <tr>
+    	<td class="payee-select-row"><input type="checkbox" id="{{ payee.pk }}" name="payee" /></td>
+    	<td><label for="{{ payee.pk }}">"{{ payee.name }}"</label></td>
+    	<td class="payee-expenses"><a href="{% url 'expenses' %}?payee={{ payee.name|urlencode }}">{{ payee.expense_count }}</a> expense{{ payee.expense_count|pluralize }}</td>
+    </tr>
+{% empty %}
+    <tr>
+        <td class="payee-select-row"></td>
+        <td colspan="2">
+          <p>
+          {% if search_executed and search_term == "" %}
+              No payees found.
+          {% elif search_executed and search_term != "" %}
+              {% blocktrans with term=search_term %}No payees found containing "{{ term }}".{% endblocktrans %}
+          {% else %}
+              {% trans 'Enter a name in the Search ﬁeld to ﬁnd payees to rename.' %}
+          {% endif %}
+          </p>
+        </td>
+    </tr>
+{% endfor %}

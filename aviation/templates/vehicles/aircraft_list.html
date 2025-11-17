@@ -1,0 +1,95 @@
+{% extends 'base_2cols.html' %}
+{% load i18n awarnys_tags obj_perms compress %}
+
+{% block head_title %}{% trans 'Aircraft List' %}{% endblock %}
+{% block awarnys_class %}aircraft{% endblock %}
+
+{% block content %}
+<section id="aircraft-index" class="view index panel">
+    <header>
+        <h1>{% trans 'Aircraft' %}</h1>
+        {% if profile.is_admin %}
+        <nav class="actions">
+            <a href="{% url 'aircraft-add' %}" class="button">{% trans 'Add' %}</a>
+        </nav>
+        {% endif %}
+    </header>
+    {% if active_aircraft or inactive_aircraft %}
+        <div class="content">
+            <section class="active aircraft">
+                <h2>{% trans "Active Aircraft" %}</h2>
+                <div class="table-wrapper">
+                    {% if active_aircraft %}
+                        <table id="aircraft-table" class="aircraft zebra">
+                            <thead>
+                            <tr class="tbody-thead">
+                                <td>{% trans 'Make' %}</td>
+                                <td>{% trans 'Model' %}</td>
+                                <td>{% trans 'Tail Number' %}</td>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            {% for craft in active_aircraft %}
+                                <tr>
+                                {% with aircraft_info=craft|info %}
+                                <td><a href="{{ aircraft_info.detail_url }}">{{ craft.make }}</a></td>
+                                <td><a href="{{ aircraft_info.detail_url }}">{{ craft.model }}</a></td>
+                                <td><a href="{{ aircraft_info.detail_url }}">{{ craft.tail_number }}</a></td>
+                                {% endwith %}
+                                </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    {% else %}
+                        <p id="active-aircraft-empty">{% trans "There are no active aircrafts" %}</p>
+                    {% endif %}
+                </div>
+            </section>
+            {% if inactive_aircraft %}
+                <section class="inactive aircraft">
+                    <h2 id="inactive-aircraft-collapse">
+                        <a><span class="icon"></span><span class="label">Inactive aircraft</span></a>
+                    </h2>
+                    <div class="table-wrapper" style="display: none;">
+                        <table id="inactive-aircraft-table" class="aircraft zebra">
+                            <thead>
+                                <tr class="tbody-thead">
+                                    <td>{% trans 'Make' %}</td>
+                                    <td>{% trans 'Model' %}</td>
+                                    <td>{% trans 'Tail Number' %}</td>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for craft in inactive_aircraft %}
+                                <tr>
+                                {% with aircraft_info=craft|info %}
+                                <td><a href="{{ aircraft_info.detail_url }}">{{ craft.make }}</a></td>
+                                <td><a href="{{ aircraft_info.detail_url }}">{{ craft.model }}</a></td>
+                                <td><a href="{{ aircraft_info.detail_url }}">{{ craft.tail_number }}</a></td>
+                                {% endwith %}
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            {% endif %}
+        </div><!-- div.content -->
+    {% else %}
+        <div class="table-wrapper">
+            <h3>{% trans "Your search returned no results." %}</h3>
+            <p>{% blocktrans with url="." %}Either change your search criteria or <a href="{{ url }}">view all aircraft</a>.{% endblocktrans %}</p>
+            <br>
+        </div>
+    {% endif %}
+</section><!-- section.view -->
+{% endblock %}
+
+{% block extra_js %}
+{% compress js %}
+    <script type="text/javascript" src="{{ STATIC_URL }}js/apps/Aircraft.js"></script>
+    <script type="text/javascript">
+        new $$.AircraftListAppView();
+    </script>
+{% endcompress %}
+{% endblock %}

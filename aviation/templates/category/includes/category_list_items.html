@@ -1,0 +1,15 @@
+{% load i18n %}
+{% load row_tags %}
+
+
+{% for depth, category in categories %}
+    <li id="category-{{ category.pk }}"
+        class="category{% if category.active %} js-active{% else %} js-inactive{% endif %}{% if depth != 0 %} sub-category{% endif %} depth-{{ depth }}"
+        data-id="{{ category.pk }}"
+        data-name="{{ category.title }}"
+        data-type="{{ category.account_type }}",
+        data-parent="{{ category.parent }}",
+        data-depth="{{ depth }}">
+        <a href="{% url 'category-edit' pk=category.id %}" class="js-edit">{{ category.title }}</a>
+    </li>
+{% endfor %}

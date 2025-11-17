@@ -1,0 +1,14 @@
+{% load i18n find_thumb cache %}
+
+{% with attachments=expense.attachments.all %}
+<td class="{% if attachments %}receipt{% else %}no-receipt{% endif %}">
+    {% if attachments %}
+        {% if not skip_thumbs %}
+            {% find_thumb attachments 'attachment_file' as thumb %}
+        {% endif %}
+        <a href="{{ expense_info.detail_url }}"{% if thumb %} data-receipt-preview="{{ thumb }}"{% else %} title="{% blocktrans count count=attachments|length %}{{ count }} receipt{% plural %}{{ count receipts }}{% endblocktrans %}"{% endif %}>
+            <span class="icon" data-icon="&#128206;" aria-hidden="true"></span><span class="label icons-receipt">{% trans 'Receipt' %}</span>
+        </a>
+    {% endif %}
+</td>
+{% endwith %}

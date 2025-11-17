@@ -1,0 +1,54 @@
+{% comment %}
+|
+|   THESE ARE NOW UNDERSCORE/LODASH TEMPLATES, SEE http://underscorejs.org/#template FOR SYNTAX.
+|
+| If you make changes to this accountFormTemplate template, update companies/includes/account_formset.html
+|
+|
+|
+{% endcomment %}
+
+<script id="template-account-add" type="text/html">
+{% verbatim %}
+<tbody>
+    <tr class="js-new account-new account-item">
+        <td></td>
+        <td colspan="2">
+            <div class=" input field ">
+                <label for="id_accounts-<%= idx %>-title">Name</label>
+                <input id="id_accounts-<%= idx %>-title" name="accounts-<%= idx %>-title" placeholder="Name" type="text">
+                <span class="error-text"></span>
+            </div>
+        </td>
+        <td class='account-type' <% if (editable) { %>colspan="2"<% } %>>
+            <div class="input field chosen-select">
+                <select id="id_accounts-<%= idx %>-account_type" name="accounts-<%= idx %>-account_type">
+                    <option value="" selected="selected">Account Type</option>
+                    <option value="B">Bank account</option>
+                    <option value="C">Credit card</option>
+                </select>
+                <span class="error-text"></span>
+            </div>
+        </td>
+        <td class="action-icon">
+            <a class="js-remove-account" data-toggle="tooltip" title="Remove this account" href="#"><span class="pictogram">&#10006;</span></a>
+            <% if(typeof company_id != 'undefined') { %>
+                <input id="id_accounts-<%= idx %>-company" class="js-account-company-id" name="accounts-<%= idx %>-company" type="hidden" value="<%= company_id %>" />
+                <input id="id_accounts-<%= idx %>-id" class="js-account-id" name="accounts-<%= idx %>-id" type="hidden" />
+            <% } %>
+        </td>
+    </tr>
+</tbody>
+{% endverbatim %}
+</script>
+
+<script id="template-account-delete" type="text/html">
+{% verbatim %}
+    <tr class="accounts-delete-row">
+        <input type="hidden" name="<%= name %>" value="<%= id %>" />
+        <input id="id_accounts-<%= idx %>-company" name="accounts-<%= idx %>-company" type="hidden" value="<%= company %>" />
+        <input id="id_accounts-<%= idx %>-title" class="js-account-id" name="accounts-<%= idx %>-title" type="hidden" value="<%= title %>" />
+        <input type="hidden" name="accounts-<%= idx %>-DELETE" value="on" />
+    </tr>
+{% endverbatim %}
+</script>

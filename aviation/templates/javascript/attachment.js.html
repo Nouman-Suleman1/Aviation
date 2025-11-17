@@ -1,0 +1,10 @@
+<script id="attachmentTemplate" type="text/x-jquery-tmpl">
+{% verbatim %}
+    {{if path}}
+        <a href="{% endverbatim %}{{ MEDIA_URL }}{% verbatim %}${path}" class="preview filename" target="_blank">${filename}</a>
+    {{else}}
+        <span class="filename">${filename}</span>
+    {{/if}}
+    <a title="Remove this attachment" class="delete" href="#"><span class="icon" data-icon="&#10006;" aria-hidden="true"></span> <span class="label">Remove</span></a>
+{% endverbatim %}
+</script>

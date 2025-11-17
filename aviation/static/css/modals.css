@@ -1,0 +1,97 @@
+/* ------------------------------------------------------------
++ Overrides Stylesheet
++ Author: Marco Louro
++ Company: LincolnLoop
+------------------------------------------------------------ */
+
+/* ------------------------------------------------------------
++ Modals
+------------------------------------------------------------ */
+html, body { background: #FFF; height: auto!important; }
+body { padding: 15px 20px 20px 20px; color: #000; }
+
+a { cursor: pointer; }
+
+#awarnys-modal { width: auto; position: relative; background: #FFF;  }
+#awarnys-modal header { z-index: 999; position: relative; padding: 5px 5px 10px 5px; color: #222222; font-family: proxima-nova,verdana; }
+#awarnys-modal header h1 { margin: 0; font-weight: 400; font-size: 17px; color: #4C6BC6; text-align: center; }
+#awarnys-modal header a { position: absolute; left: 0; top: 10px; }
+
+#awarnys-modal .filters { padding: 0 0 0 8px; margin-bottom: 20px; border: 1px solid #CCC; border-left: none; border-right: none;  }
+#awarnys-modal .filters label { display: inline-block; font-size: auto; font-weight: 600; color: #222222; font-size: 11px; }
+#awarnys-modal .filters select { width: auto; vertical-align: baseline; }
+#awarnys-modal .filters .button { display: none; }
+
+#awarnys-modal .field { margin-bottom: 3px; }
+#awarnys-modal .field a { display: block; color: #333; }
+#awarnys-modal .field a:hover { background-color: #D8D8D8; }
+
+
+/* ------------------------------------------------------------
++ Association modal
+------------------------------------------------------------ */
+#new-association > header a {
+	left: 8px; top: 5px; text-decoration: none;
+	background: #bbb; padding: 2px 5px 2px 3px; -moz-border-radius: 0 3px 3px 0; border-radius: 0 3px 3px 0;
+	color: #fff; font-size: 11px; line-height: 14px; font-family: Lucida Grande;
+}
+#new-association > header a:hover { background: #aaa; }
+#new-association > header a:hover::before { border-right-color: #aaa; }
+#new-association > header a::before {
+	position: absolute; border-color: transparent #bbb transparent transparent;
+	border-width: 9px; border-style: solid; content: ""; display: block;
+	width: 0; height: 0; top: 0; right: 100%; z-index: 1;
+}
+#new-association .content { padding-bottom: 20px; }
+#new-association .content h1 { color: #888888; font-size: 10px; text-transform: uppercase; margin-bottom: 5px; }
+#new-association .content a:hover { color: #333; background-color: #D8D8D8; }
+
+#new-association .content .trips { max-height: 280px; overflow: auto; }
+#new-association .content .leg { max-height: 320px; margin-top: 20px; overflow: auto; }
+
+#new-association a { text-decoration: none; }
+#new-association .tracked-item-heading { display: block; width: 100%; font-size: 11px; overflow: hidden;
+    text-overflow: ellipsis; padding: 4px 0; text-decoration: none; border-bottom: 1px solid #E3E3E3; }
+#new-association .tracked-item-heading:hover { background: #F3F3F3;  }
+
+/* tracked list type */
+.track-item-types a {
+	display: block;
+	float: none !important;
+	background: #eee;
+	margin-bottom: 5px;
+	padding: 10px;
+	text-decoration: none;
+	padding: 5px 14px 5px 14px!important;
+	-moz-border-radius: 6px;
+	border-radius: 6px;
+	border: 1px solid #aaa;
+	border-right-color: #a3a3a3;
+	border-bottom-color: #a0a0a0;
+	background-color: #fafafa;
+    font-size: 12px!important;
+	background: -webkit-gradient(linear, 0% 0%, 0% 100%, from(#fafafa), to(#e3e3e3));
+	background: -moz-linear-gradient(#fafafa, #e3e3e3);
+	color: #555;
+	font-size: 14px;
+	-webkit-box-shadow: 0 1px 1px rgba(0,0,0,0.1);
+-moz-box-shadow:  0 1px 1px rgba(0,0,0,0.1);
+box-shadow: 0 1px 1px rgba(0,0,0,0.1);
+font-weight: 600;
+width: auto!important;
+}
+
+.track-item-types a:hover{
+	background-color: #bbb;
+	color: #333;
+	background: -webkit-gradient(linear, 0% 0%, 0% 100%, from(#d8d8d8), to(#aaa));
+	background: -moz-linear-gradient(#d8d8d8, #aaa);
+	border-bottom: 1px solid #888;
+}
+
+.track-item-types a:active{
+	background: -webkit-gradient(linear, 0% 0%, 0% 100%, from(#aaa), to(#d0d0d0));
+	background: -moz-linear-gradient(#d8d8d8, #aaa);
+	border-bottom: 1px solid #aaa;
+	color: #666;
+}

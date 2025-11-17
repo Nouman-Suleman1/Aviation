@@ -1,0 +1,76 @@
+{% load i18n %}
+
+<form id="categories-form" action="{{ request.path }}" method="POST">
+    {% csrf_token %}
+    <header>
+    <h1>{% if category.pk %}
+            {% blocktrans with category=category.title %}
+            Edit {{ category }}
+            {% endblocktrans %}
+        {% else %}
+            {% trans "New category " %}
+        {% endif %}
+    </h1>
+    </header>
+
+    <div class="content field-wrapper">
+        <input type="hidden" id="id-self" value="{{ category.pk }}">
+        <div class="error-message" style="display: none"></div>
+        <div class="first-row {% if category.id %}active-field{% endif %}">
+            {% include "forms/input.html" with field=form.title extra_class="category-name" %}
+            {% if category.pk %}
+                {% include "forms/checkbox.html" with field=form.active extra_class="active" label=_("Active") %}
+            {% endif %}
+        </div>
+
+        {% include "forms/input.html" with field=form.account_type extra_class="js-account-type account-type" %}
+
+        {% if category.pk %}
+            {% include "forms/input.html" with field=form.parent extra_class="select chosen-select" %}
+        {% else %}
+            {# standalone (not form) field of income categories #}
+            <div class="js-parent-income select chosen-select input field">
+                <select name="parent_income" id="parent_income" class="chosen-no-search">
+                    <option value="">Parent Category (optional)</option>
+                {% for category_group in allowed_categories %}
+                    {% if category_group.name == 'Income' %}
+                        {% for category_item in category_group.items %}
+                            <option value="{{ category_item.id }}"{% if category.parent and category.parent.pk == category_item.id %} selected{% endif %}>{{ category_item.title }}</option>
+                        {% endfor %}
+                    {% endif %}
+                {% endfor %}
+                </select>
+            </div>
+
+            {# standalone (not form) field of expense categories #}
+            <div class="js-parent-expense select chosen-select input field">
+                <select name="parent_expense" id="parent_expense" class="chosen-no-search">
+                    <option value="">Parent Category (optional)</option>
+                {% for category_group in allowed_categories %}
+                    {% if category_group.name == 'Expense' %}
+                        {% for category_item in category_group.items %}
+                            <option value="{{ category_item.id }}"{% if category.parent and category.parent.pk == category_item.id %} selected{% endif %}>{{ category_item.title }}</option>
+                        {% endfor %}
+                    {% endif %}
+                {% endfor %}
+                </select>
+            </div>
+
+            {# add hidden "parent" field, value used in form submission #}
+            {{ form.parent }}
+        {% endif %}
+
+        <div class="options multi" id="category-options">
+            <div class="field {% if field.errors %}error{% endif %}">
+                <h4>{% trans "Can be used with the following tracked items:" %}</h4>
+                {{ form.categories }}
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        {% if category.can_delete %}<a class="delete" id="category-delete-trigger" data-id="{{ category.id }}" href="{% url 'category-delete' category.id %}">{% trans 'Delete' %}</a>{% endif %}
+        <a class="cancel">{% trans 'Cancel' %}</a>
+        <input type="submit" value="{% if category.id %}{% trans "Update" %}{% else %}{% trans 'Add' %}{% endif %}" class="button">
+    </div>
+</form>

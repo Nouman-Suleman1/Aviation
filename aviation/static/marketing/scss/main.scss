@@ -1,0 +1,350 @@
+/* --------------------------------------------------------------------------
+	=layout
+--------------------------------------------------------------------------- */
+html {  }
+body {
+    color: $body-text-color;
+	@include font-size(14);
+	font-family: $site-font;
+	line-height: 1.4em;
+}
+
+.wrapper { max-width: $base-width; margin: 0 auto; }
+.content { margin-top: 2.25em; margin-bottom: 2.25em; }
+/* ---------------------------------------------------------------------------
+	=links
+--------------------------------------------------------------------------- */
+a:link { color: $link-color; text-decoration: none; }
+a:visited { color: $link-color; text-decoration: none; }
+a:focus,
+a:active,
+a:hover { color: $link-rollover; text-decoration: underline; }
+
+a.block { display: block; width: 100%; height: 100%; }
+
+/* ---------------------------------------------------------------------------
+	=typography
+--------------------------------------------------------------------------- */
+h1, h2, h3, h4, h5, h6 { line-height: 1; margin: 0; }
+
+h1 { color: $white; font-size: 180%; margin-bottom: 0.25em; text-transform: uppercase; }
+h1.alt { color: $orange; font-size: 171.43%; margin-bottom: 0.5em; }
+h1.plain { color: $dark-grey; }
+h2 { font-size: 100%; color: $burnt-orange; }
+h1, h2 { font-family: $proxima; }
+
+//
+.home h2 { text-transform: uppercase; }
+
+//
+p, ul, ol, dl, blockquote, table,
+.zero.alt { margin-bottom: $bottom-margin; margin-top: 0; }
+
+/* ---------------------------------------------------------------------------
+	=lists
+--------------------------------------------------------------------------- */
+.zero,
+nav ul { list-style: none; margin-left: 0; padding: 0; }
+
+
+/* ---------------------------------------------------------------------------
+	=nav
+--------------------------------------------------------------------------- */
+.logo img { width: 281px; height: 64px; }
+
+body > header { padding: 1.25em 0; overflow: hidden; }
+body > header .wrapper { text-align: center; }
+
+body > header nav { margin-top: 1em; }
+body > header li { display: inline; }
+body > header li + li { margin-left: 0.7em; }
+body > header li a,
+.welcome .button {
+    border: 0.2em solid $border-grey;
+    font-family: $proxima;
+    font-size: 0.938em;
+    font-weight: bold;
+    padding: 0.35em 0.75em;
+    text-transform: uppercase;
+    @include rounded(3em);
+}
+body > header li a:hover,
+body > header li a:focus,
+body > header li a:active,
+body > header li a.current { background-color: $border-grey; color: $dark-grey; text-decoration: none; }
+
+/* ---------------------------------------------------------------------------
+	=hero
+--------------------------------------------------------------------------- */
+.hero { 
+    overflow: hidden; 
+    box-shadow: inset 0px 5px 15px 0px #999; 
+}
+.hero-blurb {
+    color: $dark-grey;
+    font-family: $proxima-cond;
+    font-size: 178.57%;
+    line-height: 1.2em;
+    padding: 1em 0;
+    text-align: center;
+}
+.hero-blurb > p { margin-bottom: 0.25em; }
+
+//
+.hero.orange { background: $orange url('img/_background-gradient-orange.png') repeat-x top center; }
+.hero.blue { background: $blue url('img/_background-gradient-blue.png') repeat-x top center; }
+
+// = home
+.home .hero {
+    background: url('../img/hero_home_small.jpg') no-repeat center center;
+    $bg-size: 100% auto;
+    -webkit-background-size: $bg-size;
+    -moz-background-size: $bg-size;
+    -o-background-size: $bg-size;
+    background-size: $bg-size;
+}
+.home .hero-blurb { color: $white; font-size: 180%; }
+.home .hero-blurb .button { font-size: 0.475em; }
+
+// =tour
+.tour .hero-blurb {
+    background: url('../img/tour-ios.png') no-repeat center bottom;
+    $bg-size: 311px 240px;
+    -webkit-background-size: $bg-size;
+    -moz-background-size: $bg-size;
+    -o-background-size: $bg-size;
+    background-size: $bg-size;
+    padding-bottom: 178px;
+}
+.tour .hero-blurb > p { margin-bottom: 1.680em; }
+
+/* ---------------------------------------------------------------------------
+	=content
+--------------------------------------------------------------------------- */
+.content.alt { background-color: $bg-grey; font-size: 100%; line-height: 1.25em; margin-top: 0; margin-bottom: 0; padding: 2em 0; }
+.content.alt .wrapper { width: 70%; }
+.content.alt h1,
+.content.alt h2,
+.content.alt .lead { color: $dark-grey; }
+.content.alt h1 { font-size: 225%; }
+.content.alt h2 { font-size: 125%; }
+.content.alt .lead { font-size: 125%; line-height: 1.2em; margin-bottom: 2em; }
+
+//
+.block { @include box-sizing(); font-size: 142.85%; line-height: 1.4em; margin: 0 auto; width: 80%; }
+.block + .block { margin-top: 3em; }
+
+//
+$base-step: 67px;
+.block.with-icon h2 {
+    background: url('../img/icons.svg') no-repeat 0 0;
+    $bg-size: $base-step auto;
+    -webkit-background-size: $bg-size;
+    -moz-background-size: $bg-size;
+    -o-background-size: $bg-size;
+    background-size: $bg-size;
+    
+    height: 3.350em;
+    margin-bottom: 0;
+    margin-left: -1em;
+    padding-left: 3.75em;
+    padding-top: 4%;
+    @include box-sizing();
+}
+.no-svg .block.with-icon h2 { background: url('../img/icons.png') no-repeat 0 0; }
+
+.block.with-icon.reporting h2 { background-position: 0 (-$base-step); }
+.block.with-icon.trips h2 { background-position: 0 (-2 * $base-step); }
+.block.with-icon.history h2 { background-position: 0 (-3 * $base-step); }
+.block.with-icon.audits h2 { background-position: 0 (-4 * $base-step); }
+.block.with-icon.organize h2 { background-position: 0 (-5 * $base-step); }
+.block.with-icon.accuracy h2 { background-position: 0 (-6 * $base-step); }
+.block.with-icon.invoice h2 { background-position: 0 (-7 * $base-step); }
+.block.with-icon.teams h2 { background-position: 0 (-8 * $base-step); }
+
+//
+.home .block { text-align: center; }
+
+//
+.img-list li { margin-bottom: 0; text-align: center; }
+.img-list img { width: 96%; }
+
+/* ---------------------------------------------------------------------------
+	=form
+--------------------------------------------------------------------------- */
+form { font-family: $proxima; font-size: 56%; margin: 2em auto 0; padding: 0 0.25em; max-width: 800px; }
+fieldset { border: none; margin: 0; padding: 0; }
+
+form .button { font-size: 114.285%; }
+
+.field { margin-bottom: 1.3em; text-align: left; }
+.field label,
+.field span { display: block; line-height: 1.4em; }
+.field label { font-weight: 600; margin-bottom: 0.4em; }
+.field input,
+.field textarea {
+    border: none;
+    font-family: $proxima;
+    font-size: 120%;
+    margin-bottom: 0.25em;
+    padding: 0.5em;
+    width: 100%;
+    @include rounded(0.5em);
+    @include box-sizing();
+}
+.field textarea { min-height: 10em; }
+.field span { font-size: 85%; font-style: italic; }
+
+.note { color: $white; font-size: 108%; line-height: 1.2em; margin: 20px 0; }
+.note a { color: $white; text-decoration: underline; }
+.note a:hover,
+.note a:active,
+.note a:focus { color: $dark-grey; }
+
+.field.error, #plans-error { color: $red; }
+.field.error input,
+.field.error textarea { background-color: lighten($red, 50%); border: 1px solid $red; }
+
+#cc-error {
+    background: lighten($red, 20%);
+    padding: 10px 0;
+    border-radius: 10px;
+    display: none;
+}
+
+form.sign-up-form h2 {
+    color: #000000;
+    font-family: "proxima-nova-condensed", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 182.57%;
+    line-height: 1.2em;
+    padding: 1em 0;
+    text-align: center;
+    font-weight: normal;
+    margin-bottom: 0;
+}
+
+form.sign-up-form ul {
+  padding: 0;
+}
+
+form.sign-up-form li {
+  list-style-type: none;
+  line-height: 1.7em;
+}
+
+/* ---------------------------------------------------------------------------
+    =plans
+--------------------------------------------------------------------------- */
+
+.cols.two div {
+  width: 30%;
+  float: left;
+  margin-right: 3%;
+  background-color: #e9e9e0;
+  border-radius: 15px;
+  margin-top: 2px;
+}
+
+.plans {
+    overflow: hidden;
+
+    div:first-child {
+        margin-left: 145px;
+    }
+
+    >div {
+        cursor: pointer;
+        min-height: 185px;
+    }
+
+    div.selected {
+        background-color: #ffffff;
+        border: 2px solid #eb7626;
+        margin-top: 0;
+    }
+
+    h3 {
+        font-family: "proxima-nova", "Helvetica Neue", Helvetica, Arial, sans-serif;
+        font-weight: bold;
+        text-transform: uppercase;
+        font-size: 130%;
+        margin-top: 1em;
+    }
+
+    p {
+        margin-bottom: 0;
+    }
+
+    .price {
+        color: #eb7626;
+        font-family: "proxima-nova", "Helvetica Neue", Helvetica, Arial, sans-serif;
+        font-weight: 500;
+        margin-bottom: .8em;
+    }
+}
+
+.billing-period {
+    clear: both;
+    width: 29%;
+    margin: 1.5em auto;
+
+    ul {
+        margin-bottom: 1.3em;
+    }
+
+    li {
+        display: inline-block;
+        float: left;
+        margin-right: 1em;
+    }
+
+    .field-title {
+        text-transform: uppercase;
+        font-weight: 600;
+    }
+
+    label {
+        margin-right: 15px;
+    }
+}
+
+
+/* ---------------------------------------------------------------------------
+	=footer
+--------------------------------------------------------------------------- */
+body > footer {
+    background-color: $light-grey;
+    color: $dark-grey;
+    font-family: $proxima;
+    font-size: 85%;
+    padding: 1em 0;
+    text-align: center;
+}
+body > footer p { margin: 0; }
+.copyright { font-size: 85.7%; }
+
+
+/* ---------------------------------------------------------------------------
+	=misc
+--------------------------------------------------------------------------- */
+.button {
+    background-color: $orange;
+    border: 0.2em solid $white;
+    color: $white !important;
+    font-family: $proxima;
+    font-size: 0.640em;
+    font-weight: bold;
+    padding: 0.35em 0.85em;
+    text-transform: uppercase;
+    @include rounded(3em);
+}
+
+.button:hover,
+.button:focus,
+.button:active { background-color: $burnt-orange; text-decoration: none; }
+
+//
+.button.blue { background-color: $dark-blue; }
+.button.blue:hover,
+.button.blue:focus,
+.button.blue:active { background-color: $light-blue; }

@@ -1,0 +1,75 @@
+{% extends "expenses/tracked/base_tracked.html" %}
+{% load i18n awarnys_tags %}
+
+{% block modal_header %}
+    <div class="trips">
+        {{ block.super }}
+        <form class="filters" accept-charset="utf-8" method="get" action="trip_submit">
+            <div class="year select field">
+                <label for="trip-years">{% trans 'Show Trips from' %}</label>
+                <select id="trip-years" name="trip-years">
+                {% for year in years %}
+                    <option {% if selected_year == year %}selected="true" {% endif %}value="{% url 'expense-trip-list' year %}">{{ year }}</option>
+                {% endfor %}
+                </select>
+                <input type="submit" class="button" value="Filter trips" style="display:none">
+            </div>
+        </form>
+    </div>
+{% endblock %}
+
+{% block modal_content %}
+<section class="tracked">
+    <h2>{% trans 'Trips' %}</h2>
+    <section class="current">
+        <legend>{% trans 'Current' %}</legend>
+        {% if tracked_object_list %}
+        <ul class="tracked-list">
+            {% for object in tracked_object_list %}
+            <li>
+                {% with object.children.all as legs %}
+                <div class="tracked-info">
+                    <a class="entire-trip tracked-select" data-id="{{ object.id }}"
+                        data-title="{{ object.code }}"
+                        data-category="trip">
+                        {% trans "Entire Trip" %}
+                    </a>
+                    {% if legs %}
+                        <a class="show-legs">{% trans "Select Leg" %}</a>
+                    {% else %}
+                        <span class="show-legs">&nbsp;</span>
+                    {% endif %}
+                    <span class="trip-title">
+                        <div>
+                            <div class="association-label">Trip Name:</div>
+                            {{ object.title }}
+                        </div>
+                        <div>
+                            <div class="association-label">Trip Code:</div>
+                            {{ object.code }}
+                        </div>
+                    </span>
+                </div>
+                {% if legs %}
+                    <div class="legs">
+                        {% for leg in legs %}
+                        <a class="select-leg tracked-select leg" data-id="{{ leg.id }}"
+                            data-title="{{ leg|info }}"
+                            data-category="leg">
+                            {{ leg|info }}
+                        </a>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+                {% endwith %}
+            </li>
+            {% endfor %}
+        </ul>
+        {% else %}
+            {% blocktrans with year=selected_year %}
+            <p class="empty">There are no trips in {{ year }}</p>
+            {% endblocktrans %}
+        {% endif %}
+    </section>
+</section>
+{% endblock %}

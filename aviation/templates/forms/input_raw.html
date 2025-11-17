@@ -1,0 +1,12 @@
+<div {% if div_id %}id="{{ div_id }}"{% endif %} class="{{ extra_class }} field {% if field.errors %}error{% endif %}">
+    {% if label %}
+        <label for="{{ field.id_for_label }}">{{ label }}</label>
+    {% endif %}
+    {% if field %}
+    <input id="{{ field.auto_id }}"
+           name="{{ field.name }}"
+           type="{{ field_type|default:"text" }}"
+           placeholder="{{ placeholder|default:"" }}"
+           value="{{ field.value|default:"" }}">
+    {% endif %}
+</div>

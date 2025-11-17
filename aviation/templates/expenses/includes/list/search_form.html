@@ -1,0 +1,114 @@
+{% load i18n %}
+
+<form id="search-filter-form" class="search expenses">
+    <header>
+        <h3>Filters</h3>
+        <button class="clear small">Clear</button>
+    </header>
+
+    <h4>Expensed between</h4>
+    <div class="date date-start field">
+        {{ form.expense_date_range_start.label_tag }} {{ form.expense_date_range_start }}
+    </div><!-- div.field -->
+    <div class="date date-end field">
+        {{ form.expense_date_range_end.label_tag }} {{ form.expense_date_range_end }}
+    </div><!-- div.field -->
+    <div class="separator"></div>
+    <div class="select show-overflow field last">
+        {{ form.expensed_by }}
+    </div>
+    <div class="payee field">
+        {{ form.payee }}
+    </div>
+    <div class="input currency field">
+        {{ form.amount }}
+    </div>
+    <div class="select field{% if form.receipt_status.value %} active{% endif %}">
+        {{ form.receipt_status }}
+    </div>
+    <h4>Missing Information</h4>
+    <div class="select show-overflow field">
+        {{ form.missing }}
+    </div>
+
+    <h4 class="extra-filter-field">Submitted between</h4>
+    <div class="date date-start field extra-filter-field">
+        {{ form.submit_date_range_start.label_tag }} {{ form.submit_date_range_start }}
+    </div><!-- div.field -->
+    <div class="date date-end field extra-filter-field">
+        {{ form.submit_date_range_end.label_tag }} {{ form.submit_date_range_end }}
+    </div><!-- div.field -->
+    <div class="field extra-filter-field">
+        {{ form.description.label_tag }}
+        {{ form.description }}
+    </div>
+    <div class="location field extra-filter-field">
+        {{ form.location.label_tag }}
+        {{ form.location }}
+        <input id="location-autocomplete" type="text" value="{{ form.get_location|default:"" }}" placeholder="Location">
+    </div>
+    <div class="check-number field extra-filter-field">
+        {{ form.check_number.label }}
+        {{ form.check_number }}
+    </div>
+    <h3 class="extra-filter-field">Payment Info</h3>
+    <div class="select field extra-filter-field{% if form.submitted_status.value %} active{% endif %}">
+        {{ form.submitted_status.label_tag }}
+        {{ form.submitted_status }}
+    </div>
+    <div class="select field extra-filter-field{% if form.account.value %} active{% endif %}">
+        {{ form.account.label_tag }}
+        {{ form.account }}
+    </div>
+    <div class="select field last extra-filter-field{% if form.payment_status.value %} active{% endif %}">
+        {{ form.payment_status.label_tag }}
+        {{ form.payment_status }}
+    </div>
+
+    <div class="select field extra-filter-field{% if form.category.value %} active{% endif %}">
+        {{ form.category.label_tag }}
+        {{ form.category }}
+    </div>
+    <div class="select field extra-filter-field{% if form.company.value %} active{% endif %}">
+        {{ form.company.label_tag }}
+        {{ form.company }}
+    </div>
+    {% if form.invoicee %}
+    <div class="select field extra-filter-field{% if form.invoicee.value %} active{% endif %}">
+        {{ form.invoicee.label_tag }}
+        {{ form.invoicee }}
+    </div>
+    {% endif %}
+    <div class="select field last extra-filter-field{% if form.reimbursement_status.value %} active{% endif %}">
+        {{ form.reimbursement_status.label_tag }}
+        {{ form.reimbursement_status }}
+    </div>
+    <div class="select show-overflow field extra-filter-field">
+        {{ form.aircraft }}
+    </div>
+    <div class="select show-overflow field extra-filter-field">
+        {{ form.overhead }}
+    </div>
+    <h3 class="extra-filter-field">Trip Info</h3>
+    <div class="date date-start field extra-filter-field{% if form.trip_date_range_start.value %} active{% endif %}">
+        Trip Date Range
+        {{ form.trip_date_range_start.label_tag }}
+        {{ form.trip_date_range_start }}
+    </div>
+    <div class="date date-end field extra-filter-field{% if form.trip_date_range_end.value %} active{% endif %}">
+        {{ form.trip_date_range_end.label_tag }}
+        {{ form.trip_date_range_end }}
+    </div>
+    {% if form.passenger %}
+    <div class="select show-overflow field extra-filter-field">
+        {{ form.passenger.label }}
+        {{ form.passenger }}
+    </div>
+    {% endif %}
+
+    <footer class="extra-filter-field">
+        <button class="clear small">Clear</button>
+    </footer>
+
+    <button id="advanced-filter-button">Advanced Filter <span class="advanced-filter-arrow-down"></span></button>
+</form>

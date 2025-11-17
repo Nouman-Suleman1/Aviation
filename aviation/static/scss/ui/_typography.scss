@@ -1,0 +1,223 @@
+body {
+	font: {
+		family: $sans;
+		weight: $regular;
+	}
+	@include font-size(14, 22);
+	color:$grey;
+}
+
+p + p {
+	text-indent:1em;
+}
+
+//Icons
+.link-icon {
+    font-family: HelveticonsRegular;
+}
+[data-icon]:before {
+	position:relative;
+	vertical-align: baseline;
+  font-family: HelveticonsRegular;
+  font-family: entypo;
+  content: attr(data-icon);
+  speak:none;
+  @include font-size(24, 0);
+  font-style: normal !important;
+  -webkit-font-smoothing:antialiased !important;
+  bottom:-0.1em;
+  margin-right:4px;
+}
+.icon-delete[data-icon]:before {
+    @include font-size(35, 0);
+}
+
+//Headings
+h1 {
+	@include font-size(39.581, 44);
+    font-family: 'ProximaNova', $sans;
+	font-weight: $bold;
+	-webkit-font-smoothing:antialiased;
+	margin-bottom:11px;
+	//font-style:italic;
+	&.tracked-object-trip {
+		font-style:normal;
+	}
+	.start_date,
+	.end_date {
+		font-family:$sans;
+	}
+	.title {
+		//display:block;
+	}
+	.sub-heading {
+		font-family:$sans;
+		//font-style: normal;
+		color:$grey-l2;
+		@include font-size(19.796, 33);
+	}
+}
+h2 {
+	@include font-size(27.992, 33);
+	-webkit-font-smoothing:antialiased;
+	margin-bottom:11px;
+    font-family: 'ProximaNova', ff-meta-web-pro, sans-serif;
+
+	i {
+		@include font-size(14, 33);
+		color:$grey-l2;
+		font-style:normal;
+	}
+}
+h3 {
+	@include font-size(19.796, 22);
+	-webkit-font-smoothing:antialiased;
+}
+
+hgroup {
+	h2 {
+		@include font-size(19.796, 22);
+		color: $grey * 2;
+		margin-bottom:0;
+	}
+}
+
+//Links
+a { 
+  color: $blue;
+  text-decoration:none;
+  -moz-user-drag: -moz-none;
+  -webkit-user-drag: none;
+  user-drag: none;
+  cursor:pointer;
+
+  span {
+  	cursor:pointer;
+  }
+
+  &:hover {
+  	color:$orange;
+  }
+  &:active {
+  	outline:none;
+  }
+}
+.cancel {
+	cursor:pointer;
+}
+
+//Lists
+nav ul {
+	list-style:none;
+}
+
+//Monospace
+pre,
+code,
+kbd,
+samp {
+	font-family: monospace, monospace;
+	_font-family: 'courier new', monospace;
+	font-size: 1em;
+}
+
+//Indicators
+.invalid,
+.delete,
+.cancel,
+.error,
+.errorlist {
+	color: $red;
+}
+.cancel {
+	@include font-size(12, 22);
+}
+.invalid {
+	font-weight:$bold;
+}
+.errorlist {
+	margin-bottom: 13px;
+	overflow: hidden;
+}
+.errorlist li,
+form .error .error-text {
+	background-color: #f8e3df;
+	display: inline-block;
+	padding: 5px;
+	border-radius: 3px;
+	margin: 0 0 5px 7px;
+}
+
+
+// Text Blocks
+.tip {
+	font-style:italic;
+	color:$grey-l2;
+	margin-bottom:22px;
+}
+
+.instructions {
+	border-top:$solid;
+	padding-top:21px;
+	padding-bottom:21px;
+	overflow:hidden;
+
+	p {
+		font-family:$serif;
+		margin:0;
+	}
+	.button {
+		margin-top:11px;
+	}
+}
+.preposition {
+	font-style:italic;
+}
+.removal {
+	padding-top:11px;
+	margin-bottom:11px !important;
+	a {
+		color:$grey-l3;
+		@include font-size(12, 22);
+		margin-right:1em;
+	}
+    a:hover {
+        color: $red;
+    }
+	.delete {
+		.icon:before {
+			top:0px;
+		}
+	}
+	.delete,
+	.remove-me {
+		
+		&:hover,
+		&:active {
+			color:$red;
+		}
+	}
+	.related-link {
+		&:hover,
+		&:active {
+			color:$blue;
+		}
+	}
+	
+}
+
+//Abbreviations
+abbr {
+	border: none;
+	cursor: inherit;
+}
+
+// Text Selection
+::selection  { 
+	background: $orange;
+  	color: $bg;
+}      
+::-moz-selection {
+	background: $orange;
+	color: $bg;
+}

@@ -1,0 +1,40 @@
+#search-filter-form.invoices {
+
+    .input-date-content {
+        .input.fieldset {
+            width: 20%;
+        }
+        .date.fieldset {
+            width: 80%;
+        }
+    }
+
+    .billing-content {
+        width: 100%;
+        overflow: hidden;
+        padding-bottom: 20px;
+        > div {
+            float: left;
+            width: 47%;
+        }
+        #billing-to-fieldset {
+            float: right;
+            text-align :right;
+        }
+    }
+    .currency.field {
+        padding: 0;
+    }
+
+}
+
+#invoices-index {
+    .table-wrapper {
+        position: relative;
+    }
+
+    .tbody-thead .balance {
+        border-right: 1px solid $grey-l4;
+    }
+}
+

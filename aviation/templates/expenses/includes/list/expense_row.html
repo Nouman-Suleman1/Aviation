@@ -1,0 +1,89 @@
+{% load i18n cache %}
+{% load row_tags expenses_tags set_tag awarnys_tags %}
+
+<div class="flagged list-item" data-url="{{ expense_info.detail_url }}">
+    <a href="{{ expense_info.detail_url }}">
+        <div class="list-items">
+            <div class="list-item-section">
+                <div class="line-item">
+                    <div class="{% if lineitem.date %} line-item-title {%else%} no-due-date-title {% endif %}">Date</div>
+                    <div class="{% if lineitem.date %} line-item-value line-item-date {%else%} no-due-date {% endif %}">
+                    {% if lineitem.date %}
+                        {{ lineitem.date|date:"SHORT_DATE_FORMAT" }}
+                    {% else %}
+                        {{ lineitem.transaction.date_transacted|date:"SHORT_DATE_FORMAT" }}
+                    {% endif %}
+                    </div>
+                </div>
+                <div class="line-item">
+                    <div class="line-item-title">Payee</div>
+                    <div class="line-item-value">
+                        <span class="payee">{{ expense_info.payee }}</span>
+                    </div>
+                </div>
+            </div>
+            <div class="list-item-section">
+                <div class="line-item">
+                    <div class="line-item-title">Association</div>
+                    {% with association=lineitem.tracked_object %}
+                        {% if association.category_id == 1 %}
+                            <div class="line-item-value trip-name" title="{{ association.code }}">{{ association.code }}</div>
+                        {% elif association.category_id == 2 %}
+                            {% with tracked_info=lineitem.tracked_object|info %}
+                            <div class="line-item-value trip-name" title="{{ tracked_info }}">{{ tracked_info }}</div>
+                            {% endwith %}
+                        {% elif association.category_id == 3 %}
+                            <div class="line-item-value trip-name" title="{{ association.tail_number }} {{ association.make }} {{ association.model }}">{{ association.tail_number }} {{ association.make }} {{ association.model }}</div>
+                        {% elif association.category_id == 16 %}
+                            <div class="line-item-value trip-name" title="{{ association.title }}">{{ association.title }}</div>
+                        {% else %}
+                            <div class="line-item-value trip-name">None</div>
+                        {% endif %}
+                    {% endwith %}
+                    </div>
+                <div class="line-item">
+                    <div class="line-item-title">Invoicee</div>
+                    <div class="line-item-value">{{ lineitem.invoicee }}</div>
+                </div>
+            </div>
+            <div class="list-item-section">
+                <div class="line-item">
+                    <div class="line-item-title">Location</div>
+                    <div class="line-item-value" title="{{ lineitem.location.tooltip }}">{{ lineitem.location }}</div>
+                </div>
+                <div class="line-item">
+                    <div class="line-item-title">Category</div>
+                    <div class="line-item-value">{{ lineitem.account|capfirst }}</div>
+                </div>
+            </div>
+        </div>
+        {% if lineitem.tracked_object.category_id == 2 %}
+            <div class="list-item-bottom">
+                <div class="list-item-bottom-title">Trip Code</div>
+                <div class="list-item-bottom-value">{{ lineitem.tracked_object.parent.code }}</div>
+            </div>
+        {% elif lineitem.tracked_object.code %}
+            <div class="list-item-bottom">
+                <div class="list-item-bottom-title">Trip Code</div>
+                <div class="list-item-bottom-value">{{ lineitem.tracked_object.code }}</div>
+            </div>
+        {% endif %}
+        <div class="list-item-bottom">
+            <div class="list-item-bottom-right">
+                <div class="description-title">Description</div>
+                <div class="description-value">{{ lineitem }}</div>
+            </div>
+            <div class="list-item-status expense-amount">
+                {% if lineitem.tracked_object.category_id %}
+                {% with association=lineitem.tracked_object.category_id %}
+                <img src="{{ STATIC_URL }}img/association_icons/association_{{ association }}.png" class="association-img" title="" value="{{ association }}" alt="association icon">
+                {% endwith %}
+                {% endif %}
+                Amount
+                <div class="list-item-status-value">
+                    ${{ lineitem.amount|currency }}
+                </div>
+            </div>
+        </div>
+    </a>
+</div>

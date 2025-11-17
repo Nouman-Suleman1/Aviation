@@ -1,0 +1,345 @@
+[
+    {
+        "fields": {
+            "account_type": "E",
+            "active": true,
+            "title": "Advertising"
+        }
+    },
+    {
+        "fields": {
+            "account_type": "E",
+            "active": true,
+            "title": "Aircraft"
+        }
+    },
+    {
+        "fields": {
+            "account_type": "E",
+            "active": true,
+            "title": "Airline Tickets"
+        }
+    },
+    {
+        "fields": {
+            "account_type": "E",
+            "active": true,
+            "title": "Avionics"
+        }
+    },
+    {
+        "fields": {
+            "account_type": "E",
+            "active": true,
+            "title": "Breakfast"
+        }
+    },
+    {
+        "fields": {
+            "account_type": "E",
+            "active": true,
+            "title": "Catering"
+        }
+    },
+    {
+        "fields": {
+            "account_type": "E",
+            "active": true,
+            "title": "Cleaning"
+        }
+    },
+    {
+        "fields": {
+            "account_type": "E",
+            "active": true,
+            "title": "Continuing Education"
+        }
+    },
+    {
+        "fields": {
+            "account_type": "E",
+            "active": true,
+            "title": "Contract Pilot"
+        }
+    },
+    {
+        "fields": {
+            "account_type": "E",
+            "active": true,
+            "title": "Dinner"
+        }
+    },
+    {
+        "fields": {
+            "account_type": "E",
+            "active": true,
+            "title": "Dues & Subscriptions"
+        }
+    },
+    {
+        "fields": {
+            "account_type": "E",
+            "active": true,
+            "title": "FAA Physicals"
+        }
+    },
+    {
+        "fields": {
+            "account_type": "E",
+            "active": true,
+            "title": "Flight Attendant"
+        }
+    },
+    {
+        "fields": {
+            "account_type": "E",
+            "active": true,
+            "title": "Flight Planning/Weather/Nav"
+        }
+    },
+    {
+        "fields": {
+            "account_type": "E",
+            "active": true,
+            "title": "Flight Training"
+        }
+    },
+    {
+        "fields": {
+            "account_type": "E",
+            "active": true,
+            "title": "Fuel"
+        }
+    },
+    {
+        "fields": {
+            "account_type": "E",
+            "active": true,
+            "title": "Gas"
+        }
+    },
+    {
+        "fields": {
+            "account_type": "E",
+            "active": true,
+            "title": "Government Fees/Customs"
+        }
+    },
+    {
+        "fields": {
+            "account_type": "E",
+            "active": true,
+            "title": "Gratuities"
+        }
+    },
+    {
+        "fields": {
+            "account_type": "E",
+            "active": true,
+            "title": "Handling/Customs/Fees"
+        }
+    },
+    {
+        "fields": {
+            "account_type": "E",
+            "active": true,
+            "title": "Hangar Office/Storage"
+        }
+    },
+    {
+        "fields": {
+            "account_type": "E",
+            "active": true,
+            "title": "Hangar/Patio Shelter"
+        }
+    },
+    {
+        "fields": {
+            "account_type": "E",
+            "active": true,
+            "title": "Hotel"
+        }
+    },
+    {
+        "fields": {
+            "account_type": "E",
+            "active": true,
+            "title": "Inspections/Labor"
+        }
+    },
+    {
+        "fields": {
+            "account_type": "E",
+            "active": true,
+            "title": "Insurance"
+        }
+    },
+    {
+        "fields": {
+            "account_type": "E",
+            "active": true,
+            "title": "Landing Fees"
+        }
+    },
+    {
+        "fields": {
+            "account_type": "E",
+            "active": true,
+            "title": "Lavatory Service"
+        }
+    },
+    {
+        "fields": {
+            "account_type": "E",
+            "active": true,
+            "title": "Legal/Accounting"
+        }
+    },
+    {
+        "fields": {
+            "account_type": "E",
+            "active": true,
+            "title": "Lunch"
+        }
+    },
+    {
+        "fields": {
+            "account_type": "E",
+            "active": true,
+            "title": "Magazine Subscriptions"
+        }
+    },
+    {
+        "fields": {
+            "account_type": "E",
+            "active": true,
+            "title": "Maintenance"
+        }
+    },
+    {
+        "fields": {
+            "account_type": "E",
+            "active": true,
+            "title": "Manuals & Handbooks"
+        }
+    },
+    {
+        "fields": {
+            "account_type": "E",
+            "active": true,
+            "title": "Maps & Charts"
+        }
+    },
+    {
+        "fields": {
+            "account_type": "E",
+            "active": true,
+            "title": "Medical Exams"
+        }
+    },
+    {
+        "fields": {
+            "account_type": "E",
+            "active": true,
+            "title": "Memberships"
+        }
+    },
+    {
+        "fields": {
+            "account_type": "E",
+            "active": true,
+            "title": "Miscellaneous"
+        }
+    },
+    {
+        "fields": {
+            "account_type": "E",
+            "active": true,
+            "title": "Navigation Fees/Flight Planning"
+        }
+    },
+    {
+        "fields": {
+            "account_type": "E",
+            "active": true,
+            "title": "Parking Fees"
+        }
+    },
+    {
+        "fields": {
+            "account_type": "E",
+            "active": true,
+            "title": "Rental Car"
+        }
+    },
+    {
+        "fields": {
+            "account_type": "E",
+            "active": true,
+            "title": "Repairs/Parts"
+        }
+    },
+    {
+        "fields": {
+            "account_type": "E",
+            "active": true,
+            "title": "Supplies/Aircraft"
+        }
+    },
+    {
+        "fields": {
+            "account_type": "E",
+            "active": true,
+            "title": "Supplies/Cleaning"
+        }
+    },
+    {
+        "fields": {
+            "account_type": "E",
+            "active": true,
+            "title": "Supplies/Shop"
+        }
+    },
+    {
+        "fields": {
+            "account_type": "E",
+            "active": true,
+            "title": "Telephone"
+        }
+    },
+    {
+        "fields": {
+            "account_type": "E",
+            "active": true,
+            "title": "Transportation"
+        }
+    },
+    {
+        "fields": {
+            "account_type": "E",
+            "active": true,
+            "title": "Uniforms"
+        }
+    },
+    {
+        "fields": {
+            "account_type": "I",
+            "active": true,
+            "title": "Flight time"
+        }
+    },
+    {
+        "fields": {
+            "account_type": "I",
+            "active": true,
+            "title": "Pilot time"
+        }
+    },
+    {
+        "fields": {
+            "account_type": "I",
+            "active": true,
+            "title": "Reimbursed expenses"
+        }
+    }
+]

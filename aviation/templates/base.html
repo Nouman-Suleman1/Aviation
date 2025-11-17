@@ -1,0 +1,201 @@
+{% load i18n json compress %}
+{% load notifications %}
+<!DOCTYPE html>
+<!--[if lt IE 7 ]> <html lang="en" class="no-js ie6"> <![endif]-->
+<!--[if IE 7 ]>    <html lang="en" class="no-js ie7"> <![endif]-->
+<!--[if IE 8 ]>    <html lang="en" class="no-js ie8"> <![endif]-->
+<!--[if IE 9 ]>    <html lang="en" class="no-js ie9"> <![endif]-->
+<!--[if (gt IE 9)|!(IE)]><!--> <html lang="en" class="no-js"> <!--<![endif]-->
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>{% block head_title %}{% endblock %} - Aviation Awarnys</title>
+	<meta name="googlebot" content="index,follow">
+	<meta name="robots" content="index,follow">
+	<meta name="description" content="User-friendly and secure online aviation accounting and adminstration">
+	<meta name="keywords" content="executive jet management, aviation management, aircraft management company, aviation asset management, aviation audit management, flight operations management, aircraft logbook software, aviation data management, aircraft management software">
+	<meta name="google­site­verification" content="WAkhF68n6mbyTpPw8fjqkPl7b50AHdEDtKeNOm13zKE" />
+    <link rel="icon" type="image/png" href="{{ STATIC_URL }}img/favicon-temp.png?">
+    <link rel="apple-touch-icon-precomposed" sizes="144x144" href="{{ STATIC_URL }}img/Icon-144.png">
+    <link rel="apple-touch-icon-precomposed" sizes="114x114" href="{{ STATIC_URL }}img/Icon-114.png">
+    <link rel="apple-touch-icon-precomposed" sizes="72x72" href="{{ STATIC_URL }}img/Icon-72.png">
+    <link rel="apple-touch-icon-precomposed" href="{{ STATIC_URL }}img/Icon-57.png">
+    {% block logScript %}
+        <script src="https://cdn.logr-ingest.com/LogRocket.min.js" crossorigin="anonymous"></script>
+        <script>window.LogRocket && window.LogRocket.init('ndy2wl/awarnys');</script>
+    {% endblock %}
+    {% block css %}
+
+{#    <script type="text/javascript" src="//use.typekit.net/mqg2qjj.js"></script>#}
+{#    <script type="text/javascript">try { Typekit.load(); } catch (e) { }</script>#}
+
+    <link rel="stylesheet" href="{{ STATIC_URL }}css/default.css">
+    <link rel="stylesheet" href="{{ STATIC_URL }}css/chosen.css">
+    <link rel="stylesheet" href="{{ STATIC_URL }}css/datepicker.css">
+    <link rel="stylesheet" href="{{ STATIC_URL }}css/jquery.mentionsInput.custom.css">
+    <link rel="stylesheet" href="{{ STATIC_URL }}css/overrides.css">
+    {% endblock css %}
+    {% block extra_css %}{% endblock %}
+</head>
+<body aria-role="application" class="{% block body_class %}{% endblock %}">
+    <div id="awarnys" class="{% block awarnys_class %}{% endblock %}">
+        <header id="masthead" role="masthead">
+        {% block header %}
+            <nav id="top-nav">
+                <div class="user-profile">
+                    <span id="nav-img">
+                        <a href="{% url 'dashboard-dashboard' %}">
+                            <img class="" src="{{ STATIC_URL }}marketing/img/awarnys-aviation-logo-horiz.png"></img>
+                        </a>
+                    </span>
+                    <span id="top-nav-right">
+                        <span class="user-name js-user-name">{{ profile.client }} - {{ profile.public.name|default:user.username }}</span>
+                        <div class="account-flyout js-account-flyout">
+                            <span class="arrow-up"></span>
+                            <ul>
+                                {% for item in request.awarnys_client_list.client_list %}
+                                <li>
+                                    <a href="{{ item.get_absolute_url }}">
+                                        {{ item }}
+                                    </a>
+                                </li>
+                                {% endfor %}
+                                <li>
+                                    <a href="{% url 'client-signup' %}">
+                                        {% if request.awarnys_client_list.owned %}{% trans "Add account" %}</a>{% else %}{% trans "Create account" %}{% endif %}
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                        <a href="{% url 'marketing-help' %}" class="help no-display">{% trans 'Help' %}</a>
+                        <a id="nav-manage" href="{% url 'profile-list' %}" class="manage">{% trans 'Manage' %}</a>
+                        <a href="{% url 'identity-logout' %}" class="sign-out">{% trans 'Sign out' %}</a>
+                    </span>
+                </div>
+                {% comment %}
+
+                Commenting the tag out this way still executes queries,
+                so wrapping in a template comment tag.
+
+                {% get_messages profile as notifications %}
+                {% with unread=notifications.unread.count %}
+                    <!--<li class="notifications {% if unread %}unread{% endif %}">
+                        <a href="{% url 'notifications' %}" title="{% blocktrans count count=unread %}{{ count }} unread notification{% plural %}{{ count }} unread notifications{% endblocktrans %}">{{ unread }}</a>
+                    </li>-->
+                {% endwith %}
+                {% endcomment %}
+
+            </nav>
+            <nav id="primary-nav">
+                <div class="right-align-nav">
+                    <a href="{% url 'dashboard-dashboard' %}" class="inbox">
+                        {% trans 'Dashboard' %}
+                    </a>
+                    <a href="{% url 'trip-list' %}" class="trips">
+                        {% trans "Trips" %}
+                    </a>
+                    <a href="{% url 'aircraft-list' %}" class="aircraft">
+                        {% trans "Aircraft" %}
+                    </a>
+                    <a href="{% url 'overhead-list' %}" class="overhead">
+                        {% trans "Overhead" %}
+                    </a>
+                    <a href="{% url 'expenses' %}" class="expenses">
+                        {% trans 'Expenses' %}
+                    </a>
+                    {% if request.awarnys_service_level.has_invoicing %}
+                    {% if profile.is_admin %}
+                    <a href="{% url 'invoice-list' %}" class="invoices">
+                        {% trans 'Invoices' %}
+                    </a>
+                    {% endif %}
+                    {% endif %}
+                </div>
+            </nav>
+        {% endblock %}
+        </header><!-- header#masthead -->
+        <div id="main">
+            {% block main %}{% endblock main %}
+        </div>
+        <div id="global-footer" class="global-footer">
+            <p class="tagline">The Online Resource for Expense and Employee Management</p>
+            <p>&copy; {% now 'Y' %} Awarnys LLC. All Rights Reserved. Patent Pending.</p>
+        </div>
+        <div id="modal-container"></div>
+        <div id="modal-error-container" style="display: none;">
+            <header>
+                <h1>{% trans 'An error ocurred.' %}</h1>
+            </header>
+            <div class="content">
+                {% trans "Please get in touch with an admin to report this problem." %}
+            </div>
+            <br>
+
+            <div class="footer">
+                <a class="cancel">{% trans 'Cancel' %}</a>
+            </div>
+        </div>
+    </div><!-- /div#awarnys -->
+
+    <script type="text/javascript">
+        // global $$ variable
+        window.$$ = window.$$ ? $$ : {};
+        $$.settings = {
+            client: '{{ client.slug }}',
+            userIsAdmin: {% jsonize profile.is_admin %},
+            dateInputFormat: '{% trans "%Y-%m-%d" %}',
+            service_level: JSON.parse('{{ request.awarnys_service_level_serialized|safe }}'),
+            MEDIA_URL: '{{ MEDIA_URL }}'
+        };
+
+        $$.locationsUrl = '/{{ client.slug }}/locations/lookup/';
+
+
+    </script>
+
+    {% block javascript %}
+    {% compress js %}
+        {% include "javascript/global_js_includes.html" %}
+        <script type="text/javascript" src="{{ STATIC_URL }}js/common/polling.js"></script>
+        <script src="https://unpkg.com/axios/dist/axios.min.js"></script>
+<!--        <script src="//rum-static.pingdom.net/pa-5ac6f0284c407700070005cd.js" async></script>-->
+
+    {% endcompress %}
+        {% include "javascript/imagePreview.js.html" %}
+
+    {% endblock javascript %}
+
+    {% block extra_js %}
+
+<!--    <script src="//d2wy8f7a9ursnm.cloudfront.net/v7/bugsnag.min.js"></script>-->
+<!--    <script>Bugsnag.start({ apiKey: 'e6da90cf30236ad783ba17c9342be237' });</script>-->
+
+    <script type="text/javascript">
+        // force onclick on dashboard navbar to solve for bad link target on safari.
+        if (/^((?!chrome|android).)*safari/i.test(navigator.userAgent)) {
+            $('.nav-item').click(function (e) {
+                e.stopPropagation()
+                $(this).siblings('span').click()
+            })
+        }
+    </script>
+    <script>
+            document.addEventListener('DOMContentLoaded', function() {
+        if (!Intl || !Intl.DateTimeFormat().resolvedOptions().timeZone) {
+            return;
+        }
+
+        const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
+
+        fetch('set-time-zone/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRFToken': '{{ csrf_token }}',
+            },
+            body: JSON.stringify({ timezone: timezone }),
+        });
+    });
+    </script>
+    {% endblock %}
+</body>
+</html>

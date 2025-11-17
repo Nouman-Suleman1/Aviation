@@ -1,0 +1,115 @@
+.aircraft-new {
+    position: relative;
+    
+    header h1 {
+        padding: 21px 0 0px 38px;
+        height: 27px;
+    }
+
+    #attachments {
+        display: inline-block;
+        margin-top: 26px;
+        margin-left: 3px;
+
+        label {
+            width: 100%;
+            float: none;
+        }
+        .attachment.field {
+            opacity: 0;
+            display: none;
+        }
+        .button-add {
+            @include border-radius(3px);
+            border-top: 1px solid #aaa79f;
+        }
+        #attachments-list {
+            border-left: none;
+            margin: 10px 0;
+            padding: 0;
+
+            .filename {
+                padding: 5px 0;
+                margin: 0;
+            }
+
+            .delete {
+                margin-left: 0.1em;
+            }
+        }
+    }
+    .primary-content {
+        padding: 0 4%;
+
+        h3 {
+            margin-top: 35px;
+            margin-bottom: 5px;
+        }
+
+        .row {
+            .field {
+                display: inline-block;
+                width: 21%;
+                padding-right: 3%;
+                vertical-align: top;
+                label, input {
+                    float: none;
+                    width: 100%;
+                    display: block;
+                    box-sizing: border-box;
+                    text-align: left;
+                }
+                label {
+                    font-weight: bold;
+                    padding: 0;
+                }
+                #id_purchase_price, #id_sale_price {
+                    display: none;
+                }
+            }
+        }
+    }
+	.field {
+		.help-text {
+			display: none;
+		}
+
+        select {
+            width: 186px;
+        }
+	}
+    .active-delete {
+        padding-top: 40px;
+        .field, label, input {
+            display: inline-block!important;
+            width: auto!important;
+        }
+    }
+	.checkbox {
+		label {
+			padding-left:0;
+		}
+	}
+}
+#aircraft-index-blank {
+	.button {
+		margin-left:11px;
+	}
+}
+#aircraft, .aircraft-new {
+	h1 {
+		.make-model {
+			font-family:$sans;
+			color:$grey-l2;
+			@include font-size(19.796, 33);
+		}
+	}
+}
+
+.aircraft {
+    .edit-form {
+        .field .error-text {
+            margin-left: 10%;
+        }
+    }
+}

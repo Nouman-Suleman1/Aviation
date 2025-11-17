@@ -1,0 +1,97 @@
+.manage {
+
+    .view header {
+        overflow: visible;
+    }
+
+    .nav-panel ul {
+        margin-bottom: 0;
+    }
+
+    section header h2.headline {
+        padding-left: 20px;
+    }
+    .content {
+        section header {
+            background: none;
+            border-top: none;
+        }
+        .content-wrapper {
+            padding: 0 20px;
+            margin-top: 12px;
+        }
+    }
+
+    #search-filter-form {
+        background: transparent;
+        padding: 0;
+        margin-top: 4px;
+        margin-bottom: 0;
+
+        select {
+            width: 125px;
+        }
+
+        .chosen-container {
+            margin-right: 10px;
+
+            .chosen-results li {
+                text-align: left;
+            }
+        }
+    }
+
+    .categories.icon .text {
+        margin-left: 2px;
+    }
+}
+
+.billing-edit {
+
+    .primary-content label {
+        margin-left: 0;
+        padding-left: 0;
+        margin-top: 1em;
+
+        input {
+            margin-right: 6px;
+        }
+
+        &:last-child {
+            margin-left: 6.5em;
+        }
+    }
+
+    .billing-info {
+        width: 100%;
+        overflow: hidden;
+
+        label {
+            display: none;
+        }
+        .field {
+            margin-bottom: 10px;
+            input, textarea {
+                display: block;
+                width: 100%;
+                margin: 0;
+                box-sizing: border-box;
+            }
+            textarea {
+                height: 100px;
+            }
+        }
+        .remittance-data, .billing-data {
+            p {
+                margin-bottom: 10px;
+            }
+        }
+        .remittance-data {
+            float: left;
+            width: 48%;
+        }
+        .billing-data {
+            margin-left: 52%;
+        }
+    }
+}

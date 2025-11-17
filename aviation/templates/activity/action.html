@@ -1,0 +1,19 @@
+{% load set_tag %}
+<tr class="{% block row_class %}{% endblock %}">
+    <td class="type {{ action.verb }}">
+	    {% render as type %}{% block type %}{{ action.verb }}{% endblock %}{% endrender %}
+	    {% if type %}
+		    <div class="icon"><span>{{ type }}</span></div>
+		{% endif %}
+	</td>
+    <td class="date">{{ action.timestamp|date:"SHORT_DATE_FORMAT" }}</td>
+	<td class="description">
+		{% block content %}{% include "activity/text.html" %}{% endblock %}
+	</td>
+</tr>
+{% render as extra %}{% block extra %}{% endblock %}{% endrender %}
+{% if extra %}
+<tr>
+	<td class="extra" colspan="3">{{ extra }}</td>
+</tr>
+{% endif %}

@@ -1,0 +1,20 @@
+/* line 1, ../scss/print.scss */
+.main-header.fill,
+#nav {
+  display: none !important;
+}
+
+/* line 3, ../scss/print.scss */
+.tagline {
+  margin-bottom: 0;
+}
+
+/* line 4, ../scss/print.scss */
+#header {
+  position: static !important;
+}
+
+/* line 6, ../scss/print.scss */
+#header.minimized .scroll-hide {
+  display: block;
+}

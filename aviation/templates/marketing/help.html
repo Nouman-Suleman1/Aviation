@@ -1,0 +1,277 @@
+{% extends base_template %}
+{% block awarnys_class %}help{% endblock %}
+{% block head_title %}Help | {{block.super}}{% endblock %}
+
+{% block content %}
+<section class="content alt">
+    <div class="wrapper alt">
+
+        <article>
+            <h1>Exploring Aviation Awarnys®</h1>
+            <p class="lead">Welcome! This guide will assist you with using Aviation Awarnys® for the first time.<br /><br />
+            The basic idea of Aviation Awarnys® is to associate expenses with your aircraft and trips,
+            and track those expenses in an accountable and efficient manner. To do this, you need at least
+            one aircraft in the system. If you've just signed up we added a sample aircraft (a Vought
+            F-8A Crusader) for you to play with. You also need a bank account and/or a credit card account
+            in the system. (Don't worry, these accounts are just names for your reference, like "Visa" or
+            "Community Bank" and no specific account information is needed.)
+            These accounts indicate how expenses were paid, and to make things easy we've
+            added example bank and credit card accounts for you. Use them for experimentation
+            or edit them to match your own real accounts. With these fundamental items in place
+            you can now create trips and add expenses.
+
+            <h2>The Basics</h2>
+
+            <h3>Create Trips</h3>
+            <p>From the dashboard Trip view or from the Trip list view, click Add.</p>
+
+            <ul class="zero img-list">
+                <li><img src="{{ STATIC_URL }}marketing/img/help-trip-add-01.png" alt="Add a trip (method 1)" title="Add a trip (method 1)" /></li>
+                <li><img src="{{ STATIC_URL }}marketing/img/help-trip-add-02.png" alt="Add a trip (method 2)" title="Add a trip (method 2)" /></li>
+            </ul>
+
+            <p>Enter your trip name and description...</p>
+
+            <ul class="zero img-list">
+                <li><img src="{{ STATIC_URL }}marketing/img/help-trip-edit-01.png" alt="Edit a trip" title="Edit a trip" /></li>
+            </ul>
+
+            <p>... and enter leg information. Every trip needs at least one leg
+            (a route from one location to another) and most trips have multiple legs.
+            Select the start and end locations and dates for each leg. Our extensive location database
+            works with airport identifiers (i.e. KEGE) or city names.</p>
+
+            <ul class="zero img-list">
+                <li><img src="{{ STATIC_URL }}marketing/img/help-trip-leg-location-icao-code.png" alt="Location by code" title="Location by code" /></li>
+                <li><img src="{{ STATIC_URL }}marketing/img/help-trip-leg-location-city.png" alt="Location by city" title="Location by city" /></li>
+            </ul>
+
+            <p>Choose the aircraft used for each leg and enter pilot(s) and passenger(s) as desired. When the leg has been flown enter flight data as desired.</p>
+
+            <ul class="zero img-list">
+                <li><img src="{{ STATIC_URL }}marketing/img/help-trip-pilot-01.png" alt="Edit trip leg" title="Edit trip leg" /></li>
+            </ul>
+
+            <h3>Enter Expenses</h3>
+            <p>Create an Expense by clicking Add in the upper right of dashboard Expenses view
+            or from the Expenses list view.
+
+            <ul class="zero img-list">
+                <li><img src="{{ STATIC_URL }}marketing/img/help-expense-add-01.png" alt="Add an expense (method 1)" title="Add an expense (method 1)" /></li>
+                <li><img src="{{ STATIC_URL }}marketing/img/help-expense-add-02.png" alt="Add an expense (method 2)" title="Add an expense (method 2)" /></li>
+            </ul>
+
+            <p>Enter the Expense information in the fields as shown. Awarnys allows users
+            to separate each expense into line items with their own category and association.
+            Add photos of receipts for thorough record keeping.</p>
+
+            <ul class="zero img-list">
+                <li><img src="{{ STATIC_URL }}marketing/img/help-expense-edit-01.png" alt="Edit expense" title="Edit expense" /></li>
+            </ul>
+
+            <h4>Add Expense Association</h4>
+            <p>Clicking Add Association in the expense edit page allows users to associate
+            each line item with a particular trip or aircraft. Select a Trip or Aircraft
+            from the Add Association modal for detailed visibility of trip costs.</p>
+
+            <ul class="zero img-list">
+                <li><img src="{{ STATIC_URL }}marketing/img/help-line-item-association-01.png" alt="Add association" title="Add association" /></li>
+                <li><img src="{{ STATIC_URL }}marketing/img/help-line-item-association-02.png" alt="Associate with trip or aircraft" title="Associate with trip or aircraft" /></li>
+            </ul>
+
+            <h2>Collaborate</h2>
+
+            <h3>Add People</h3>
+
+            <p>You can invite people to collaborate with you in aviation.
+            Click the Manage button at the top right of the page to reach the
+            Manage People page, then click Add.</p>
+
+            <ul class="zero img-list">
+                <li><img src="{{ STATIC_URL }}marketing/img/help-people-add-01.png" alt="Add person" title="Add person" /></li>
+            </ul>
+
+            <p>Enter the new user’s name and email address. They will receive an email invitation
+            and be asked to create a password. You can designate users as admins or non-admins.
+            Admins can see everything in the system. Non-admins can only see their own expenses,
+            or expenses with comments directed to them.</p>
+
+            <h3>Add Comments</h3>
+            <p>You may add comments to trips or expenses. While viewing an expense or trip,
+            scroll to the Comments & To-dos section and click Add.</p>
+
+            <ul class="zero img-list">
+                <li><img src="{{ STATIC_URL }}marketing/img/help-add-comment-01.png" alt="Add comment" title="Add comment" /></li>
+            </ul>
+
+            <h4>Direct Your Comment to Another User</h4>
+            <p>If you mention another user in your comment by typing "@" followed by their name, your comment will show on that user's dashboard.
+            Multiple users may be mentioned in your comment; they all will see your comment in their dashboard.</p>
+
+            <ul class="zero img-list">
+                <li><img src="{{ STATIC_URL }}marketing/img/help-directed-comment-01.png" alt="Directed comment" title="Directed comment" /></li>
+            </ul>
+
+            <h4>Creating a To-Do</h4>
+            <p>If you set a due date when creating a comment, that comment becomes a To-Do. The To-Do
+            remains on the dashboard of the creator and all users it was directed to (if any) until someone completes it.
+            The To-Do creator and all users mentioned in the comment can complete a To-Do.</p>
+
+            <ul class="zero img-list">
+                <li><img src="{{ STATIC_URL }}marketing/img/help-add-todo-01.png" alt="Create to-do" title="Create to-do" /></li>
+            </ul>
+
+            <h4>Responding to Comments & To-Dos</h4>
+            <p>Dashboard comments can be cleared from view by clicking the check mark on the right of the comment.
+            Reply to a dashboard comment by clicking the "reply" arrow to the right of the comment.
+            Dashboard To-Dos are marked complete by clicking on the check mark, and replied to by clicking on the reply arrow.
+            Clearing, completing or replying to a comment removes that item from your dashboard.<br /><br />
+
+            Comments also appear on object detail pages. These comments show the same reply, clear, and complete actions as appropriate.
+            However, after you take action on a comment on the object detail page, the comment remains in view.<br /><br />
+
+            As you might expect, a To-Do completed by one user is considered completed for all users and no longer appears in their dashboards.
+            </p>
+
+            <ul class="zero img-list">
+                <li><img src="{{ STATIC_URL }}marketing/img/help-todo-actions-01.png" alt="Comment response" title="Comment response" /></li>
+            </ul>
+
+            <h2>Take Action!</h2>
+            <h3>Clear Your Dashboard</h3>
+            <p>Your dashboard contains items requiring your attention. It is comprised of three to four panels:
+            Expenses, Bills, Trips, and Invoices (Corporate only).</p>
+
+            <ul class="zero img-list">
+                <li><img src="{{ STATIC_URL }}marketing/img/help-dash-01.png" alt="Dashboard" title="Dashboard" /></li>
+            </ul>
+
+            <p>Items in these panels all require some form of action from you.
+            This may be as simple as reading and clearing a comment, or as complex
+            as marking a bill as paid. Examples:</p>
+            <ul>
+            <li>Someone directed a comment to you. You can reply or clear the comment. After you reply or clear the comment the expense will be removed from your dash.</li>
+            <li>Someone included you in a To-do. You can reply or mark the To-do completed. This item will remain on your dashboard until you or someone else completes the To-do.</li>
+            <li>An expense is still a draft: it has been created but not submitted or completed. Seeing this expense is a small reminder it needs finishing.</li>
+            <li>A bill is due to be paid. When you mark the bill as paid, this item is removed from your dash.</li>
+            <li>An expense needs review. If other people are working with you in Aviation Awarnys®, they may submit expenses for your review. Clear the "pending review" comment to remove these from your dash.
+            </ul>
+
+            <h3>Send Invoices (Corporate only)</h3>
+            <p>Corporate users may designate an invoicee for expenses and a lessee for trip legs.
+            This data allows Aviation Awarnys® to auto-magically create invoices on your behalf.</p>
+
+            <h4>Automatic Expense Charges</h4>
+            <p>The idea is that although you've already paid an expense, someone else
+            needs to pay you back. Choose Invoicees from the drop down selection at the lower right
+            of an expense line item. Invoicee choices include all your companies, all your users, and any
+            extra lessees you may have added.</p>
+
+            <ul class="zero img-list">
+                <li><img src="{{ STATIC_URL }}marketing/img/help-line-item-invoicee-01.png" alt="line item invoicee" title="line item invoicee" /></li>
+                <li><img src="{{ STATIC_URL }}marketing/img/help-line-item-invoicee-02.png" alt="line item invoicee" title="line item invoicee" /></li>
+            </ul>
+
+            <p>When an expense line item is assigned an invoicee, a charge is created
+            on a draft invoice between the company who paid the expense and the invoicee.
+            The charge is equal to the expense line item amount.</p>
+
+            <h4>Automatic Trip Charges</h4>
+            <p>The idea of trip charges is someone is leasing your airplane and needs to pay you for flight time.
+            Four pieces of data are required for automatic charges to be created for a leg.
+            An aircraft must be set, a lessee should be chosen, a lease rate should be entered, and
+            the leg flight time (engine hours) must be entered.</p>
+
+            <ul class="zero img-list">
+                <li><img src="{{ STATIC_URL }}marketing/img/help-trip-invoice-fields.png" alt="line item invoicee" title="line item invoicee" /></li>
+                <li><img src="{{ STATIC_URL }}marketing/img/help-trip-invoice-fields-02.png" alt="line item invoicee" title="line item invoicee" /></li>
+            </ul>
+
+            <p>When a trip leg contains all four invoice-related data points, a charge is created
+            on a draft invoice between the company which owns the aircraft and the lessee.
+            The charge is equal to engine hours times lease rate for the leg.</p>
+
+            <h4>Adding Standalone Charges</h4>
+            <p>Standalone charges are those you add to an invoice manually. You must specify
+            a description of the charge, a category, a quantity and an amount for each
+            standalone charge.</p>
+
+            <ul class="zero img-list">
+                <li><img src="{{ STATIC_URL }}marketing/img/help-invoice-standalone-charge-01.png" alt="add invoice charge" title="add invoice charge" /></li>
+                <li><img src="{{ STATIC_URL }}marketing/img/help-invoice-standalone-charge-02.png" alt="standalone charge" title="standalone charge" /></li>
+            </ul>
+
+            <h4>Removing Charges</h4>
+            <p>Charges can be removed from an unsent invoice. Click the X which
+            appears on the right when you hover over a charge.</p>
+
+            <ul class="zero img-list">
+                <li><img src="{{ STATIC_URL }}marketing/img/help-invoice-charge-removal.png" alt="remove charge" title="remove charge" /></li>
+            </ul>
+
+            <p>When a standalone charge is removed, it is gone forever.
+            When a trip or expense automatic charge is removed, the charge
+            is actually moved to a new draft invoice between the two parties.</p>
+
+            <h4>Sending an Invoice</h4>
+            <p>When all automatic charges on an invoice are assigned a Category,
+            and all standalone charges are fully populated, and the invoice has a
+            description and payment terms, the Send button appears.</p>
+
+            <ul class="zero img-list">
+                <li><img src="{{ STATIC_URL }}marketing/img/help-invoice-send-01.png" alt="add invoice line item" title="add invoice line item" /></li>
+            </ul>
+
+            <p>Clicking Send brings up the Send Invoice dialog, where you can customize the
+            From and To information for the invoice. Perhaps it's obvious, but the To email
+            address is required in order to send an invoice.</p>
+
+            <ul class="zero img-list">
+                <li><img src="{{ STATIC_URL }}marketing/img/help-invoice-send-02.png" alt="add invoice line item" title="add invoice line item" /></li>
+            </ul>
+
+            <p>After your invoice is sent, the invoicee receives an email with a link to view
+            the invoice. We suggest you send your first invoice to yourself to get an idea
+            of what your invoicee will see and how that link works.<br /><br />
+            A sent invoice may be voided before it is paid. When an invoice is voided, all
+            of the charges (both automatic and standalone) are copied to a new draft invoice
+            between the same two parties.<br /><br />
+            When you receive payment for a sent invoice, enter that fact by clicking
+            Record Payment.</p>
+
+            <ul class="zero img-list">
+                <li><img src="{{ STATIC_URL }}marketing/img/help-invoice-record-payment-01.png" alt="record payment" title="record payment" /></li>
+                <li><img src="{{ STATIC_URL }}marketing/img/help-invoice-record-payment-02.png" alt="invoice payment info" title="invoice payment info" /></li>
+            </ul>
+
+            <h2>Customizing Aviation Awarnys®</h2>
+
+            <h3>Aircraft</h3>
+            <p>Select the Aircraft Tab at the top of the page. You can delete the sample aircraft (Vought F-8A Crusader) by selecting Edit at the top right and then selecting Delete in the lower left.
+Add your own aircraft by selecting Add in the upper right and entering your aircraft’s information.</p>
+
+            <ul class="zero img-list">
+                <li><img src="{{ STATIC_URL }}marketing/img/help-aircraft-03.png" alt="Add an aircraft (step 1)" title="Add an aircraft (step 1)" /></li>
+                <li><img src="{{ STATIC_URL }}marketing/img/help-aircraft-04.png" alt="Add an aircraft (step 2)" title="Add an aircraft (step 2)" /></li>
+                <li><img src="{{ STATIC_URL }}marketing/img/help-aircraft-05.png" alt="Add an aircraft (step 3)" title="Add an aircraft (step 3)" /></li>
+            </ul>
+
+            <h3>Categories</h3>
+            <p>Click Manage at top right of any page. Select Categories on the left. Clicking on any category name brings up an edit modal. Clicking Add allows you to add your own categories.</p>
+
+            <h3>Companies (Corporate only)</h3>
+            <p>Click Manage at top right of any page. Select Companies on the left. Here you can add or edit a company, including it's financial bank and credit card accounts.</p>
+
+            <h3>Lessees (Corporate only)</h3>
+            <p>Click Manage at top right of any page. Select Lessees on the left. These are people or companies who are not part of your account. These people/companies may be used as trip lessees or expense invoicees.</p>
+
+            <h2>Need More Help?</h2>
+            <p>Contact us at <a href="mailto:support@awarnys.com">support@awarnys.com</a>. We are happy to answer any questions you may have, plus help you tailor your account.</p>
+
+        </article>
+
+    </div>
+</section>
+{% endblock %}
+
+

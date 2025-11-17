@@ -1,0 +1,16 @@
+<script id="collaboratorTemplate" type="text/x-jquery-tmpl">
+{% verbatim %}
+    <h3>${name}</h3>
+    {{if avatar}}
+        <figure><img width="48" height="48" class="avatar" src="${avatar}"></figure>
+    {{else}}
+    <figure><img src="{% endverbatim %}{{ STATIC_URL }}img/avatar.png{% verbatim %}" width="48" height="48"></figure>
+    {{/if}}
+    {{if editable}}
+    <a href="#" class="action-remove"><span aria-hidden="true" data-icon="&#10006;" class="icon"></span><span class="label">Remove</span></a>
+    {{/if}}
+    {{if !active}}
+    <span class="inactive badge">Inactive</span>
+    {{/if}}
+{% endverbatim %}
+</script>

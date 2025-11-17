@@ -1,0 +1,12 @@
+<script id="categoryRowTemplate" type="text/x-jquery-tmpl">
+{% autoescape on %}
+	<li id="category-${pk}"
+        class="category{% if active %} js-active{% else %} js-inactive{% endif %}"
+        data-id="${pk}"
+        data-name="${title}"
+        data-type="${type_text}",
+        data-parent="${parent}">
+        <a href="{% url 'category-edit-category' pk=category.id %}" class="js-edit">{{ category.title }}</a>
+    </li>
+    {% endautoescape %}
+</script>

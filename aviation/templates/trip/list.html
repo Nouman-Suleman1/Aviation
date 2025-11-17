@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load i18n trip_tags awarnys_tags paginav set_tag compress %}
+
+{% block head_title %}{% trans 'Trip List' %}{% endblock %}
+{% block awarnys_class %}trip{% endblock %}
+
+{% block main %}
+<div class="filter-panel">
+    {% include "trip/includes/search_form.html" %}
+</div>
+
+<section id="trip-index" class="tracked-item index view panel index-panel list-app" data-awarnys-class="trips">
+    {% include "trip/includes/list.html"%}
+</section>
+{% endblock %}
+
+{% block logScript %}
+<script src="https://cdn.logr-ingest.com/LogRocket.min.js" crossorigin="anonymous"></script>
+<script>window.LogRocket && window.LogRocket.init('ndy2wl/awarnys');</script>
+{% endblock %}
+
+{% block extra_js %}
+    {% compress js %}
+    <script type="text/javascript" src="{{ STATIC_URL }}js/components/ListFilterView.js"></script>
+    <script type="text/javascript" src="{{ STATIC_URL }}js/components/ListView.js"></script>
+    <script type="text/javascript" src="{{ STATIC_URL }}js/apps/trips/TripFilter.js"></script>
+    <script type="text/javascript">
+    	$$.page = {
+    		type: 'list',
+    		category: 'trips'
+    	};
+
+        $(document).ready(function(){
+        	$$.filter = new $$.TripFilterView();
+            $$.list = new $$.ListView();
+        });
+    </script>
+    {% endcompress %}
+{% endblock %}

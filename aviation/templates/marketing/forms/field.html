@@ -1,0 +1,12 @@
+<p class="field {% if field.errors %}error{% endif %}">
+    {% if label %}
+        <label for="{{ field.id_for_label }}">{{ label }}</label>
+    {% else %}
+        {{ field.label_tag }}
+    {% endif %}
+    {{ field }}
+    <span class="msg">{% for error in field.errors %}{{ error|escape }}{% endfor %}</span>
+    {% with help_text=help_text|default:field.help_text %}
+    {% if help_text %}<span class="help-text">{{ help_text }}</span>{% endif %}
+    {% endwith %}
+</p>

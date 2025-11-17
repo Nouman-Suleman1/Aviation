@@ -1,0 +1,30 @@
+.page-404 {
+	position: relative;
+}
+
+.page-404 .flag {
+	position: absolute;
+	top: 175px;
+	right: 89px;
+}
+
+.page-404 .runway {
+	margin: 50px 20px;
+}
+
+.page-404 .message {
+	@include font-size(18, 22);
+	width: 30%;
+	display: block;
+}
+
+.page-404 .clouds {
+	position: absolute;
+	top: 83px;
+	right: 50px;
+}
+
+.page-404 .message p {
+	text-indent: 0;
+	margin: 20px 0;
+}

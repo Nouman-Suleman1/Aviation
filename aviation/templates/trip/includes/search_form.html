@@ -1,0 +1,54 @@
+{% load i18n %}
+
+<form id="search-filter-form" class="search trips">
+    <header>
+        <h3>Filters</h3>
+        <button class="clear small">Clear</button>
+    </header>
+    <div class="date date-start field">
+        Trip Date Range {{ form.trip_date_range_start.label_tag }} {{ form.trip_date_range_start }}
+    </div>
+    <div class="date date-end field">
+        {{ form.trip_date_range_end.label_tag }} {{ form.trip_date_range_end }}
+    </div>
+    <div class="separator"></div>
+    <div class="location field{% if form.location.value %} active{% endif %}">
+        {{ form.location.label_tag }} {{ form.location }}
+        <input id="location-autocomplete" type="text" value="{{ form.location.value|default:"" }}" placeholder="Location">
+    </div>
+
+    <div class="field extra-filter-field">
+        {{ form.description.label_tag }}
+        {{ form.description }}
+    </div>
+    {% if request.awarnys_service_level.has_invoicing %}
+        {% if form.invoicee %}
+            <div class="select field extra-filter-field{% if form.invoicee.value %} active{% endif %}">
+                {{ form.invoicee.label_tag }}
+                {{ form.invoicee }}
+            </div>
+        {% endif %}
+    {% endif %}
+    <div class="select show-overflow field extra-filter-field{% if form.aircraft.value %} active{% endif %}">
+        {{ form.aircraft }}
+    </div>
+    <div class="select show-overflow field extra-filter-field{% if form.pilot.value %} active{% endif %}">
+        {{ form.pilot.label }}
+        {{ form.pilot }}
+    </div>
+    {% if form.passenger %}
+    <div class="select show-overflow field extra-filter-field{% if form.passenger.value %} active{% endif %}">
+        {{ form.passenger.label }}
+        {{ form.passenger }}
+    </div>
+    {% endif %}
+    <div class="select show-overflow field extra-filter-field{% if form.missing.value %} active{% endif %}">
+        {{ form.missing.label }}
+        {{ form.missing }}
+    </div>
+    <footer class="extra-filter-field">
+        <button class="clear small">Clear</button>
+    </footer>
+
+    <button id="advanced-filter-button">Advanced Filter<span class="advanced-filter-arrow-down"></span></button>
+</form>

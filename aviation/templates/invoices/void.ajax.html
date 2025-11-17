@@ -1,0 +1,14 @@
+{% load i18n %}
+<form id="invoice-void-dialog" action="{{ current_url }}" method="POST" class="ajax-submit">{% csrf_token %}
+    <header>
+        <h1>{% trans "Void Invoice" %}</h1>
+    </header>
+    <div class="content">
+        {% include "forms/input.html" with field=form.memo %}
+        {% include "forms/checkbox.html" with field=form.void_and_copy %}
+    </div>
+    <div class="footer">
+        <a class="cancel" href="#">{% trans 'Cancel' %}</a>
+        <input type="submit" class="button" value="{% trans 'Save' %}">
+    </div>
+</form>

@@ -1,0 +1,830 @@
+[
+    {
+        "title": "Advertising",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Aircraft",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": "Insurance",
+        "categories": [],
+        "description": ""
+    },
+    {
+        "title": "Airline Tickets",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Avionics",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Breakfast",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Catering",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Cleaning/Aircraft",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Cleaning/Dry",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Cleaning/Office",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Continuing Education",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Contract Pilot",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Crew ID Cards",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Dental",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": "Insurance",
+        "categories": [],
+        "description": ""
+    },
+    {
+        "title": "Dinner",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Dues & Subscriptions",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "ESS",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "FAA Physicals",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Flight Attendant",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Flight Planning/Weather/Nav",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Flight time",
+        "type": "I",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Flight Training",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": "Training",
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Fuel",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Gas",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "GDH Personal",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Government Fees/Customs",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Gratuities",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Handling",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Handling/Customs/Fees",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Hangar Office/Storage",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Hangar/Patio Shelter",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Health",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": "Insurance",
+        "categories": [],
+        "description": ""
+    },
+    {
+        "title": "Hotel",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "HSA",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": "Insurance",
+        "categories": [],
+        "description": ""
+    },
+    {
+        "title": "Inspections/Labor",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Insurance",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Internet Service",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Landing Fees",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Lavatory Service",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Legal/Accounting",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Life",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": "Insurance",
+        "categories": [],
+        "description": ""
+    },
+    {
+        "title": "Lunch",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Magazine Subscriptions",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Maintenance Training",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": "Training",
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Manuals & Handbooks",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Maps & Charts",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Medical Exams",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Memberships",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Miscellaneous",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Miscellaneous Maintenance",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Navigation Fees/Flight Planning",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Office Equipment",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Office Equipment/Furniture",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Parking Fees",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Pilot time",
+        "type": "I",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Postage",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Reimbursed expenses",
+        "type": "I",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Rental Car",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Repairs/Parts",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Supplies/Aircraft",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Supplies/Cleaning",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Supplies/Office",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Supplies/Shop",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Tail Number Fees",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Telephone",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Training",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Transportation",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "Uniforms",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "VVJC Fuel Adjustment - G550",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "VVJC Fuel Adjustment - PC-12",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [
+            "trip",
+            "aircraft"
+        ],
+        "description": ""
+    },
+    {
+        "title": "VVJC Fuel Adjustment - PC-12 NG",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": null,
+        "categories": [],
+        "description": ""
+    },
+    {
+        "title": "Worker's Comp",
+        "type": "E",
+        "client": "Jerry Hosier",
+        "company": null,
+        "parent": "Insurance",
+        "categories": [],
+        "description": ""
+    }
+]

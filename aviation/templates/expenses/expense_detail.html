@@ -1,0 +1,136 @@
+{% extends "base_2cols.html" %}
+{% load i18n row_tags awarnys_tags set_tag find_thumb activity_tags obj_perms trip_tags collaborate json compress %}
+
+{% block head_title %}{% trans 'Expense Details' %}{% endblock %}
+{% block awarnys_class %}expenses pending_expenses{% endblock %}
+
+{% block extra_css %}
+    {{ block.super }}
+    <style type="text/css">
+    #id_collaborators { display: none; }
+    section.people.with-pending-invites .note { display: block; }
+    </style>
+{% endblock %}
+
+{% block content %}
+{% set as common_header_footer %}
+    {% with can_edit=expense|check_perm:profile.permissions.edit %}
+        {% if can_edit %}
+            <a href="{{ expense_info.edit_url }}" class="edit button">{% trans 'Edit' %}</a>
+        {% else %}
+            <strike class="edit button disabled" style="text-decoration: strike-through">{% trans 'Edit' %}</strike>
+        {% endif %}
+
+        {% include "expenses/includes/detail/assignment_card.html" %}
+
+        {% if not expense_info.is_paid and can_edit %}
+            <a class="mark-as-paid button ajax-modal" href="{{ expense_info.mark_as_paid_url }}" style="{% if not expense.is_posted %}display: none;{% endif %}">
+                <span class="label">{% trans 'Mark as Paid' %}</span>
+            </a>
+        {% endif %}
+
+        <a class="js-approve button" href="#" style="display: none;">
+            <span class="label">{% trans 'Approve' %}</span>
+        </a>
+
+        <a class="js-unapprove button" href="#" style="display: none;">
+            <span class="label">{% trans 'Unapprove' %}</span>
+        </a>
+
+        <span class="js-approved approved" style="display: none;">
+            <span class="approved-target">{% trans 'APPROVED' %}</span>
+        </span>
+
+    {% endwith %}
+{% endset %}
+
+<div class="view show-panel">
+{% with expense_info=expense|info %}
+
+    <section id="expense" class="show view panel tracked-object details">
+        <header>
+            {% with payee=expense.payee|default:_('&lt;unknown&gt;') %}
+                <h1>{{ payee }} <span class="js-expense-status expense-status"></span></h1>
+            {% endwith %}
+            <nav class="expense-nav-top">
+                {{ common_header_footer }}
+            </nav>
+        </header>
+
+        <section class="tracked-info">
+            {% include "expenses/includes/detail/meta.html" %}
+        </section>
+
+        {% include "expenses/includes/detail/lineitems.html" %}
+
+        {% include "discussions/discussion.html" %}
+
+        {% include "includes/activity.html" with history=activity verbose_name=_('expense') hide_target=1 this_name="this expense" %}
+        <footer>
+            <nav class="actions">
+                {% if expense|check_perm:profile.permissions.delete %}
+                    <a href="{{ expense_info.delete_url }}" class="delete ajax-modal">{% trans 'Delete' %}</a>
+                {% endif %}
+                {{ common_header_footer }}
+                 {% if expense|check_perm:profile.permissions.delete %}
+                {% endif %}
+            </nav>
+
+        </footer>
+    </section>
+
+{% endwith %}
+
+  <pre style="display: none" id="debug-data">{% filter force_escape %} {% debug %} {% endfilter %}</pre>
+</div>
+{% endblock content %}
+
+
+{% block extra_js %}
+    {% include "javascript/collaborator.js.html" %}
+    {% compress js %}
+    <script type="text/javascript" src="{{ STATIC_URL }}js/components/Activity.js"></script>
+    <script type="text/javascript" src="{{ STATIC_URL }}js/components/Comment.js"></script>
+    <script type="text/javascript" src="{{ STATIC_URL }}js/components/trackedObject.js"></script>
+    <script type="text/javascript" src="{{ STATIC_URL }}js/apps/expenses/ExpenseDetail.js"></script>
+    {% endcompress %}
+    <script type="text/javascript">
+        var bootstrap = []; //THIS IS WHERE BACK END JSON DUMP WOULD GO i.e. {# jsonize comment_list #};
+
+        $$.page = {
+            type: 'detail',
+            category: 'expenses',
+            comments: new $$.Comments(bootstrap),
+            commentsEl: ($('.comments').length > 0) ? $('.comments') : '.comments',
+
+            // Obtain the executive review information, if any.
+            // Expected data format is either an empty string or:
+            // {
+            //     status: ['approved' || 'review'],
+            //     action_url: <href to approve or unapprove this item>,
+            // }
+            review: {% jsonize execreview %}
+        };
+
+
+
+
+        $$.page.comments.view = new $$.CommentsListView({
+            collection: $$.page.comments,
+            el: $$.page.commentsEl
+        });
+
+        {% load client_tags %}
+        {% get_profiles client as profile_list %}
+        $$.userProfiles = {% jsonize profile_list %};
+        new $$.ExpenseDetailAppView({
+            bankAccountPkList: {{ bank_account_pk_list }},
+            isSubmitted: {{ expense.is_submitted|yesno:"1,0" }},
+            isPosted: {{ expense.is_posted|yesno:"1,0" }},
+        });
+
+        //establish base object on each page to check for existence with if('dashboard' in $$) and to store info and functionality
+        $$.expenseDetail = {};
+
+    </script>
+{% endblock %}

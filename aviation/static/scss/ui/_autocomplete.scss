@@ -1,0 +1,93 @@
+/*
+ * jQuery UI Autocomplete 1.8.14
+ */
+.ui-autocomplete {
+	position: absolute;
+	cursor: default;
+	max-width: 350px;
+}
+.ui-autocomplete-loading {
+	background: white image-url('ui-anim_basic_16x16.gif') right center no-repeat;
+}
+/* workarounds */
+* html .ui-autocomplete { width:1px; } /* without this, the menu expands to 100% in IE6 */
+
+/* highlighting */
+.ui-autocomplete-term { font-weight: 600; color: #24a8e0; }
+
+.ui-autocomplete {
+	position: absolute;
+	margin: 0 0 0 1px;
+	list-style: none;
+	text-align: left;
+	border: $solid;
+    background-color: $white;
+
+    li {
+    	list-style: none;
+
+    	a {
+    		display: block;
+    		padding: 8px 10px;
+    		color: $grey;
+    	}
+
+    }
+    li.ui-autocomplete-category {
+        background: $light-blue;
+        color: $blue;
+        padding: 5px;
+        font-weight: bold;
+    }
+    .ui-state-hover,
+    .ui-state-highlight,
+    .ui-state-focus,
+    .ui-state-active {
+    	background: $orange;
+		color: #fff;
+    }
+    .ui-state-hover .ui-autocomplete-term,
+    .ui-state-highlight .ui-autocomplete-term,
+    .ui-state-focus .ui-autocomplete-term,
+    .ui-state-active .ui-autocomplete-term {
+    	color: #FFFFFF;
+    }
+}
+
+.ui-menu {
+	list-style:none;
+	padding: 2px;
+	margin: -2px;
+	display:block;
+	@include border-radius;
+}
+.ui-menu .ui-menu {
+	margin-top: -3px;
+}
+.ui-menu-item:hover {
+	background: rgba(235,118,36,0.5);
+}
+.ui-menu .ui-menu-item {
+	margin:0;
+	padding: 0;
+	zoom: 1;
+	clear: left;
+	width: 100%;
+	border-bottom: 1px solid #dddddd;
+}
+.ui-menu .ui-menu-item:last-child {
+	border-bottom: 0;
+}
+.ui-menu .ui-menu-item a {
+	text-decoration:none;
+	display:block;
+	padding:.2em .4em;
+	line-height:1.5;
+	zoom:1;
+	font-family: helvetica;
+}
+.ui-menu .ui-menu-item a.ui-state-hover,
+.ui-menu .ui-menu-item a.ui-state-active {
+	font-weight: normal;
+	color:$bg;
+}

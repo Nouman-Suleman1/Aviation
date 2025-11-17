@@ -1,0 +1,48 @@
+{% load expenses_tags %}
+{% load i18n %}
+{% load awarnys_tags %}
+
+<nav class="tracked-items">
+<ul>
+    <li class="people icon">
+    	<a href="{% url 'profile-list' %}">
+    		<span data-icon="&#128101;" aria-hidden="true"></span>
+    		<span class="text">{% trans 'People' %}</span>
+    	</a>
+    </li>
+{% if 'edit' in profile.permissions %}
+    <li class="categories icon">
+    	<a href="{% url 'category-list' %}">
+        	<span data-icon="&#57349;" aria-hidden="true"></span>
+        	<span class="text">{% trans 'Categories' %}</span>
+    	</a>
+    </li>
+    <li class="companies icon">
+    	<a href="{% url 'companies-list' %}">
+    		<span data-icon="&#128710;" aria-hidden="true"></span>
+    		<span class="text">{% if request.awarnys_service_level.name == 'Solo Flyer' %}{% trans 'Company' %}{% else %}{% trans 'Companies' %}{% endif %}</span>
+    	</a>
+    </li>
+    {% if request.awarnys_service_level.has_invoicing %}
+    <li class="lessees icon">
+    	<a href="{% url 'lessee-list' %}">
+    		<span data-icon="&#59148;" aria-hidden="true"></span>
+    		<span class="text">{% trans 'Lessees' %}</span>
+    	</a>
+    </li>
+    {% endif %}
+    <li class="payees icon">
+    	<a href="{% url 'payee-rename' %}">
+    		<span data-icon="&#59170;" aria-hidden="true"></span>
+    		<span class="text">{% trans 'Payees' %}</span>
+    	</a>
+    </li>
+    <li class="icon payments">
+        <a href="{% url 'subscription-detail' %}">
+            <span data-icon="&#128274;" aria-hidden="true"></span>
+            <span class="text">{% trans 'Account' %}</span>
+        </a>
+    </li>
+{% endif %}
+</ul>
+</nav>

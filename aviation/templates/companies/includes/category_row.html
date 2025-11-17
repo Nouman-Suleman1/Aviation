@@ -1,0 +1,32 @@
+{% load i18n %}
+{% load row_tags %}
+
+<tbody id="categories-{{ category_type }}" {% if not categories %} class="empty"{% endif %} data-category-type="{{ category_type }}">
+    <tr>
+        <th>
+            <strong>{{ label }}</strong>
+        </th>
+        <th colspan="2">
+            <div class="count">
+                {% blocktrans count counter=categories|length %}
+                    {{ counter }} category
+                    {% plural %}
+                    {{ counter }} categories
+                {% endblocktrans %}
+            </div>
+        </th>
+    </tr>
+    {% for depth, category in categories %}
+        <tr id="category-{{ category.pk }}"
+            class="category{% if not category.active %} is-inactive{% endif %}{% if depth != 0 %} sub-category{% endif %} depth-{{ depth }}"
+            data-id="{{ category.pk }}"
+            data-name="{{ category.title }}"
+            data-type="{{ category.account_type }}",
+            data-parent="{{ category.parent }}",
+            data-depth="{{ depth }}">
+            <td class="category-name">{{ category.title }}</td>
+            <td class="category-type">{{ category.get_type }}</td>
+            <td class="category-actions"><a href="{% url 'category-edit' pk=category.id %}" class="ajax-manual-modal">{% trans 'Edit' %}</a></td>
+        </tr>
+    {% endfor %}
+</tbody>

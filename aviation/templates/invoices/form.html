@@ -1,0 +1,135 @@
+{% extends 'base_2cols.html' %}
+{% load i18n json compress %}
+
+{% block head_title %}{% trans 'Editing Invoice Details' %}{% endblock %}
+{% block awarnys_class %}invoices invoices-new{% endblock %}
+
+{% block content %}
+<section id="invoices-new" class="new view panel tracked-object">
+    <form id="invoices-new-form" class="line-item-form edit-form" action="" method="POST">
+        {% csrf_token %}
+        {{ lineitem_formset.management_form }}
+        <header>
+            <nav class="actions"><button type="submit" class="primary button">{% trans 'Save' %}</button></nav>
+            <h1>{% if not form.instance.id %}{% trans 'New Invoice' %}{% else %}{% blocktrans with number=form.instance.number %}Edit Invoice {{ number }}{% endblocktrans %}{% endif %}</h1>
+        </header>
+
+        <div class="content field-wrapper">
+            {% if form.non_field_errors %}
+              <ul class="errorList">
+                {% for err in form.non_field_errors %}
+                  <li class="error">{{ err }}</li>
+                {% endfor %}
+              </ul>
+            {% endif %}
+            {{ lineitem_formset.non_field_errors }}
+            {% if lineitem_formset.errors %}
+                {% for error in leg_formset.errors %}
+                    {{ error }}
+                {% endfor %}
+            {% endif %}
+            <div>
+                {% include "forms/input.html" with field=form.description %}
+                {% include "forms/input.html" with field=form.date_send extra_class="date" %}
+                {% include "forms/input.html" with field=form.payment_terms %}
+                {% include "forms/input.html" with field=form.date_due extra_class="date date-due" %}
+                {% include "forms/input.html" with field=form.billing_from extra_class="show-overflow billing-from" %}
+                <div class="billing-to show-overflow field {% if form.billing_to.errors %}error{% endif %}">
+                    {{ form.billing_to.label_tag }}
+                    {{ form.billing_to }}
+                    <a href="{% url 'lessee-new' %}" class="ajax-modal">New</a>
+                </div>
+            </div>
+
+            <div class="js-hidden-inputs"></div>
+
+        </div>
+    </form>
+    <form>
+        <div class="line-item-form">
+            <section class="line-items">
+                <header>
+                    <h2>{% trans 'Expenses & Services' %}</h2>
+                    <span class="total">
+                        <strong>TOTAL </strong>
+                        $<span class="total-amount"></span>
+                    </span>
+                </header>
+                <div class="line-items table-wrapper">
+                    <a id="new-lineitem-button" class="button-add button" href="#">
+                        {% trans 'New Line Item' %}
+                    </a>
+                    <table class="line-items">
+                        <thead>
+                        <tr>
+                            <td class="line-item-description"><span class="label">{% trans 'Item' %}</span></td>
+                            <td class="line-item-category"><span class="label">{% trans 'Category' %}</span></td>
+                            <td class="line-item-quantity"><span class="label"><abbr title="{% trans 'Quantity' %}">{% trans 'Qty' %}</abbr></span></td>
+                            <td class="line-item-amount"><span class="label">{% trans 'Charge' %}</span></td>
+                            <td class="line-item-actions line-item-link"><span class="icon" aria-hidden="true"></span><span class="label">{% trans 'Link' %}</span></td>
+                            <td class="line-item-actions"><span class="label">{% trans 'Actions' %}</span></td>
+                        </tr>
+                        </thead>
+                        <tbody class="lineitems"></tbody>
+                        <tfoot>
+                            <tr>
+                                <td colspan="3">&nbsp;</td>
+                                <td colspan="3" class="amount-td">
+                                    <strong class="total-amount-label">TOTAL</strong>
+                                    $<span class="total-amount">0.00</span>
+                                </td>
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+            </section>
+
+            {# lineitem_formset.as_p #}
+    </form>
+</section>
+<footer>
+    <nav class="actions">
+        <button type="submit" class="js-submit primary button">{% trans 'Save' %}</button>
+    </nav>
+</footer>
+{% endblock %}
+
+{% block extra_js %}
+
+    {% include "javascript/attachment.js.html" %}
+    {% compress js %}
+    <script type="text/javascript" src="{{ STATIC_URL }}js/components/Attachment.js"></script>
+    <script type="text/javascript" src="{{ STATIC_URL }}js/components/LineItem.js"></script>
+    <script type="text/javascript" src="{{ STATIC_URL }}js/apps/invoices/LineItem.js"></script>
+    <script type="text/javascript" src="{{ STATIC_URL }}js/components/Association.js"></script>
+    <script type="text/javascript" src="{{ STATIC_URL }}js/components/LineItemForm.js"></script>
+    <script type="text/javascript" src="{{ STATIC_URL }}js/apps/invoices/InvoiceForm.js"></script>
+    {% endcompress %}
+    {% include "javascript/lineitem.js.html" %}
+    <script type="text/javascript">
+        $$.page = {
+            type: 'form',
+            category: 'invoices'
+        };
+        $$.allowedCategories = {% jsonize allowed_categories %};
+        $$.associationsModalUrl = "{% url 'expense-trip-list' %}";
+        //override comparator, no sorting needed here. this belongs in some modular init eventually.
+        $$.LineItemCollection = $$.LineItemCollection.extend({ comparator: function(){  } });
+        $$.lineItems = new $$.LineItemCollection({% jsonize lineitems %});
+        //need to initialize existing lineitems as such.
+        $$.lineItems.each(function(itm, idx){
+            itm.set({ existing: true });
+        });
+        $$.existingLineItems = new Backbone.Collection({% jsonize lineitems %});
+        $$.invoice = new $$.InvoiceFormAppView({
+            initialData: {% jsonize form.instance %}
+        });
+        new $$.UploadAppView({
+            el: $('#attachments'),
+            fileInputContainerEl: $('#attachments .attachment.field'),
+            fileInputEl: $('#id_attachments'),
+            listEl: $('#attachments-list'),
+            {% include "attachments/attachments_to_json.html" %}
+        });
+    </script>
+{% endblock %}

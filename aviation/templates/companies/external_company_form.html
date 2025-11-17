@@ -1,0 +1,19 @@
+{% extends 'manage/base.html' %}
+{% load i18n json %}
+
+{% block content %}
+    <section id="companies-show" class="view index company panel" data-awarnys-class="manage companies company-{{ company.pk }}">
+        <header>
+            <h1>
+                {% blocktrans with company=company.name %}
+                Edit {{ company }}
+                {% endblocktrans %}
+            </h1>
+        </header>
+
+        <div class="table-wrapper">
+            {% include "companies/external_company_form.ajax.html" with form=form %}
+        </div>
+    </section>
+
+{% endblock %}

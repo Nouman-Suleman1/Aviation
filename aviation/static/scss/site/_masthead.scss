@@ -1,0 +1,148 @@
+#masthead {
+    width:100%;
+
+    a:link, a:visited {
+        color: $grey-l1;
+        text-shadow: 0 1px 0 rgba(255,255,255,0.5);
+    }
+    a:hover, a:active {
+        color: $blue;
+    }
+
+    #top-nav {
+        border-bottom: $solid;
+        text-align: right;
+
+        .user-profile {
+            float: left;
+            position: relative;
+            width: 73%;
+            text-align: left;
+
+            .user-name {
+                margin-right: 0;
+
+                &:hover {
+                    cursor: pointer;
+                }
+            }
+        }
+
+        a, span {
+            display: inline-block;
+            padding: 10px 6px 8px 6px;
+            margin-right: 25px;
+            @include font-size(12, 16);
+            text-transform: uppercase;
+        }
+        a.sign-out {
+            padding-right:0 !important;
+        }
+
+        .account-flyout {
+            position: absolute;
+            top: 7px;
+            display: none;
+            z-index: 999;
+            max-width: 450px;
+            min-width: 210px;
+
+            ul {
+                background: #f1f1f1;
+                box-shadow: 0px 4px 12px -1px #ccc;
+                background-clip: padding-box;
+                border: 1px solid #ccc;
+
+                li {
+                    text-align: center;
+                }
+
+                a {
+                    display: block;
+                    margin: 5px;
+                    padding: 10px 45px;
+
+                    &:hover {
+                        background: #fff;
+                    }
+
+                }
+            }
+
+            ul:before, ul:after {
+                content: "";
+                position: absolute;
+                border-left: 10px solid transparent;
+                border-right: 10px solid transparent;
+                top: 17px;
+                left: 15px;
+                margin-left: -10px;
+            }
+
+            ul:before {
+                border-bottom: 10px solid #f1f1f1;
+                z-index: 5;
+            }
+
+            ul:after{
+                border-bottom: 10px solid #ccc;
+                top: 16px;
+                z-index: 1;
+            }
+
+        }
+    }
+
+    #primary-nav {
+        width: 100%;
+        overflow: hidden;
+        border-top: $solid;
+        margin-top: -1px;
+        a {
+            float: left;
+            @include font-size(14, 22);
+            padding: 15px 0 16px 45px;
+            font-weight: $bold;
+            -webkit-font-smoothing:antialiased;
+            background: image-url("primary-nav.png") no-repeat;
+            text-transform: uppercase;
+            font-family: 'ProximaNova';
+
+            &:hover {
+                color: inherit;
+                opacity: 0.7;
+            }
+        }
+        a.inbox {
+            width: 103px;
+            padding-left: 57px;
+        }
+        a.trips {
+            width: 62px;
+            background-position: -161px 0;
+        }
+        a.aircraft {
+            width: 88px;
+            background-position: -268px 0;
+        }
+        a.expenses {
+            width: 92px;
+            background-position: -401px 0;
+        }
+        a.invoices {
+            width: 90px;
+            background-position: -538px 0;
+        }
+    }
+}
+
+.people-index #masthead .manage,
+.current-user #masthead .user-profile {
+    a {
+        background:rgba(255,255,255,0.8);
+        color:$grey;
+        text-shadow:0 1px 1px rgba(0,0,0,0.2);
+        @include border-radius;
+        @include box-shadow(0 1px 1px rgba(0,0,0,0.15) inset, 0 1px 0 rgba(255,255,255,0.1));
+    }
+}

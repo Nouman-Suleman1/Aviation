@@ -1,0 +1,17 @@
+version: "3"
+services:
+  awarnys-aviation:
+    build:
+      context: .
+      dockerfile: ./env/Dockerfile
+    image: aviation:prod
+    env_file:
+      - ./env/prod/prod.env
+    ports:
+     - "8080:8080"
+    logging:
+      driver: "awslogs"
+      options:
+        awslogs-region: "us-east-1"
+        awslogs-group: "RDSOSMetrics" 
+        awslogs-stream: "aviation-prod-stream"

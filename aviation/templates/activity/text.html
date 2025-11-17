@@ -1,0 +1,73 @@
+{% load set_tag awarnys_tags i18n %}
+
+{% comment %}
+Some context variables referenced in this template are not provided by
+actstream. These include:
+
+- this_name
+- current_actor
+- hide_actor
+- hide_target
+
+If you expect to use template logic involving these context vars
+you must set them in a parent or including template.
+{% endcomment %}
+
+{# Inline macro to render the object #}
+{% set as render_obj %}
+	{% if obj %}
+		{% render as actstream_url %}{% with info=obj|info %}{{ info.get_absolute_url }}{% endwith %}{% endrender %}
+		{% if this and this_name and obj == this %}
+			{{ this_name }}
+		{% else %}
+			{% if actstream_url %}<a href="{{ actstream_url }}">{% endif %}
+			{% if current_actor and obj == current_actor or user and obj == user %}
+				{% trans "you" %}
+			{% else %}
+				{{ obj|info }}
+			{% endif %}
+			{% if actstream_url %}</a>{% endif %}
+		{% endif %}
+	{% endif %}
+{% endset %}
+
+{% with this=object %}
+	{# Render the three objects which we could be using in the translatable string #}
+	{% render as actor %}
+		{% with obj=action.actor %}
+			{% if obj and obj == current_actor %}
+				{% render as obj %}{% trans "You" %}{% endrender %}
+			{% endif %}
+			{{ render_obj }}
+		{% endwith %}
+	{% endrender %}
+
+	{% render as object %}
+		{% with obj=action.action_object %}{{ render_obj }}{% endwith %}
+	{% endrender %}
+
+	{% render as target %}
+		{% with obj=action.target %}{{ render_obj }}{% endwith %}
+	{% endrender %}
+
+	{# Child templates can set the past-tense verb before including this template #}
+	{% with verb=verb|default:"-->" %}
+		{% if hide_actor %}{% render as actor %}{% endrender %}{% endif %}
+		{% if hide_target %}{% render as target %}{% endrender %}{% endif %}
+		{% if object and target %}
+			{% block object_and_target %}
+			{% blocktrans %}
+				{{ actor }} {{ verb }} {{ object }} on {{ target }}
+			{% endblocktrans %}
+			{% endblock %}
+		{% else %}
+			{% with object=object|default:target %}
+				{% block object_or_target %}
+				{% blocktrans %}
+					{{ actor }} {{ verb }} {{ object }}
+				{% endblocktrans %}
+				{% endblock %}
+			{% endwith %}
+		{% endif %}
+	{% endwith %}
+{% endwith %}
